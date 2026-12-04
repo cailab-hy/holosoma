@@ -5,8 +5,12 @@ from dataclasses import asdict, replace
 from holosoma.config_types.algo import (
     ACLQLAlgoConfig,
     ACLQLConfig,
+    AsymCQLAlgoConfig,
+    AsymCQLConfig,
     DWCQLAlgoConfig,
     DWCQLConfig,
+    EPQAlgoConfig,
+    EPQConfig,
     HongAdvantageCQLAlgoConfig,
     HongAdvantageCQLConfig,
     WBCAlgoConfig,
@@ -620,15 +624,44 @@ g1_29dof_wbt_lafan_kick2_hong_advantage_cql = replace(
 )
 
 
+# EPQ (Yeom et al., NeurIPS 2024): paired with CQL (same dataset and CQL hyperparameters, alpha = cql_weight);
+# the CQL bracket is scaled by max(w^Q * f, clip) and the Bellman residual by max(c_min, w^Q). Needs
+# <h5>.epq_is_weight.npz (scripts/epq_precompute_is_weight.py); the VAE behaviour model is trained in setup().
+g1_29dof_wbt_lafan_kick2_epq = replace(
+    g1_29dof_wbt_lafan_kick2_cql,
+    training=replace(g1_29dof_wbt_lafan_kick2_cql.training, name="g1_29dof_wbt_lafan_kick2_epq_manager"),
+    algo=EPQAlgoConfig(
+        _target_="holosoma.agents.epq.epq_agent.EPQAgent",
+        _recursive_=False,
+        config=EPQConfig(**asdict(g1_29dof_wbt_lafan_kick2_cql.algo.config)),
+    ),
+)
+
+
+# Asym-CQL: paired with AW-CQL (same dataset, sidecar and hyperparameters); only the agent differs
+# (asymmetric w+/w- weights from <h5>.asym_weights.npz, built by scripts/asym_precompute_weights.py).
+g1_29dof_wbt_lafan_kick2_asym_cql = replace(
+    g1_29dof_wbt_lafan_kick2_aw_cql,
+    training=replace(g1_29dof_wbt_lafan_kick2_aw_cql.training, name="g1_29dof_wbt_lafan_kick2_asym_cql_manager"),
+    algo=AsymCQLAlgoConfig(
+        _target_="holosoma.agents.asym_cql.asym_cql_agent.AsymCQLAgent",
+        _recursive_=False,
+        config=AsymCQLConfig(**asdict(g1_29dof_wbt_lafan_kick2_aw_cql.algo.config)),
+    ),
+)
+
+
 __all__ = [
     "g1_29dof_wbt_lafan_kick2",
     "g1_29dof_wbt_lafan_kick2_acl_ql",
     "g1_29dof_wbt_lafan_kick2_aw_cql",
+    "g1_29dof_wbt_lafan_kick2_asym_cql",
     "g1_29dof_wbt_lafan_kick2_b_arm",
     "g1_29dof_wbt_lafan_kick2_bc",
     "g1_29dof_wbt_lafan_kick2_c_arm",
     "g1_29dof_wbt_lafan_kick2_cql",
     "g1_29dof_wbt_lafan_kick2_hong_advantage_cql",
+    "g1_29dof_wbt_lafan_kick2_epq",
     "g1_29dof_wbt_lafan_kick2_dw_cql",
     "g1_29dof_wbt_lafan_kick2_fast_sac",
     "g1_29dof_wbt_lafan_kick2_fast_sac_episode_data",

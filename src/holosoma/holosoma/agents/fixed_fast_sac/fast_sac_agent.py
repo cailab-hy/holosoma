@@ -159,7 +159,9 @@ class FastSACEnv:
                 default_joint_angles[i] = robot_config.init_state.default_joint_angles[joint_name]
 
         # Get action scale from robot config
-        action_scale = robot_config.control.action_scale
+        # Scale the environment applies to each joint (not uniform when the robot sets
+        # action_scales_by_effort_limit_over_p_gain)
+        action_scale = getattr(self._env, "action_scales", robot_config.control.action_scale)
 
         # Compute maximum range from default to either limit for each joint
         # This ensures symmetric scaling where action=0 -> default position

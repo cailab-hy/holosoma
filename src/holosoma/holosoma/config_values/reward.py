@@ -23,6 +23,15 @@ from holosoma.config_values.wbt.k1.reward import (
     k1_23dof_wbt_fast_sac_reward_offline_collect,
     k1_23dof_wbt_reward,
 )
+from holosoma.config_values.wbt.x2.lafan_dance1.reward import (
+    x2_ultra_29dof_wbt_lafan_dance1_fast_sac_reward,
+    x2_ultra_29dof_wbt_lafan_dance1_reward,
+)
+from holosoma.config_values.wbt.x2.reward import (
+    x2_ultra_29dof_wbt_fast_sac_reward,
+    x2_ultra_29dof_wbt_fast_sac_reward_offline_collect,
+    x2_ultra_29dof_wbt_reward,
+)
 
 none = None
 
@@ -46,4 +55,9 @@ DEFAULTS = {
     "k1_23dof_wbt_fast_sac_offline_collect": k1_23dof_wbt_fast_sac_reward_offline_collect,
     "k1_23dof_wbt_lafan_dance1": k1_23dof_wbt_lafan_dance1_reward,
     "k1_23dof_wbt_lafan_dance1_fast_sac": k1_23dof_wbt_lafan_dance1_fast_sac_reward,
+    "x2_ultra_29dof_wbt": x2_ultra_29dof_wbt_reward,
+    "x2_ultra_29dof_wbt_fast_sac": x2_ultra_29dof_wbt_fast_sac_reward,
+    "x2_ultra_29dof_wbt_fast_sac_offline_collect": x2_ultra_29dof_wbt_fast_sac_reward_offline_collect,
+    "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1_reward,
+    "x2_ultra_29dof_wbt_lafan_dance1_fast_sac": x2_ultra_29dof_wbt_lafan_dance1_fast_sac_reward,
 }

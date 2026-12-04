@@ -27,7 +27,23 @@ from holosoma.utils.safe_torch_import import F, TensorDict, optim, torch
 
 
 class ACLQLAgent(CQLAgent):
-    """Paper-faithful ACL-QL baseline with learned w_mu and w_pi_beta."""
+    """ACL-QL baseline (Wu et al., TNNLS 2024 / arXiv 2412.16848) with learned w_mu and w_pi_beta.
+
+    Two config switches select the paper-faithful "v2" form (experiment ``g1_29dof_wbt_acl_ql_v2``):
+
+    * ``acl_per_sample_weighting``: Eq. (25) E_{a~pi}[w_mu(s,a) Q(s,a)] as the mean over the sampled
+      policy actions of the per-sample product, with Eq. (14) quality, d_ord/d_cql and log pi per
+      sample. The v1 default averaged w_mu, Q, the action distance and log pi over the samples of a
+      state first, which drops the within-state covariance between w_mu and Q.
+    * ``acl_behavior_bc_loss='nll'``: the behavior policy's Gaussian std is trained, so the
+      log pi_beta entering the Eq. (20)-(21) surrogates is a calibrated density. The v1 default (MSE
+      on the mean, Eq. 22 read literally) leaves the std head at its initialisation.
+
+    Note on our setting: with 29-DoF Gaussian policies both log-densities are positive (ln pi + 1 of
+    order +15), whereas the paper's surrogates assume the MuJoCo regime of negative log-densities;
+    Eqs. (20) and (21) are then jointly infeasible (``acl/surrogate_feasibility_margin`` < 0) and the
+    weights collapse to w_mu ~= w_beta. This is a property of the method, not of the implementation.
+    """
 
     config: ACLQLConfig
 
@@ -163,22 +179,36 @@ class ACLQLAgent(CQLAgent):
             logger.warning("ACL-QL behavior pretraining is disabled; this deviates from Algorithm 1.")
             return
         assert self.behavior_actor is not None and self.behavior_optimizer is not None
-        logger.info(f"ACL-QL behavior policy BC pretrain: steps={self.config.acl_behavior_pretrain_steps}")
+        bc_mode = self.config.acl_behavior_bc_loss
+        logger.info(
+            f"ACL-QL behavior policy BC pretrain: steps={self.config.acl_behavior_pretrain_steps} loss={bc_mode}"
+        )
         for _ in range(self.config.acl_behavior_pretrain_steps):
             data = self._sample_offline_batch(
                 self.config.batch_size,
                 self.obs_normalizer,
                 self.critic_obs_normalizer,
             )
-            # Actor.forward returns (tanh(mean) * scale + bias, mean, log_std); index 0 is
-            # the deterministic mean action, not a sample, so this is plain MSE BC.
-            pred_actions = self.behavior_actor(data["observations"])[0]
             target_actions = self._to_critic_actions(data["actions"])
-            bc_loss = F.mse_loss(pred_actions, target_actions)
+            if bc_mode == "nll":
+                # Gaussian negative log-likelihood of the dataset action: trains mean AND std, so the
+                # log pi_beta used by the Eq. (20)-(21) surrogates is a calibrated density.
+                bc_loss = -self.behavior_actor.log_prob_dataset_actions(data["observations"], target_actions).mean()
+            else:
+                # Actor.forward returns (tanh(mean) * scale + bias, mean, log_std); index 0 is
+                # the deterministic mean action, not a sample, so this is plain MSE BC (Eq. 22);
+                # the Gaussian std head is left at its initialisation.
+                pred_actions = self.behavior_actor(data["observations"])[0]
+                bc_loss = F.mse_loss(pred_actions, target_actions)
             self.behavior_optimizer.zero_grad(set_to_none=True)
             bc_loss.backward()
             self.behavior_optimizer.step()
         self._acl_last_metrics["acl_behavior_loss"] = bc_loss.detach()
+        with torch.no_grad():
+            self._acl_last_metrics["acl_behavior_nll_dataset_actions"] = -self.behavior_actor.log_prob_dataset_actions(
+                data["observations"], target_actions
+            ).mean()
+            self._acl_last_metrics["acl_behavior_log_std_mean"] = self.behavior_actor(data["observations"])[2].mean()
 
     def _normalized_action_delta(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
         # Holosoma CQL sets actor/critic/dataset actions to the env-scaled action
@@ -236,17 +266,29 @@ class ACLQLAgent(CQLAgent):
         actor_obs = data["observations"]
         expanded_critic_obs = critic_obs[:, None, :].expand(batch_size, num_repeat, -1).reshape(batch_size * num_repeat, -1)
 
+        per_sample = self.config.acl_per_sample_weighting
+
         with torch.no_grad():
             behavior_actions, behavior_logp = self.behavior_actor.get_actions_and_log_probs(actor_obs)
-            log_mu = curr_logp.view(batch_size, num_repeat).mean(dim=1)
             log_beta = behavior_logp.view(-1)
             m_in = self._acl_batch_quality.view(-1)
-            mu_distance = self._normalized_action_distance(
-                curr_actions.view(batch_size, num_repeat, -1).mean(dim=1),
-                dataset_actions,
-            )
+            if per_sample:
+                # Eq. (14) per sampled policy action a_mu (row i*R + r is sample r of state i).
+                log_mu = curr_logp.view(-1)
+                mu_distance = self._normalized_action_distance(
+                    curr_actions, dataset_actions.repeat_interleave(num_repeat, dim=0)
+                )
+                m_in_mu = m_in.repeat_interleave(num_repeat)
+            else:
+                # v1: one OOD quality per state from the sample-averaged policy action.
+                log_mu = curr_logp.view(batch_size, num_repeat).mean(dim=1)
+                mu_distance = self._normalized_action_distance(
+                    curr_actions.view(batch_size, num_repeat, -1).mean(dim=1),
+                    dataset_actions,
+                )
+                m_in_mu = m_in
             beta_distance = self._normalized_action_distance(behavior_actions, dataset_actions)
-            m_mu_raw = acl_quality_raw(m_in, mu_distance)
+            m_mu_raw = acl_quality_raw(m_in_mu, mu_distance)
             m_beta_raw = acl_quality_raw(m_in, beta_distance)
             m_mu = clamp_acl_quality(m_mu_raw)
             m_beta = clamp_acl_quality(m_beta_raw)
@@ -255,17 +297,24 @@ class ACLQLAgent(CQLAgent):
 
         w_mu_all, _ = self.acl_weight_net(expanded_critic_obs, curr_actions)
         _, w_beta = self.acl_weight_net(critic_obs, behavior_actions)
-        w_mu = w_mu_all.view(batch_size, num_repeat).mean(dim=1)
-        q1_mu = q1_curr.mean(dim=1)
-        q2_mu = q2_curr.mean(dim=1)
         q1_beta, q2_beta = self.qnet(critic_obs, behavior_actions)
+        if per_sample:
+            # Eq. (25): E_{a~pi}[w_mu(s,a) Q(s,a)] as the mean over the samples of the per-sample product.
+            w_mu = w_mu_all
+            q1_mu = (w_mu_all.detach().view(batch_size, num_repeat) * q1_curr).mean(dim=1)
+            q2_mu = (w_mu_all.detach().view(batch_size, num_repeat) * q2_curr).mean(dim=1)
+        else:
+            # v1: mean(w_mu) * mean(Q) over the samples of a state.
+            w_mu = w_mu_all.view(batch_size, num_repeat).mean(dim=1)
+            q1_mu = w_mu.detach() * q1_curr.mean(dim=1)
+            q2_mu = w_mu.detach() * q2_curr.mean(dim=1)
 
-        if w_mu.shape != q1_mu.shape or w_beta.shape != q1_beta.view(-1).shape:
-            raise RuntimeError(f"ACL shape mismatch: {w_mu.shape=} {q1_mu.shape=} {w_beta.shape=} {q1_beta.shape=}")
+        if w_mu.shape != m_mu.shape or q1_mu.shape != (batch_size,) or w_beta.shape != q1_beta.view(-1).shape:
+            raise RuntimeError(f"ACL shape mismatch: {w_mu.shape=} {m_mu.shape=} {q1_mu.shape=} {w_beta.shape=} {q1_beta.shape=}")
 
         # Critic update: detach learned weights so gradients flow only to Q.
-        cql1 = w_mu.detach() * q1_mu - w_beta.detach() * q1_beta.view(-1)
-        cql2 = w_mu.detach() * q2_mu - w_beta.detach() * q2_beta.view(-1)
+        cql1 = q1_mu - w_beta.detach() * q1_beta.view(-1)
+        cql2 = q2_mu - w_beta.detach() * q2_beta.view(-1)
 
         self._acl_weight_update_context = {
             "critic_obs": critic_obs.detach(),
@@ -303,7 +352,17 @@ class ACLQLAgent(CQLAgent):
                 float(self.config.acl_distance_mode == "rms"),
                 device=self.device,
             ),
+            "acl/per_sample_weighting": torch.as_tensor(float(per_sample), device=self.device),
+            # Eq. (20)-(21) joint feasibility: both hinges can only vanish when
+            # r_max * (ln pi_beta + 1) <= alpha * ((ln mu + 1) - (ln pi_beta + 1)) (state-averaged).
+            "acl/surrogate_feasibility_margin": (
+                float(self.config.cql_weight) * ((log_mu.mean() + 1.0) - (log_beta.mean() + 1.0))
+                - self._acl_r_max * (log_beta.mean() + 1.0)
+            ).detach(),
+            "acl/log_mu_mean": log_mu.detach().mean(),
+            "acl/log_beta_mean": log_beta.detach().mean(),
         }
+        w_mu_state = w_mu.detach().view(batch_size, -1).mean(dim=1)
         for name, values in (
             ("acl/m_mu_raw", m_mu_raw),
             ("acl/m_beta_raw", m_beta_raw),
@@ -324,7 +383,7 @@ class ACLQLAgent(CQLAgent):
             for bin_idx in (4, 5, 12, 13):
                 mask = phase_bins == bin_idx
                 if mask.any():
-                    metric_update[f"acl/phase_bin_{bin_idx}/m_kappa"] = w_mu.detach()[mask].mean() - w_beta.detach()[mask].mean()
+                    metric_update[f"acl/phase_bin_{bin_idx}/m_kappa"] = w_mu_state[mask].mean() - w_beta.detach()[mask].mean()
         self._acl_last_metrics.update(metric_update)
         return cql1, cql2
 
@@ -351,14 +410,20 @@ class ACLQLAgent(CQLAgent):
         expanded_critic_obs = critic_obs[:, None, :].expand(batch_size, num_repeat, -1).reshape(batch_size * num_repeat, -1)
         w_mu_all, _ = self.acl_weight_net(expanded_critic_obs, curr_actions)
         _, w_beta = self.acl_weight_net(critic_obs, behavior_actions)
-        w_mu = w_mu_all.view(batch_size, num_repeat).mean(dim=1)
+        if m_mu.shape[0] == batch_size * num_repeat:
+            # per-sample mode: the mu-side tensors are [B*R]; expand the beta side to match for Eqs. (20)-(21).
+            w_mu = w_mu_all
+            w_beta_s, log_beta_s = (t.repeat_interleave(num_repeat) for t in (w_beta, log_beta))
+        else:
+            w_mu = w_mu_all.view(batch_size, num_repeat).mean(dim=1)
+            w_beta_s, log_beta_s = w_beta, log_beta
 
         mono = compute_acl_monotonicity_loss(w_mu, w_beta, m_mu, m_beta)
         ord_loss, cql_loss = compute_acl_surrogate_loss(
             w_mu,
-            w_beta,
+            w_beta_s,
             log_mu,
-            log_beta,
+            log_beta_s,
             d_ord,
             d_cql,
             alpha=self.config.cql_weight,

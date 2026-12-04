@@ -17,6 +17,11 @@
 #   FINAL_STEP=100000    checkpoint step that marks a finished run
 #   ENTRY=...            training entry point (default: offline_train_agent.py)
 #   RUN_LOG_DIR=...      where per-run console logs go (default: validation/logs)
+#   GPU_FREE_MB=0        before each launch wait until at least this much GPU memory is free and every
+#                        running trainer is older than GPU_SETTLE_S (default 600 s; a run reaches its
+#                        peak memory a few minutes after start). 0 disables the gate.
+#   MAX_TRAINERS=0       with the gate: also wait until fewer than this many trainers run (0 = no limit)
+#   EVAL_GPU_FREE_MB=0   the same gate for eval_seeds (post-hoc checkpoint evaluation)
 set -euo pipefail
 
 VALIDATION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +30,10 @@ ENTRY="${ENTRY:-src/holosoma/holosoma/offline_train_agent.py}"
 SIMULATOR="${SIMULATOR:-isaacsim}"
 LOGGER="${LOGGER:-wandb}"
 JOBS="${JOBS:-1}"
+GPU_FREE_MB="${GPU_FREE_MB:-0}"
+GPU_SETTLE_S="${GPU_SETTLE_S:-600}"
+MAX_TRAINERS="${MAX_TRAINERS:-0}"
+EVAL_GPU_FREE_MB="${EVAL_GPU_FREE_MB:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 FORCE="${FORCE:-0}"
 FINAL_STEP="${FINAL_STEP:-100000}"
@@ -37,6 +46,10 @@ G1_H5="offline_data/g1_29dof_wbt_fastsac_episode1m_env256_dataset.h5"
 LAFAN_H5="offline_data/g1_29dof_wbt_lafan_dance1_fastsac_1m_episode_env256_dataset.h5"
 KICK_H5="offline_data/g1_29dof_wbt_lafan_kick_fastsac_1m_episode_env256_dataset.h5"
 KICK2_H5="offline_data/g1_29dof_wbt_lafan_kick2_fastsac_1m_episode_env256_dataset.h5"
+# AgiBot X2 Ultra (validation/optional/x2_wbt_fastsac_collect.sh writes them)
+X2_H5="offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5"
+X2_KICK2_H5="offline_data/x2_ultra_29dof_wbt_lafan_kick2_fastsac_1m_episode_env256_dataset.h5"
+X2_DANCE1_H5="offline_data/x2_ultra_29dof_wbt_lafan_dance1_fastsac_1m_episode_env256_dataset.h5"
 
 FAIL_FILE="$(mktemp -t holosoma_validation_failed.XXXXXX)"
 trap 'rm -f "${FAIL_FILE}"' EXIT
@@ -65,6 +78,15 @@ require_file() {  # <path> <hint>
     log "  $2"
     exit 1
   fi
+}
+
+ensure_epq_sidecar() {  # <h5> [extra args for scripts/epq_precompute_is_weight.py]
+  local h5="$1"; shift
+  local out="${h5}.epq_is_weight.npz"
+  if [[ -f "${out}" ]]; then return 0; fi
+  log "EPQ IS-weight sidecar missing, computing: ${out}"
+  if [[ "${DRY_RUN}" == "1" ]]; then echo "python scripts/epq_precompute_is_weight.py ${h5} $*"; return 0; fi
+  python scripts/epq_precompute_is_weight.py "${h5}" "$@"
 }
 
 ensure_acl_sidecar() {  # <h5>
@@ -136,12 +158,41 @@ run_finished() {  # <run_name>  -> 0 if a run dir with the final checkpoint exis
 
 _launch() {  # <run_name> <log> <cmd...>
   local run="$1" logfile="$2"; shift 2
-  if "$@" > "${logfile}" 2>&1; then
+  if "$@" > "${logfile}" 2>&1 && run_finished "${run}"; then
     log "[done] ${run}"
   else
     log "[FAIL] ${run} (see ${logfile})"
     echo "${run}" >> "${FAIL_FILE}"
   fi
+}
+
+gpu_headroom() {  # <mb> -> 0 when at least <mb> MiB of GPU memory is free and no trainer is still starting up
+  local need="$1" used total age
+  read -r used total < <(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | head -n 1 | tr -d ',')
+  [[ $((total - used)) -ge "${need}" ]] || return 1
+  local -a ages=()
+  mapfile -t ages < <(pgrep -f 'holosoma/(offline_train_agent|train_agent|offline_eval_checkpoints)\.py' | xargs -r ps -o etimes= -p 2>/dev/null)
+  if [[ "${MAX_TRAINERS}" -gt 0 && "${#ages[@]}" -ge "${MAX_TRAINERS}" ]]; then return 1; fi
+  for age in "${ages[@]}"; do
+    [[ "${age}" -ge "${GPU_SETTLE_S}" ]] || return 1
+  done
+  return 0
+}
+
+wait_gpu_headroom() {  # <mb>  block until gpu_headroom holds twice, 60 s apart
+  local need="$1"
+  if [[ "${need}" -le 0 || "${DRY_RUN}" == "1" ]]; then return 0; fi
+  if gpu_headroom "${need}"; then return 0; fi
+  log "waiting for ${need} MiB of free GPU memory$([[ "${MAX_TRAINERS}" -gt 0 ]] && echo ", fewer than ${MAX_TRAINERS} trainers") and no trainer younger than ${GPU_SETTLE_S} s"
+  until gpu_headroom "${need}" && sleep 60 && gpu_headroom "${need}"; do sleep 60; done
+  log "GPU headroom available"
+}
+
+startup_lock() {  # serialise run start-ups across lanes for ~2 min (IsaacSim URDF->USD conversion writes a shared dir)
+  exec 9>"${RUN_LOG_DIR}/.startup.lock"
+  flock 9
+  ( sleep 120 & )   # inherits fd 9 and keeps the lock until it exits; not a job of this shell, so "wait -n" in run_seeds only sees runs
+  exec 9>&-
 }
 
 run_seeds() {  # <run_name> <exp> [extra tyro args...]
@@ -162,12 +213,16 @@ run_seeds() {  # <run_name> <exp> [extra tyro args...]
     logfile="${RUN_LOG_DIR}/${run}.$(date +%Y%m%d_%H%M%S).log"
     log "[run ] ${run}: ${cmd[*]}"
     [[ "${DRY_RUN}" == "1" ]] && continue
+    wait_gpu_headroom "${GPU_FREE_MB}"
+    startup_lock
     if [[ "${JOBS}" -gt 1 ]]; then
       _launch "${run}" "${logfile}" "${cmd[@]}" &
       active=$((active + 1))
       if [[ ${active} -ge ${JOBS} ]]; then wait -n; active=$((active - 1)); fi
     else
-      if "${cmd[@]}" 2>&1 | tee "${logfile}"; then
+      # exit status alone is not enough: a crash during setup can still exit 0 (watchdog), so
+      # a run only counts as done when its final checkpoint exists.
+      if "${cmd[@]}" 2>&1 | tee "${logfile}" && run_finished "${run}"; then
         log "[done] ${run}"
       else
         log "[FAIL] ${run} (see ${logfile})"
@@ -176,6 +231,45 @@ run_seeds() {  # <run_name> <exp> [extra tyro args...]
     fi
   done
   wait
+}
+
+run_dir_of() {  # <run_name> -> the latest run dir of <run_name> that holds the final checkpoint
+  local name="$1" d step5 step7 found=""
+  step5="$(printf 'model_%05d.pt' "${FINAL_STEP}")"
+  step7="$(printf 'model_%07d.pt' "${FINAL_STEP}")"
+  for d in "${TRAIN_LOG_ROOT}"/*-"${name}"-locomotion; do
+    [[ -d "${d}" ]] || continue
+    if [[ -f "${d}/${step5}" || -f "${d}/${step7}" ]]; then found="${d}"; fi
+  done
+  [[ -n "${found}" ]] && echo "${found}"
+}
+
+eval_seeds() {  # <run_name> [offline_eval_checkpoints.py args...]  post-hoc evaluation of the finished runs of every seed
+  local name="$1"; shift
+  local seed run d logfile
+  mkdir -p "${RUN_LOG_DIR}"
+  for seed in ${SEEDS}; do
+    run="${name}_seed${seed}"
+    if [[ "${DRY_RUN}" == "1" ]]; then
+      log "[eval] ${run}: python src/holosoma/holosoma/offline_eval_checkpoints.py <run dir of ${run}> --skip-existing $*"
+      continue
+    fi
+    d="$(run_dir_of "${run}")" || { log "[FAIL] eval ${run}: no finished run"; echo "eval ${run}" >> "${FAIL_FILE}"; continue; }
+    if [[ -f "${d}/posthoc_eval.json" ]] && grep -q "\"${FINAL_STEP}\"" "${d}/posthoc_eval.json"; then
+      log "[skip] eval ${run} (posthoc_eval.json already has step ${FINAL_STEP})"   # evaluations run in step order
+      continue
+    fi
+    logfile="${RUN_LOG_DIR}/${run}.posthoc_eval.$(date +%Y%m%d_%H%M%S).log"
+    log "[eval] ${run}: python src/holosoma/holosoma/offline_eval_checkpoints.py ${d} --skip-existing $*"
+    wait_gpu_headroom "${EVAL_GPU_FREE_MB}"
+    startup_lock
+    if python src/holosoma/holosoma/offline_eval_checkpoints.py "${d}" --skip-existing "$@" > "${logfile}" 2>&1; then
+      log "[done] eval ${run}"
+    else
+      log "[FAIL] eval ${run} (see ${logfile})"
+      echo "eval ${run}" >> "${FAIL_FILE}"
+    fi
+  done
 }
 
 run_scripts() {  # <script.sh>...  run leaf scripts sequentially, keep going on failure

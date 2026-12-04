@@ -56,6 +56,7 @@ METHOD_INFO = {
     "g1_29dof_wbt_iql": ("main", "IQL", 1),
     "g1_29dof_wbt_cql": ("main", "CQL (alpha=5)", 2),
     "g1_29dof_wbt_acl_ql": ("main", "ACL-QL", 3),
+    "g1_29dof_wbt_acl_ql_v2": ("main", "ACL-QL v2 (per-sample w*Q, NLL behavior)", 3),
     "g1_29dof_wbt_aw_cql_H50": ("main", "AW-CQL (H50)", 4),
     "g1_29dof_wbt_w_bc": ("ablation", "wBC", 0),
     "g1_29dof_wbt_b_arm": ("ablation", "B-arm (LSE - wQ_D)", 1),
@@ -66,20 +67,50 @@ METHOD_INFO = {
     "g1_29dof_wbt_aw_cql_H50_vh_presigma": ("ablation", "AW-CQL frozen V_H baseline (PRe sigma)", 6),
     "g1_29dof_wbt_odpr_cql": ("ablation", "ODPR-CQL (ODPR-A weights on bracket)", 7),
     "g1_29dof_wbt_hong_advantage_cql": ("ablation", "Hong-AW CQL (trajectory AW sampling)", 8),
+    "g1_29dof_wbt_epq": ("main", "EPQ", 4),
+    "g1_29dof_wbt_epq_alpha1p0": ("alpha_sweep", "EPQ alpha=1", 7),
+    "g1_29dof_wbt_epq_alpha3p0": ("alpha_sweep", "EPQ alpha=3", 7),
     "g1_29dof_wbt_aw_cql_H50_K10": ("bin_sweep", "AW-CQL (H50, K=10 bins)", 1),
     "g1_29dof_wbt_aw_cql_H50_K40": ("bin_sweep", "AW-CQL (H50, K=40 bins)", 3),
+    "g1_29dof_wbt_cql_alpha0p0": ("alpha_sweep", "CQL alpha=0 (no conservative term)", -1),
+    "g1_29dof_wbt_cql_alpha0p1": ("alpha_sweep", "CQL alpha=0.1", 0),
+    "g1_29dof_wbt_cql_alpha0p3": ("alpha_sweep", "CQL alpha=0.3", 0),
     "g1_29dof_wbt_cql_alpha1p0": ("alpha_sweep", "CQL alpha=1", 0),
+    "g1_29dof_wbt_cql_alpha2p0": ("alpha_sweep", "CQL alpha=2", 1),
+    "g1_29dof_wbt_cql_alpha3p0": ("alpha_sweep", "CQL alpha=3", 1),
     "g1_29dof_wbt_cql_alpha10p0": ("alpha_sweep", "CQL alpha=10", 2),
+    "g1_29dof_wbt_hong_advantage_cql_alpha1p0": ("alpha_sweep", "Hong-AW CQL alpha=1", 6),
+    "g1_29dof_wbt_hong_advantage_cql_alpha3p0": ("alpha_sweep", "Hong-AW CQL alpha=3", 6),
+    "g1_29dof_wbt_aw_cql_H50_alpha0p1": ("alpha_sweep", "AW-CQL alpha=0.1", 3),
+    "g1_29dof_wbt_aw_cql_H50_alpha0p3": ("alpha_sweep", "AW-CQL alpha=0.3", 3),
     "g1_29dof_wbt_aw_cql_H50_alpha1p0": ("alpha_sweep", "AW-CQL alpha=1", 3),
+    "g1_29dof_wbt_aw_cql_H50_alpha2p0": ("alpha_sweep", "AW-CQL alpha=2", 3),
+    "g1_29dof_wbt_aw_cql_H50_alpha3p0": ("alpha_sweep", "AW-CQL alpha=3", 3),
     "g1_29dof_wbt_aw_cql_H50_alpha10p0": ("alpha_sweep", "AW-CQL alpha=10", 5),
+    "g1_29dof_wbt_acl_ql_v2_alpha1p0": ("alpha_sweep", "ACL-QL v2 alpha=1", 7),
+    "g1_29dof_wbt_acl_ql_v2_alpha3p0": ("alpha_sweep", "ACL-QL v2 alpha=3", 7),
     "g1_29dof_wbt_aw_cql_H25": ("h_sweep", "AW-CQL (H25)", 0),
     "g1_29dof_wbt_aw_cql_H100": ("h_sweep", "AW-CQL (H100)", 2),
+    "g1_29dof_wbt_lafan_dance1_bc": ("lafan", "LAFAN BC", -1),
     "g1_29dof_wbt_lafan_dance1_cql": ("lafan", "LAFAN CQL", 0),
     "g1_29dof_wbt_lafan_dance1_iql": ("lafan", "LAFAN IQL", 1),
     "g1_29dof_wbt_lafan_dance1_acl_ql": ("lafan", "LAFAN ACL-QL", 2),
     "g1_29dof_wbt_lafan_dance1_aw_cql": ("lafan", "LAFAN AW-CQL", 3),
     "g1_29dof_wbt_lafan_dance1_aw_cql_H50_global": ("lafan", "LAFAN AW-CQL global baseline (no phase in w)", 4),
     "g1_29dof_wbt_lafan_dance1_hong_advantage_cql": ("lafan", "LAFAN Hong-AW CQL", 5),
+    "g1_29dof_wbt_lafan_dance1_epq": ("lafan", "LAFAN EPQ", 5),
+    "g1_29dof_wbt_lafan_dance1_epq_alpha1p0": ("lafan", "LAFAN EPQ alpha=1", 7),
+    "g1_29dof_wbt_lafan_dance1_epq_alpha3p0": ("lafan", "LAFAN EPQ alpha=3", 8),
+    "g1_29dof_wbt_lafan_dance1_hong_advantage_cql_alpha1p0": ("lafan", "LAFAN Hong-AW CQL alpha=1", 5),
+    "g1_29dof_wbt_lafan_dance1_hong_advantage_cql_alpha3p0": ("lafan", "LAFAN Hong-AW CQL alpha=3", 5),
+    "g1_29dof_wbt_lafan_dance1_cql_alpha0p0": ("lafan", "LAFAN CQL alpha=0 (no conservative term)", 6),
+    "g1_29dof_wbt_lafan_dance1_cql_alpha1p0": ("lafan", "LAFAN CQL alpha=1", 7),
+    "g1_29dof_wbt_lafan_dance1_cql_alpha3p0": ("lafan", "LAFAN CQL alpha=3", 8),
+    "g1_29dof_wbt_lafan_dance1_acl_ql_v2_alpha1p0": ("lafan", "LAFAN ACL-QL v2 alpha=1", 11),
+    "g1_29dof_wbt_lafan_dance1_acl_ql_v2_alpha5p0": ("lafan", "LAFAN ACL-QL v2 alpha=5", 12),
+    "g1_29dof_wbt_lafan_dance1_acl_ql_v2_alpha3p0": ("lafan", "LAFAN ACL-QL v2 alpha=3", 12),
+    "g1_29dof_wbt_lafan_dance1_aw_cql_alpha1p0": ("lafan", "LAFAN AW-CQL alpha=1", 9),
+    "g1_29dof_wbt_lafan_dance1_aw_cql_alpha3p0": ("lafan", "LAFAN AW-CQL alpha=3", 10),
     "g1_29dof_wbt_lafan_kick_bc": ("kick", "KICK BC", 0),
     "g1_29dof_wbt_lafan_kick_cql": ("kick", "KICK CQL", 1),
     "g1_29dof_wbt_lafan_kick_iql": ("kick", "KICK IQL", 2),
@@ -87,14 +118,70 @@ METHOD_INFO = {
     "g1_29dof_wbt_lafan_kick_aw_cql": ("kick", "KICK AW-CQL", 4),
     "g1_29dof_wbt_lafan_kick_aw_cql_H50_global": ("kick", "KICK AW-CQL global baseline (no phase in w)", 5),
     "g1_29dof_wbt_lafan_kick_hong_advantage_cql": ("kick", "KICK Hong-AW CQL", 6),
+    "g1_29dof_wbt_lafan_kick_cql_alpha1p0": ("kick", "KICK CQL alpha=1", 7),
+    "g1_29dof_wbt_lafan_kick_cql_alpha3p0": ("kick", "KICK CQL alpha=3", 8),
+    "g1_29dof_wbt_lafan_kick_aw_cql_alpha1p0": ("kick", "KICK AW-CQL alpha=1", 9),
+    "g1_29dof_wbt_lafan_kick_aw_cql_alpha3p0": ("kick", "KICK AW-CQL alpha=3", 10),
     "g1_29dof_wbt_lafan_kick2_bc": ("kick2", "KICK2 BC", 0),
     "g1_29dof_wbt_lafan_kick2_cql": ("kick2", "KICK2 CQL", 1),
     "g1_29dof_wbt_lafan_kick2_iql": ("kick2", "KICK2 IQL", 2),
     "g1_29dof_wbt_lafan_kick2_acl_ql": ("kick2", "KICK2 ACL-QL", 3),
+    "g1_29dof_wbt_lafan_kick2_acl_ql_v2_alpha1p0": ("kick2", "KICK2 ACL-QL v2 alpha=1", 3),
+    "g1_29dof_wbt_lafan_kick2_acl_ql_v2_alpha5p0": ("kick2", "KICK2 ACL-QL v2 alpha=5", 3),
+    "g1_29dof_wbt_lafan_kick2_acl_ql_v2_alpha3p0": ("kick2", "KICK2 ACL-QL v2 alpha=3", 3),
     "g1_29dof_wbt_lafan_kick2_aw_cql": ("kick2", "KICK2 AW-CQL", 4),
     "g1_29dof_wbt_lafan_kick2_aw_cql_H50_global": ("kick2", "KICK2 AW-CQL global baseline (no phase in w)", 5),
     "g1_29dof_wbt_lafan_kick2_hong_advantage_cql": ("kick2", "KICK2 Hong-AW CQL", 6),
+    "g1_29dof_wbt_lafan_kick2_epq": ("kick2", "KICK2 EPQ", 6),
+    "g1_29dof_wbt_lafan_kick2_epq_alpha1p0": ("kick2", "KICK2 EPQ alpha=1", 7),
+    "g1_29dof_wbt_lafan_kick2_epq_alpha3p0": ("kick2", "KICK2 EPQ alpha=3", 8),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_H25": ("kick2", "KICK2 AW-CQL (H25)", 11),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_H100": ("kick2", "KICK2 AW-CQL (H100)", 12),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_H50_K10": ("kick2", "KICK2 AW-CQL (K=10 bins)", 13),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_H50_K40": ("kick2", "KICK2 AW-CQL (K=40 bins)", 14),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_H50_vh": ("kick2", "KICK2 AW-CQL frozen V_H baseline", 15),
+    "g1_29dof_wbt_lafan_kick2_b_arm": ("kick2", "KICK2 B-arm (LSE - wQ_D)", 16),
+    "g1_29dof_wbt_lafan_kick2_c_arm": ("kick2", "KICK2 C-arm (wLSE - Q_D)", 17),
+    "g1_29dof_wbt_lafan_kick2_asym_cql": ("kick2", "KICK2 Asym-CQL", 18),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha0p0": ("kick2", "KICK2 CQL alpha=0 (no conservative term)", 6),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha0p1": ("kick2", "KICK2 CQL alpha=0.1", 7),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha0p3": ("kick2", "KICK2 CQL alpha=0.3", 7),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha1p0": ("kick2", "KICK2 CQL alpha=1", 7),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha0p1": ("kick2", "KICK2 AW-CQL alpha=0.1", 8),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha0p3": ("kick2", "KICK2 AW-CQL alpha=0.3", 8),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha1p0": ("kick2", "KICK2 AW-CQL alpha=1", 8),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha2p0": ("kick2", "KICK2 CQL alpha=2", 8),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha3p0": ("kick2", "KICK2 CQL alpha=3", 8),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha2p0": ("kick2", "KICK2 AW-CQL alpha=2", 8),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha3p0": ("kick2", "KICK2 AW-CQL alpha=3", 8),
+    "g1_29dof_wbt_lafan_kick2_hong_advantage_cql_alpha1p0": ("kick2", "KICK2 Hong-AW CQL alpha=1", 7),
+    "g1_29dof_wbt_lafan_kick2_hong_advantage_cql_alpha3p0": ("kick2", "KICK2 Hong-AW CQL alpha=3", 8),
+    "g1_29dof_wbt_lafan_kick2_cql_alpha10p0": ("kick2", "KICK2 CQL alpha=10", 9),
+    "g1_29dof_wbt_lafan_kick2_aw_cql_alpha10p0": ("kick2", "KICK2 AW-CQL alpha=10", 10),
 }
+# AgiBot X2 Ultra: the same algorithm set on each of the three X2 datasets (validation/optional/x2_wbt_offline.sh)
+for _prefix, _group, _tag in (
+    ("x2_ultra_29dof_wbt", "x2_largebox", "X2 largebox"),
+    ("x2_ultra_29dof_wbt_lafan_kick2", "x2_kick2", "X2 kick2"),
+    ("x2_ultra_29dof_wbt_lafan_dance1", "x2_dance1", "X2 dance1"),
+):
+    for _order, (_suffix, _label) in enumerate(
+        [
+            ("bc", "BC"),
+            ("td3_bc", "TD3+BC"),
+            ("iql", "IQL"),
+            ("cql", "CQL"),
+            ("acl_ql_v2", "ACL-QL v2"),
+            ("hong_advantage_cql", "Hong-AW CQL"),
+            ("epq", "EPQ"),
+            ("aw_cql", "AW-CQL (H50)"),
+        ]
+    ):
+        METHOD_INFO[f"{_prefix}_{_suffix}"] = (_group, f"{_tag} {_label}", 10 * _order)
+        for _alpha in ("0p1", "0p3", "1p0", "2p0", "3p0", "10p0"):  # alpha sweep (validation/optional/x2_wbt_sweep.sh)
+            METHOD_INFO[f"{_prefix}_{_suffix}_alpha{_alpha}"] = (
+                _group, f"{_tag} {_label} alpha={_alpha.replace('p0', '').replace('p', '.')}", 10 * _order + 1)
+
 # (method, group, label, order, seeds) rows re-used from another table, restricted to `seeds`
 SHARED_ROWS = [
     ("g1_29dof_wbt_aw_cql_H50", "h_sweep", "AW-CQL (H50, main arm)", 1, None),
@@ -111,8 +198,11 @@ GROUP_TITLES = {
     "alpha_sweep": "Conservative weight alpha (largebox; alpha=5 is the main table)",
     "bin_sweep": "Progress-bin sensitivity of b(kappa) (seeds 1-5; K=1 is the global baseline, K=20 the main arm)",
     "lafan": "LAFAN dance1 cross-motion (seeds 1-5)",
-    "kick": "LAFAN single-kick cross-motion (fightAndSports1_subject4 f1728-1858)",
+    "kick": "LAFAN single front-kick cross-motion (fight1_subject3 f4999-5116)",
     "kick2": "LAFAN double-kick cross-motion (fight1_subject3 f5000-5241, two bottlenecks)",
+    "x2_largebox": "AgiBot X2 Ultra, OMOMO largebox (sub3_largebox_003)",
+    "x2_kick2": "AgiBot X2 Ultra, LAFAN double kick (fight1_subject3 f5000-5241, knee speed limited)",
+    "x2_dance1": "AgiBot X2 Ultra, LAFAN dance1 (dance1_subject3 f172-412)",
     "other": "Other runs",
 }
 
@@ -147,16 +237,21 @@ def load_run(run_dir: Path) -> RunResult | None:
     if not events:
         print(f"skip (no tfevents): {run_dir.name}")
         return None
-    ea = EventAccumulator(str(events[0]), size_guidance={"scalars": 0})
-    ea.Reload()
-    tags = set(ea.Tags()["scalars"])
-    if EVAL_STEP_TAG not in tags:
+    # One file from training; offline_eval_checkpoints.py adds another with the post-hoc Eval/* scalars.
+    # Files are merged in name (= time) order, a later file overriding the same step of an earlier one.
+    scalars: dict[str, dict[int, float]] = {}
+    for events_file in events:
+        ea = EventAccumulator(str(events_file), size_guidance={"scalars": 0})
+        ea.Reload()
+        for tag in ea.Tags()["scalars"]:
+            scalars.setdefault(tag, {}).update({e.step: e.value for e in ea.Scalars(tag)})
+    if EVAL_STEP_TAG not in scalars:
         print(f"skip (no eval scalars): {run_dir.name}")
         return None
-    steps = sorted({e.step for e in ea.Scalars(EVAL_STEP_TAG)})
+    steps = sorted(scalars[EVAL_STEP_TAG])
     curves: dict[str, list[float]] = {}
     for key, (tag, _, fill_zero) in METRICS.items():
-        values = {e.step: e.value for e in ea.Scalars(tag)} if tag in tags else {}
+        values = scalars.get(tag, {})
         if not values and not fill_zero:
             continue
         curves[key] = [values.get(s, 0.0 if fill_zero else math.nan) for s in steps]

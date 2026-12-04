@@ -148,3 +148,48 @@ def test_acl_agent_uses_plain_adam_for_acl_modules() -> None:
     source = inspect.getsource(acl_ql_agent.ACLQLAgent.setup)
     assert "optim.Adam(" in source and "optim.AdamW(" not in source
     assert "weight_decay" not in source
+
+
+def test_acl_v2_config_is_registered_and_differs_only_in_the_two_switches() -> None:
+    v1 = EXP_DEFAULTS["g1_29dof_wbt_acl_ql"].algo.config
+    v2 = EXP_DEFAULTS["g1_29dof_wbt_acl_ql_v2"].algo.config
+    assert v1.acl_per_sample_weighting is False and v1.acl_behavior_bc_loss == "mse"
+    assert v2.acl_per_sample_weighting is True and v2.acl_behavior_bc_loss == "nll"
+    assert {**v1.__dict__, "acl_per_sample_weighting": True, "acl_behavior_bc_loss": "nll"} == v2.__dict__
+    assert EXP_DEFAULTS["g1_29dof_wbt_acl_ql_v2"].algo._target_ == "holosoma.agents.acl_ql.acl_ql_agent.ACLQLAgent"
+
+
+def test_acl_per_sample_weighted_q_differs_from_mean_times_mean() -> None:
+    # Eq. (25) E_{a~pi}[w Q] keeps the within-state covariance of w and Q; mean(w)*mean(Q) drops it.
+    torch.manual_seed(0)
+    batch, repeat = 5, 10
+    w = torch.rand(batch, repeat)
+    q = torch.randn(batch, repeat)
+    per_sample = (w * q).mean(dim=1)
+    v1 = w.mean(dim=1) * q.mean(dim=1)
+    cov = ((w - w.mean(1, keepdim=True)) * (q - q.mean(1, keepdim=True))).mean(dim=1)
+    torch.testing.assert_close(per_sample, v1 + cov)
+    assert not torch.allclose(per_sample, v1)
+
+
+def test_acl_losses_accept_per_sample_mu_side_with_expanded_beta_side() -> None:
+    batch, repeat = 4, 3
+    net = ACLWeightNetwork(obs_dim=3, action_dim=2, hidden_dim=8, num_layers=2)
+    obs = torch.randn(batch, 3)
+    expanded_obs = obs[:, None, :].expand(batch, repeat, -1).reshape(batch * repeat, -1)
+    w_mu, _ = net(expanded_obs, torch.randn(batch * repeat, 2))
+    _, w_beta = net(obs, torch.randn(batch, 2))
+    m_mu = torch.rand(batch * repeat)
+    m_beta = torch.rand(batch)
+    mono = compute_acl_monotonicity_loss(w_mu, w_beta, m_mu, m_beta)
+    ord_loss, cql_loss = compute_acl_surrogate_loss(
+        w_mu,
+        w_beta.repeat_interleave(repeat),
+        log_mu=torch.randn(batch * repeat),
+        log_beta=torch.randn(batch).repeat_interleave(repeat),
+        d_ord=(1.0 - m_mu),
+        d_cql=m_mu,
+        alpha=5.0,
+    )
+    (mono + ord_loss + cql_loss).backward()
+    assert all(torch.isfinite(p.grad).all() for p in net.parameters() if p.grad is not None)

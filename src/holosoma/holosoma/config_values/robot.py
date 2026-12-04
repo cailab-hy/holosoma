@@ -1500,9 +1500,478 @@ k1_23dof = RobotConfig(
     knee_joint_min_threshold=0.2,
 )
 
+# ---------------------------------------------------------------------------
+# AgiBot X2 Ultra, 29 DoF: 6 per leg, 3 waist (yaw, pitch, roll), 7 per arm.
+# The two head joints of the 31-DoF robot are locked at zero and merged into
+# torso_link, as in x2_lab where policies never command them. Joint order follows
+# the URDF/MJCF (src/holosoma/holosoma/data/robots/x2, scripts/build_x2_assets.py)
+# and x2_lab's X2_POLICY_JOINT_NAMES.
+#
+# PD gains, default pose and effort limits follow x2_lab (AimDK gains), except the waist
+# pitch/roll effort limit (see _X2_WAIST_MOTORS). Armature and joint friction come from
+# x2_lab's system identification (x2_sysid_params.yaml, 2026-10-16); joint velocity limits
+# from the official AgiBot X2 Ultra URDF v1.3.0 (nameplate "X2 Ultra", not "X2 Ultra -N").
+# ---------------------------------------------------------------------------
+# Motor class: (effort [N m], velocity [rad/s], armature [kg m^2],
+#               Coulomb friction [N m], viscous friction [N m s/rad])
+_X2_MOTOR_PARAMS = {
+    "m118": (118.0, 11.936, 0.026, 0.95, 0.35),  # hips, knees, waist yaw (measured)
+    "m36": (36.0, 13.088, 0.003, 0.33, 0.12),  # ankle pitch, shoulder pitch/roll (measured)
+    "m24": (24.0, 15.077, 0.003, 0.33, 0.12),  # ankle roll, shoulder yaw, elbow, wrist yaw (measured)
+    "waist": (24.0, 13.088, 0.003, 0.33, 0.12),  # waist pitch/roll (not measured, see below)
+    "m5": (2.2, 4.188, 0.001, 0.10, 0.02),  # wrist pitch/roll (estimated)
+}
+
+# Per-joint motor class in dof order.
+_X2_LEG_MOTORS = ["m118"] * 4 + ["m36", "m24"]  # hip_pitch, hip_roll, hip_yaw, knee, ankle_pitch, ankle_roll
+# Waist pitch/roll were not identified; they use the 24 Nm motor (AgiBot datasheet) and take
+# that group's measured dynamics. x2_lab and the official URDF v1.3.0 give 48 Nm for these
+# two joints (x2_lab with armature 0.010); the velocity limit is the official one.
+_X2_WAIST_MOTORS = ["m118", "waist", "waist"]  # yaw, pitch, roll
+_X2_ARM_MOTORS = ["m36", "m36", "m24", "m24", "m24", "m5", "m5"]  # shoulder p/r/y, elbow, wrist y/p/r
+_X2_MOTORS = _X2_LEG_MOTORS + _X2_LEG_MOTORS + _X2_WAIST_MOTORS + _X2_ARM_MOTORS + _X2_ARM_MOTORS
+
+
+def _x2_per_motor(index: int):
+    return [_X2_MOTOR_PARAMS[motor][index] for motor in _X2_MOTORS]
+
+
+x2_ultra_29dof = RobotConfig(
+    num_bodies=32,
+    dof_obs_size=29,
+    actions_dim=29,
+    policy_obs_dim=-1,
+    critic_obs_dim=-1,
+    algo_obs_dim_dict={},
+    key_bodies=["left_foot_contact_point", "right_foot_contact_point"],
+    num_feet=2,
+    foot_body_name="ankle_roll_link",
+    foot_height_name="foot_contact_point",
+    knee_name="knee_link",
+    torso_name="torso_link",
+    dof_names=[
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "waist_yaw_joint",
+        "waist_pitch_joint",
+        "waist_roll_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_roll_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+    ],
+    upper_dof_names=[
+        "waist_yaw_joint",
+        "waist_pitch_joint",
+        "waist_roll_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_roll_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+    ],
+    upper_left_arm_dof_names=[
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_roll_joint",
+    ],
+    upper_right_arm_dof_names=[
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+    ],
+    lower_dof_names=[
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+    ],
+    has_torso=True,
+    has_upper_body_dof=True,
+    left_ankle_dof_names=["left_ankle_pitch_joint", "left_ankle_roll_joint"],
+    right_ankle_dof_names=["right_ankle_pitch_joint", "right_ankle_roll_joint"],
+    knee_dof_names=["left_knee_joint", "right_knee_joint"],
+    hips_dof_names=[
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+    ],
+    # Joint limits from x2_lab's x2_ultra.xml.
+    dof_pos_lower_limit_list=[
+        -2.704,  # left_hip_pitch
+        -0.235,  # left_hip_roll
+        -1.684,  # left_hip_yaw
+        0,  # left_knee
+        -0.803,  # left_ankle_pitch
+        -0.262,  # left_ankle_roll
+        -2.704,  # right_hip_pitch
+        -2.906,  # right_hip_roll
+        -3.43,  # right_hip_yaw
+        0,  # right_knee
+        -0.803,  # right_ankle_pitch
+        -0.2625,  # right_ankle_roll
+        -3.43,  # waist_yaw
+        -0.314,  # waist_pitch
+        -0.488,  # waist_roll
+        -3.08,  # left_shoulder_pitch
+        -0.061,  # left_shoulder_roll
+        -2.556,  # left_shoulder_yaw
+        -2.3556,  # left_elbow
+        -2.556,  # left_wrist_yaw
+        -0.558,  # left_wrist_pitch
+        -1.571,  # left_wrist_roll
+        -3.08,  # right_shoulder_pitch
+        -2.993,  # right_shoulder_roll
+        -2.556,  # right_shoulder_yaw
+        -2.3556,  # right_elbow
+        -2.556,  # right_wrist_yaw
+        -0.558,  # right_wrist_pitch
+        -0.724,  # right_wrist_roll
+    ],
+    dof_pos_upper_limit_list=[
+        2.556,  # left_hip_pitch
+        2.906,  # left_hip_roll
+        3.43,  # left_hip_yaw
+        2.4073,  # left_knee
+        0.453,  # left_ankle_pitch
+        0.262,  # left_ankle_roll
+        2.556,  # right_hip_pitch
+        0.235,  # right_hip_roll
+        1.684,  # right_hip_yaw
+        2.4073,  # right_knee
+        0.453,  # right_ankle_pitch
+        0.2625,  # right_ankle_roll
+        2.382,  # waist_yaw
+        0.314,  # waist_pitch
+        0.488,  # waist_roll
+        2.04,  # left_shoulder_pitch
+        2.993,  # left_shoulder_roll
+        2.556,  # left_shoulder_yaw
+        0,  # left_elbow
+        2.556,  # left_wrist_yaw
+        0.558,  # left_wrist_pitch
+        0.724,  # left_wrist_roll
+        2.04,  # right_shoulder_pitch
+        0.061,  # right_shoulder_roll
+        2.556,  # right_shoulder_yaw
+        0,  # right_elbow
+        2.556,  # right_wrist_yaw
+        0.558,  # right_wrist_pitch
+        1.571,  # right_wrist_roll
+    ],
+    dof_vel_limit_list=_x2_per_motor(1),
+    dof_effort_limit_list=_x2_per_motor(0),
+    dof_armature_list=_x2_per_motor(2),
+    # IsaacSim's joint friction model: static = dynamic = identified Coulomb friction,
+    # plus the identified viscous term. MuJoCo reads the same values from the MJCF.
+    dof_joint_friction_list=_x2_per_motor(3),
+    dof_joint_dynamic_friction_list=_x2_per_motor(3),
+    dof_joint_viscous_friction_list=_x2_per_motor(4),
+    # Depth-first order of the URDF tree; the foot contact points are kept via
+    # dont_collapse="true".
+    body_names=[
+        "pelvis",
+        "left_hip_pitch_link",
+        "left_hip_roll_link",
+        "left_hip_yaw_link",
+        "left_knee_link",
+        "left_ankle_pitch_link",
+        "left_ankle_roll_link",
+        "left_foot_contact_point",
+        "right_hip_pitch_link",
+        "right_hip_roll_link",
+        "right_hip_yaw_link",
+        "right_knee_link",
+        "right_ankle_pitch_link",
+        "right_ankle_roll_link",
+        "right_foot_contact_point",
+        "waist_yaw_link",
+        "waist_pitch_link",
+        "torso_link",
+        "left_shoulder_pitch_link",
+        "left_shoulder_roll_link",
+        "left_shoulder_yaw_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "left_wrist_pitch_link",
+        "left_wrist_roll_link",
+        "right_shoulder_pitch_link",
+        "right_shoulder_roll_link",
+        "right_shoulder_yaw_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link",
+        "right_wrist_pitch_link",
+        "right_wrist_roll_link",
+    ],
+    terminate_after_contacts_on=["pelvis", "torso", "shoulder", "hip"],
+    penalize_contacts_on=["pelvis", "torso", "shoulder", "hip"],
+    init_state=RobotInitState(
+        pos=[0.0, 0.0, 0.66],  # x,y,z [m]
+        rot=[0.0, 0.0, 0.0, 1.0],  # x,y,z,w [quat]
+        lin_vel=[0.0, 0.0, 0.0],  # x,y,z [m/s]
+        ang_vel=[0.0, 0.0, 0.0],  # x,y,z [rad/s]
+        # Same standing pose as x2_lab's X2_DEFAULT_JOINT_POS.
+        default_joint_angles={
+            "left_hip_pitch_joint": -0.312,
+            "left_hip_roll_joint": 0.0,
+            "left_hip_yaw_joint": 0.0,
+            "left_knee_joint": 0.669,
+            "left_ankle_pitch_joint": -0.363,
+            "left_ankle_roll_joint": 0.0,
+            "right_hip_pitch_joint": -0.312,
+            "right_hip_roll_joint": 0.0,
+            "right_hip_yaw_joint": 0.0,
+            "right_knee_joint": 0.669,
+            "right_ankle_pitch_joint": -0.363,
+            "right_ankle_roll_joint": 0.0,
+            "waist_yaw_joint": 0.0,
+            "waist_pitch_joint": 0.0,
+            "waist_roll_joint": 0.0,
+            "left_shoulder_pitch_joint": 0.2,
+            "left_shoulder_roll_joint": 0.2,
+            "left_shoulder_yaw_joint": 0.0,
+            "left_elbow_joint": -0.3,
+            "left_wrist_yaw_joint": 0.0,
+            "left_wrist_pitch_joint": 0.0,
+            "left_wrist_roll_joint": 0.0,
+            "right_shoulder_pitch_joint": 0.2,
+            "right_shoulder_roll_joint": -0.2,
+            "right_shoulder_yaw_joint": 0.0,
+            "right_elbow_joint": -0.3,
+            "right_wrist_yaw_joint": 0.0,
+            "right_wrist_pitch_joint": 0.0,
+            "right_wrist_roll_joint": 0.0,
+        },
+    ),
+    randomize_link_body_names=[
+        "pelvis",
+        "torso_link",
+        "left_hip_pitch_link",
+        "left_hip_roll_link",
+        "left_hip_yaw_link",
+        "left_knee_link",
+        "right_hip_pitch_link",
+        "right_hip_roll_link",
+        "right_hip_yaw_link",
+        "right_knee_link",
+    ],
+    waist_dof_names=["waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint"],
+    waist_yaw_dof_name="waist_yaw_joint",
+    waist_roll_dof_name="waist_roll_joint",
+    waist_pitch_dof_name="waist_pitch_joint",
+    arm_dof_names=[
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_roll_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+    ],
+    left_arm_dof_names=[
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_roll_joint",
+    ],
+    right_arm_dof_names=[
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+    ],
+    symmetry_joint_names={
+        "left_hip_pitch_joint": "right_hip_pitch_joint",
+        "left_hip_roll_joint": "right_hip_roll_joint",
+        "left_hip_yaw_joint": "right_hip_yaw_joint",
+        "left_knee_joint": "right_knee_joint",
+        "left_ankle_pitch_joint": "right_ankle_pitch_joint",
+        "left_ankle_roll_joint": "right_ankle_roll_joint",
+        "right_hip_pitch_joint": "left_hip_pitch_joint",
+        "right_hip_roll_joint": "left_hip_roll_joint",
+        "right_hip_yaw_joint": "left_hip_yaw_joint",
+        "right_knee_joint": "left_knee_joint",
+        "right_ankle_pitch_joint": "left_ankle_pitch_joint",
+        "right_ankle_roll_joint": "left_ankle_roll_joint",
+        "waist_yaw_joint": "waist_yaw_joint",
+        "waist_pitch_joint": "waist_pitch_joint",
+        "waist_roll_joint": "waist_roll_joint",
+        "left_shoulder_pitch_joint": "right_shoulder_pitch_joint",
+        "left_shoulder_roll_joint": "right_shoulder_roll_joint",
+        "left_shoulder_yaw_joint": "right_shoulder_yaw_joint",
+        "left_elbow_joint": "right_elbow_joint",
+        "left_wrist_yaw_joint": "right_wrist_yaw_joint",
+        "left_wrist_pitch_joint": "right_wrist_pitch_joint",
+        "left_wrist_roll_joint": "right_wrist_roll_joint",
+        "right_shoulder_pitch_joint": "left_shoulder_pitch_joint",
+        "right_shoulder_roll_joint": "left_shoulder_roll_joint",
+        "right_shoulder_yaw_joint": "left_shoulder_yaw_joint",
+        "right_elbow_joint": "left_elbow_joint",
+        "right_wrist_yaw_joint": "left_wrist_yaw_joint",
+        "right_wrist_pitch_joint": "left_wrist_pitch_joint",
+        "right_wrist_roll_joint": "left_wrist_roll_joint",
+    },
+    flip_sign_joint_names=[
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_ankle_roll_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_ankle_roll_joint",
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_wrist_yaw_joint",
+        "left_wrist_roll_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_wrist_yaw_joint",
+        "right_wrist_roll_joint",
+    ],
+    apply_dof_armature_in_isaacgym=True,
+    contact_pairs_multiplier=16,
+    control=RobotControlConfig(
+        control_type="P",
+        # Keys are matched as substrings of the dof name (without "_joint").
+        stiffness={
+            "hip_pitch": 120.0,
+            "hip_roll": 100.0,
+            "hip_yaw": 100.0,
+            "knee": 150.0,
+            "ankle_pitch": 40.0,
+            "ankle_roll": 40.0,
+            "waist_yaw": 100.0,
+            "waist_pitch": 200.0,
+            "waist_roll": 200.0,
+            "shoulder_pitch": 50.0,
+            "shoulder_roll": 50.0,
+            "shoulder_yaw": 50.0,
+            "elbow": 50.0,
+            "wrist_yaw": 20.0,
+            "wrist_pitch": 20.0,
+            "wrist_roll": 20.0,
+        },
+        damping={
+            "hip_pitch": 5.0,
+            "hip_roll": 4.0,
+            "hip_yaw": 4.0,
+            "knee": 5.0,
+            "ankle_pitch": 2.0,
+            "ankle_roll": 2.0,
+            "waist_yaw": 4.0,
+            "waist_pitch": 5.0,
+            "waist_roll": 5.0,
+            "shoulder_pitch": 3.0,
+            "shoulder_roll": 3.0,
+            "shoulder_yaw": 3.0,
+            "elbow": 3.0,
+            "wrist_yaw": 2.0,
+            "wrist_pitch": 2.0,
+            "wrist_roll": 2.0,
+        },
+        # Per-joint scale = 0.25 * effort_limit / kp, the formula of x2_lab's
+        # X2_TRACKING_ACTION_SCALE. Waist pitch/roll differ from x2_lab (24 Nm here, 48 Nm
+        # there: scale 0.03 instead of 0.06), so policies do not transfer unchanged.
+        action_scale=0.25,
+        action_scales_by_effort_limit_over_p_gain=True,
+        action_clip_value=100.0,
+        clip_actions=True,
+        clip_torques=True,
+    ),
+    asset=RobotAssetConfig(
+        asset_root="@holosoma/data/robots",
+        collapse_fixed_joints=True,
+        replace_cylinder_with_capsule=True,
+        flip_visual_attachments=False,
+        armature=0.001,
+        thickness=0.01,
+        max_angular_velocity=1000.0,
+        max_linear_velocity=1000.0,
+        angular_damping=0.0,
+        linear_damping=0.0,
+        urdf_file="x2/x2_ultra_29dof.urdf",
+        usd_file=None,
+        xml_file="x2/x2_ultra_29dof.xml",
+        robot_type="x2_ultra_29dof",
+        enable_self_collisions=True,
+        default_dof_drive_mode=3,
+        fix_base_link=False,
+    ),
+    bridge=RobotBridgeConfig(
+        # No holosoma bridge/SDK adapter exists for X2 yet; sim2sim and real-robot
+        # deployment go through x2_deploy (AimDK ROS 2).
+        sdk_type="x2",
+        motor_type="serial",
+    ),
+    knee_joint_min_threshold=0.2,
+)
+
 DEFAULTS = {
     "g1_29dof": g1_29dof,
     "t1_29dof_waist_wrist": t1_29dof_waist_wrist,
     "g1_29dof_w_object": g1_29dof_w_object,
     "k1_23dof": k1_23dof,
+    "x2_ultra_29dof": x2_ultra_29dof,
 }

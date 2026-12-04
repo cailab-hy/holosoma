@@ -12,6 +12,7 @@ checkpoint (`model_0100000.pt`) already exists under `logs/WholeBodyTracking/` i
 | LAFAN cross-motion | `g1_wbt_lafan/run_lafan_table.sh` (CQL, IQL, ACL-QL, AW-CQL) | 1-3 | Cross-motion table |
 | LAFAN single-kick | `g1_wbt_kick/run_kick_table.sh` (CQL, IQL, ACL-QL, AW-CQL; motion fightAndSports1_subject4 f1728-1858, one hazard) | 1-5 | Cross-motion table |
 | Optional | `optional/g1_wbt_td3_bc.sh`, `optional/g1_wbt_cql_alpha_sweep.sh` | 1-3 | - |
+| Alpha grid (G1 + X2) | `optional/offline_queue.sh` (shared job queue of the workers, state in `logs/alpha_grid_queue2/` (the first state dir `logs/alpha_grid_queue/` is frozen); since 2026-11-25 every sweep uses alpha 0.3/1/2/3/5 for CQL, PRe-CQL, Hong-AW CQL, EPQ, ACL-QL v2, plus BC and IQL, on both robots; new runs train without the simulator evaluation and are evaluated afterwards on 91k-100k) | 1-5 | Alpha tables |
 
 ```bash
 bash validation/run_all.sh                          # every table below, in order (skips finished seeds)

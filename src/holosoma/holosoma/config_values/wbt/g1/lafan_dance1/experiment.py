@@ -7,6 +7,8 @@ from holosoma.config_types.algo import (
     ACLQLConfig,
     DWCQLAlgoConfig,
     DWCQLConfig,
+    EPQAlgoConfig,
+    EPQConfig,
     HongAdvantageCQLAlgoConfig,
     HongAdvantageCQLConfig,
     WBCAlgoConfig,
@@ -622,6 +624,20 @@ g1_29dof_wbt_lafan_dance1_hong_advantage_cql = replace(
 )
 
 
+# EPQ (Yeom et al., NeurIPS 2024): paired with CQL (same dataset and CQL hyperparameters, alpha = cql_weight);
+# the CQL bracket is scaled by max(w^Q * f, clip) and the Bellman residual by max(c_min, w^Q). Needs
+# <h5>.epq_is_weight.npz (scripts/epq_precompute_is_weight.py); the VAE behaviour model is trained in setup().
+g1_29dof_wbt_lafan_dance1_epq = replace(
+    g1_29dof_wbt_lafan_dance1_cql,
+    training=replace(g1_29dof_wbt_lafan_dance1_cql.training, name="g1_29dof_wbt_lafan_dance1_epq_manager"),
+    algo=EPQAlgoConfig(
+        _target_="holosoma.agents.epq.epq_agent.EPQAgent",
+        _recursive_=False,
+        config=EPQConfig(**asdict(g1_29dof_wbt_lafan_dance1_cql.algo.config)),
+    ),
+)
+
+
 __all__ = [
     "g1_29dof_wbt_lafan_dance1",
     "g1_29dof_wbt_lafan_dance1_acl_ql",
@@ -631,6 +647,7 @@ __all__ = [
     "g1_29dof_wbt_lafan_dance1_c_arm",
     "g1_29dof_wbt_lafan_dance1_cql",
     "g1_29dof_wbt_lafan_dance1_hong_advantage_cql",
+    "g1_29dof_wbt_lafan_dance1_epq",
     "g1_29dof_wbt_lafan_dance1_dw_cql",
     "g1_29dof_wbt_lafan_dance1_fast_sac",
     "g1_29dof_wbt_lafan_dance1_fast_sac_episode_data",

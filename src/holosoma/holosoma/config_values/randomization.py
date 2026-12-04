@@ -9,6 +9,8 @@ from holosoma.config_values.wbt.g1.lafan_dance1.randomization import (
 from holosoma.config_values.wbt.t1.randomization import t1_29dof_wbt_randomization
 from holosoma.config_values.wbt.k1.lafan_dance1.randomization import k1_23dof_wbt_lafan_dance1_randomization
 from holosoma.config_values.wbt.k1.randomization import k1_23dof_wbt_randomization
+from holosoma.config_values.wbt.x2.lafan_dance1.randomization import x2_ultra_29dof_wbt_lafan_dance1_randomization
+from holosoma.config_values.wbt.x2.randomization import x2_ultra_29dof_wbt_randomization
 
 none = none = RandomizationManagerCfg()
 
@@ -22,4 +24,6 @@ DEFAULTS = {
     "g1_29dof_wbt_w_object": g1_29dof_wbt_randomization_w_object,
     "k1_23dof_wbt": k1_23dof_wbt_randomization,
     "k1_23dof_wbt_lafan_dance1": k1_23dof_wbt_lafan_dance1_randomization,
+    "x2_ultra_29dof_wbt": x2_ultra_29dof_wbt_randomization,
+    "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1_randomization,
 }

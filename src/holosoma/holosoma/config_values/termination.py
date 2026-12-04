@@ -18,6 +18,11 @@ from holosoma.config_values.wbt.k1.termination import (
     k1_23dof_wbt_termination,
     k1_23dof_wbt_termination_offline_collect,
 )
+from holosoma.config_values.wbt.x2.lafan_dance1.termination import x2_ultra_29dof_wbt_lafan_dance1_termination
+from holosoma.config_values.wbt.x2.termination import (
+    x2_ultra_29dof_wbt_termination,
+    x2_ultra_29dof_wbt_termination_offline_collect,
+)
 
 none = None
 
@@ -35,4 +40,7 @@ DEFAULTS = {
     "k1_23dof_wbt": k1_23dof_wbt_termination,
     "k1_23dof_wbt_offline_collect": k1_23dof_wbt_termination_offline_collect,
     "k1_23dof_wbt_lafan_dance1": k1_23dof_wbt_lafan_dance1_termination,
+    "x2_ultra_29dof_wbt": x2_ultra_29dof_wbt_termination,
+    "x2_ultra_29dof_wbt_offline_collect": x2_ultra_29dof_wbt_termination_offline_collect,
+    "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1_termination,
 }

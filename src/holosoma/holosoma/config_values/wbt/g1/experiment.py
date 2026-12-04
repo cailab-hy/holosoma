@@ -9,6 +9,8 @@ from holosoma.config_types.algo import (
     AWCQLConfig,
     ODPRCQLAlgoConfig,
     ODPRCQLConfig,
+    EPQAlgoConfig,
+    EPQConfig,
     HongAdvantageCQLAlgoConfig,
     HongAdvantageCQLConfig,
     DWCQLAlgoConfig,
@@ -618,6 +620,20 @@ g1_29dof_wbt_hong_advantage_cql = replace(
 )
 
 
+# EPQ (Yeom et al., NeurIPS 2024): paired with CQL (same dataset and CQL hyperparameters, alpha = cql_weight);
+# the CQL bracket is scaled by max(w^Q * f, clip) and the Bellman residual by max(c_min, w^Q). Needs
+# <h5>.epq_is_weight.npz (scripts/epq_precompute_is_weight.py); the VAE behaviour model is trained in setup().
+g1_29dof_wbt_epq = replace(
+    g1_29dof_wbt_cql,
+    training=replace(g1_29dof_wbt_cql.training, name="g1_29dof_wbt_epq_manager"),
+    algo=EPQAlgoConfig(
+        _target_="holosoma.agents.epq.epq_agent.EPQAgent",
+        _recursive_=False,
+        config=EPQConfig(**asdict(g1_29dof_wbt_cql.algo.config)),
+    ),
+)
+
+
 g1_29dof_wbt_b_arm = replace(
     g1_29dof_wbt_aw_cql,
     training=replace(g1_29dof_wbt_aw_cql.training, name="g1_29dof_wbt_b_arm_manager_pu1_4096_seed2"),
@@ -679,6 +695,22 @@ g1_29dof_wbt_acl_ql_rms = replace(
     algo=replace(
         g1_29dof_wbt_acl_ql.algo,
         config=replace(g1_29dof_wbt_acl_ql.algo.config, acl_distance_mode="rms"),
+    ),
+)
+
+# ACL-QL v2: paper-faithful Eq. (25) per-sample w_mu(s,a) Q(s,a) over the sampled policy actions
+# (v1 averaged w and Q over the samples first) and a behavior policy whose Gaussian std is trained
+# (NLL BC), so log pi_beta in Eqs. (20)-(21) is a calibrated density.
+g1_29dof_wbt_acl_ql_v2 = replace(
+    g1_29dof_wbt_acl_ql,
+    training=replace(g1_29dof_wbt_acl_ql.training, name="g1_29dof_wbt_acl_ql_v2_manager_seed1"),
+    algo=replace(
+        g1_29dof_wbt_acl_ql.algo,
+        config=replace(
+            g1_29dof_wbt_acl_ql.algo.config,
+            acl_per_sample_weighting=True,
+            acl_behavior_bc_loss="nll",
+        ),
     ),
 )
 
@@ -1288,11 +1320,13 @@ __all__ = [
     "g1_29dof_wbt",
     "g1_29dof_wbt_acl_ql",
     "g1_29dof_wbt_acl_ql_rms",
+    "g1_29dof_wbt_acl_ql_v2",
     "g1_29dof_wbt_asym_cql",
     "g1_29dof_wbt_aw_cql",
     "g1_29dof_wbt_aw_cql_w_object",
     "g1_29dof_wbt_odpr_cql",
     "g1_29dof_wbt_hong_advantage_cql",
+    "g1_29dof_wbt_epq",
     "g1_29dof_wbt_b_arm",
     "g1_29dof_wbt_bc",
     "g1_29dof_wbt_bc_w_object",

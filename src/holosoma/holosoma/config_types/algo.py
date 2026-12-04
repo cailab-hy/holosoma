@@ -802,6 +802,60 @@ class HongAdvantageCQLConfig(CQLConfig):
 
 
 @dataclass(frozen=True)
+class EPQConfig(CQLConfig):
+    """Exclusively Penalized Q-learning (Yeom et al., NeurIPS 2024; official code hyeon1996/EPQ).
+
+    CQL whose conservative bracket is scaled per sample by w = max(w^Q * f, tot_weight_clip), where
+    f(s) = E_{a~pi}[exp(-max(0, log beta_hat(a|s) - tau * rho) / ratio_temp)] is the penalty
+    adaptation factor (rho = |A| log 0.5, log beta_hat from a VAE behaviour model) and w^Q is the
+    prioritized-dataset IS weight precomputed by scripts/epq_precompute_is_weight.py. The Bellman
+    residual is weighted by max(c_min, w^Q). Defaults follow the official *-full-replay-v2 configs, except
+    epq_tau, which follows the official high-dimensional (Adroit) configs.
+    """
+
+    epq_is_weight_path: str = ""
+    """Path to the .epq_is_weight.npz sidecar; empty = offline_dataset_path + '.epq_is_weight.npz'."""
+
+    epq_use_prioritized_dataset: bool = True
+    """True = EPQ (with PD). False = EPQ (w/o PD): w^Q = 1, so only the penalty adaptation factor acts."""
+
+    epq_tau: float = 0.1
+    """Penalty threshold as a multiple of rho = |A| log 0.5. Official: 0.2-10 on MuJoCo (|A|=3-6), 0.05-0.2 on
+    Adroit (|A|=24-30). With |A|=29 and the VAE proxy log beta_hat ~ -2 on dataset-like actions, tau=1.0
+    (threshold -20.1) marks every policy action in-distribution and drives f to 0, so the Adroit range is used."""
+
+    epq_ratio_temp: float = 1.0
+    """Temperature of exp(-max(0, log beta_hat - threshold) / ratio_temp) (official ratio_temp)."""
+
+    epq_c_min: float = 0.2
+    """IS-weight floor for the Bellman residual, max(c_min, w^Q) (official c_min)."""
+
+    epq_tot_weight_clip: float = 0.005
+    """Floor of the conservative-bracket weight max(w^Q * f, clip) (official tot_weight_clip)."""
+
+    epq_logsum: bool = False
+    """log beta_hat by logsumexp over epq_logn decoded actions per policy action (official logsum)."""
+
+    epq_logn: int = 1
+    """Number of VAE decodes per policy action when epq_logsum is True (official logn)."""
+
+    epq_vae_learning_rate: float = 1e-4
+    """Adam learning rate of the VAE behaviour model (official: policy_lr)."""
+
+    epq_vae_kl_weight: float = 0.5
+    """KL weight of the VAE loss (official kl_weight)."""
+
+    epq_vae_hidden_dim: int = 512
+    """Hidden width of the VAE encoder/decoder (official: 512-512)."""
+
+    epq_vae_pretrain_steps: int = 200000
+    """VAE behaviour-cloning steps before training (official: a separate 2M-step VAE_bc run)."""
+
+    epq_vae_online_update: bool = True
+    """Keep updating the VAE every training step, as the official trainer does."""
+
+
+@dataclass(frozen=True)
 class AWCQLConfig(CQLConfig):
     """Advantage-Weighted CQL configuration (AW-CQL v0).
 
@@ -857,6 +911,16 @@ class ACLQLConfig(CQLConfig):
 
     acl_behavior_learning_rate: float = 3e-4
     """Learning rate for the separately trained behavior policy."""
+
+    acl_per_sample_weighting: bool = False
+    """True: Eq. (25) E_{a~pi}[w_mu(s,a) Q(s,a)] is the mean over the sampled policy actions of the
+    per-sample product, with m(s,a_mu), d_ord/d_cql and log pi per sampled action (Eq. 14, 18-21).
+    False (v1): w_mu, Q, the action distance and log pi are first averaged over the samples of a state."""
+
+    acl_behavior_bc_loss: Literal["mse", "nll"] = "mse"
+    """Behavior-policy BC objective. 'mse': Eq. (22) on the deterministic mean action only, so the
+    Gaussian head's std stays at its initialisation. 'nll': Gaussian negative log-likelihood of the
+    dataset action (mean and std), so log pi_beta in Eqs. (20)-(21) is a calibrated density."""
 
 
 @dataclass(frozen=True)
@@ -2225,6 +2289,20 @@ class HongAdvantageCQLAlgoConfig:
 
 
 @dataclass(frozen=True)
+class EPQAlgoConfig:
+    """Configuration for EPQ (Exclusively Penalized Q-learning)."""
+
+    _target_: str
+    """Target algorithm class."""
+
+    _recursive_: bool
+    """Whether to recursively instantiate."""
+
+    config: EPQConfig
+    """Algorithm-specific configuration."""
+
+
+@dataclass(frozen=True)
 class ODPRCQLAlgoConfig:
     """Configuration for ODPR-CQL."""
 
@@ -2422,6 +2500,7 @@ AlgoInitConfig = Union[
     AWCQLConfig,
     ODPRCQLConfig,
     HongAdvantageCQLConfig,
+    EPQConfig,
     AsymCQLConfig,
     ACLQLConfig,
     DWCQLConfig,
@@ -2446,6 +2525,7 @@ AlgoConfig = Union[
     AWCQLAlgoConfig,
     ODPRCQLAlgoConfig,
     HongAdvantageCQLAlgoConfig,
+    EPQAlgoConfig,
     AsymCQLAlgoConfig,
     ACLQLAlgoConfig,
     DWCQLAlgoConfig,

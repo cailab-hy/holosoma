@@ -9,6 +9,8 @@ from holosoma.config_values.wbt.g1.lafan_dance1.observation import (
 from holosoma.config_values.wbt.t1.observation import t1_29dof_wbt_observation
 from holosoma.config_values.wbt.k1.lafan_dance1.observation import k1_23dof_wbt_lafan_dance1_observation
 from holosoma.config_values.wbt.k1.observation import k1_23dof_wbt_observation
+from holosoma.config_values.wbt.x2.lafan_dance1.observation import x2_ultra_29dof_wbt_lafan_dance1_observation
+from holosoma.config_values.wbt.x2.observation import x2_ultra_29dof_wbt_observation
 
 none = None
 
@@ -22,4 +24,6 @@ DEFAULTS = {
     "g1_29dof_wbt_w_object": g1_29dof_wbt_observation_w_object,
     "k1_23dof_wbt": k1_23dof_wbt_observation,
     "k1_23dof_wbt_lafan_dance1": k1_23dof_wbt_lafan_dance1_observation,
+    "x2_ultra_29dof_wbt": x2_ultra_29dof_wbt_observation,
+    "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1_observation,
 }

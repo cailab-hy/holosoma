@@ -114,7 +114,9 @@ class CQLEnv:
             if joint_name in robot_config.init_state.default_joint_angles:
                 default_joint_angles[i] = robot_config.init_state.default_joint_angles[joint_name]
 
-        action_scale = robot_config.control.action_scale
+        # Scale the environment applies to each joint (not uniform when the robot sets
+        # action_scales_by_effort_limit_over_p_gain)
+        action_scale = getattr(self._env, "action_scales", robot_config.control.action_scale)
         range_to_lower = torch.abs(dof_pos_lower_limits - default_joint_angles)
         range_to_upper = torch.abs(dof_pos_upper_limits - default_joint_angles)
         max_range = torch.maximum(range_to_lower, range_to_upper)
@@ -516,6 +518,10 @@ class CQLAgent(BaseAlgo):
         """Allow CQL variants to gate per-sample conservative gaps."""
         return q1_gap, q2_gap
 
+    def _bellman_sample_weight(self, reference: torch.Tensor) -> torch.Tensor | None:
+        """Optional per-sample weight [B] of the Bellman residual; None keeps the unweighted loss."""
+        return None
+
     def _build_cql_per_sample_losses(
         self,
         q1_lse: torch.Tensor,
@@ -737,14 +743,24 @@ class CQLAgent(BaseAlgo):
                 target_value_min = q_target.min()
 
             q1, q2 = self.qnet(critic_observations, dataset_actions)
-            if args.bellman_loss_type == "huber":
-                bellman_loss = F.smooth_l1_loss(q1, q_target, beta=args.huber_beta) + F.smooth_l1_loss(
-                    q2,
-                    q_target,
-                    beta=args.huber_beta,
-                )
+            bellman_weight = self._bellman_sample_weight(q1)
+            if bellman_weight is None:
+                if args.bellman_loss_type == "huber":
+                    bellman_loss = F.smooth_l1_loss(q1, q_target, beta=args.huber_beta) + F.smooth_l1_loss(
+                        q2,
+                        q_target,
+                        beta=args.huber_beta,
+                    )
+                else:
+                    bellman_loss = F.mse_loss(q1, q_target) + F.mse_loss(q2, q_target)
             else:
-                bellman_loss = F.mse_loss(q1, q_target) + F.mse_loss(q2, q_target)
+                if args.bellman_loss_type == "huber":
+                    bellman_per_sample = F.smooth_l1_loss(
+                        q1, q_target, beta=args.huber_beta, reduction="none"
+                    ) + F.smooth_l1_loss(q2, q_target, beta=args.huber_beta, reduction="none")
+                else:
+                    bellman_per_sample = (q1 - q_target).square() + (q2 - q_target).square()
+                bellman_loss = (bellman_weight.to(bellman_per_sample.dtype) * bellman_per_sample).mean()
 
             q_data_mean = torch.minimum(q1,q2).mean()
             dr3_raw_loss = torch.zeros((), device=self.device, dtype=bellman_loss.dtype)

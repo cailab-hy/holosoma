@@ -107,7 +107,9 @@ class IQLEnv:
             if joint_name in robot_config.init_state.default_joint_angles:
                 default_joint_angles[i] = robot_config.init_state.default_joint_angles[joint_name]
 
-        action_scale = robot_config.control.action_scale
+        # Scale the environment applies to each joint (not uniform when the robot sets
+        # action_scales_by_effort_limit_over_p_gain)
+        action_scale = getattr(self._env, "action_scales", robot_config.control.action_scale)
         range_to_lower = torch.abs(dof_pos_lower_limits - default_joint_angles)
         range_to_upper = torch.abs(dof_pos_upper_limits - default_joint_angles)
         max_range = torch.maximum(range_to_lower, range_to_upper)

@@ -9,6 +9,8 @@ from holosoma.config_types.algo import (
     AWCQLConfig,
     ODPRCQLAlgoConfig,
     ODPRCQLConfig,
+    EPQAlgoConfig,
+    EPQConfig,
     HongAdvantageCQLAlgoConfig,
     HongAdvantageCQLConfig,
     BCAlgoConfig,
@@ -371,6 +373,14 @@ hong_advantage_cql = HongAdvantageCQLAlgoConfig(
     _target_="holosoma.agents.hong_advantage_cql.hong_advantage_cql_agent.HongAdvantageCQLAgent",
     _recursive_=False,
     config=HongAdvantageCQLConfig(**dataclasses.asdict(cql.config)),
+)
+
+# EPQ (Yeom et al., NeurIPS 2024): CQL bracket scaled by max(w^Q * f, clip) (penalty adaptation factor f from
+# a VAE behaviour model, prioritized-dataset IS weight w^Q from a sidecar); Bellman weighted by max(c_min, w^Q).
+epq = EPQAlgoConfig(
+    _target_="holosoma.agents.epq.epq_agent.EPQAgent",
+    _recursive_=False,
+    config=EPQConfig(**dataclasses.asdict(cql.config)),
 )
 
 b_arm = AWCQLAlgoConfig(
@@ -896,6 +906,7 @@ DEFAULTS = {
     "aw_cql": aw_cql,
     "odpr_cql": odpr_cql,
     "hong_advantage_cql": hong_advantage_cql,
+    "epq": epq,
     "b_arm": b_arm,
     "c_arm": c_arm,
     "asym_cql": asym_cql,

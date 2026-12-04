@@ -20,6 +20,8 @@ _ROBOT_DEFAULTS: dict[str, RobotDefaults] = {
     "t1": {"robot_dof": 23, "robot_height": 1.2, "object_name": "ground"},
     # AI Sapiens K1 Rev.1 (ROBOTIS), models/k1/k1_23dof.{urdf,xml}
     "k1": {"robot_dof": 23, "robot_height": 1.35, "object_name": "ground"},
+    # AgiBot X2 Ultra (head locked), models/x2/x2_29dof.{urdf,xml}
+    "x2": {"robot_dof": 29, "robot_height": 1.3, "object_name": "ground"},
 }
 
 
@@ -159,6 +161,9 @@ class RobotConfig:
         if self.robot_type == "k1":
             # Marker bodies under {left,right}_ankle_roll_link in models/k1/k1_23dof.xml
             return [f"{side}_foot_contact_{index}" for index in range(1, 6) for side in ("left", "right")]
+        if self.robot_type == "x2":
+            # Marker bodies under {left,right}_ankle_roll_link in models/x2/x2_29dof.xml
+            return [f"{side}_foot_contact_{index}" for index in range(1, 6) for side in ("left", "right")]
         raise ValueError(f"Invalid robot type: {self.robot_type}")
 
     FOOT_STICKING_LINKS = property(
@@ -184,6 +189,20 @@ class RobotConfig:
                     "33": -0.1,  # left wrist
                     "34": -0.1,
                     "35": -0.05,
+                }
+            )
+        if self.robot_type == "x2":
+            # X2 waist order is yaw (19), pitch (20), roll (21); wrists are yaw, pitch, roll.
+            base.update(
+                {
+                    "20": -0.1,  # waist pitch
+                    "21": -0.3,  # waist roll
+                    "26": -0.2,  # left wrist yaw
+                    "27": -0.3,  # left wrist pitch
+                    "28": -0.1,  # left wrist roll
+                    "33": -0.2,  # right wrist yaw
+                    "34": -0.3,  # right wrist pitch
+                    "35": -0.1,  # right wrist roll
                 }
             )
 
@@ -212,6 +231,18 @@ class RobotConfig:
                     "35": 0.05,
                 }
             )
+        if self.robot_type == "x2":
+            base.update(
+                {
+                    "21": 0.3,  # waist roll
+                    "26": 0.2,  # left wrist yaw
+                    "27": 0.3,  # left wrist pitch
+                    "28": 0.1,  # left wrist roll
+                    "33": 0.2,  # right wrist yaw
+                    "34": 0.3,  # right wrist pitch
+                    "35": 0.1,  # right wrist roll
+                }
+            )
 
         return base
 
@@ -226,6 +257,8 @@ class RobotConfig:
             return {"19": 0.2, "20": 0.2}  # waist yaw, waist roll
         if self.robot_type == "k1":
             return {"19": 0.2}  # waist yaw (qpos index 7 + 12)
+        if self.robot_type == "x2":
+            return {"19": 0.2, "21": 0.2}  # waist yaw, waist roll
         return {}
 
     MANUAL_COST = property(_manual_cost, doc="Get manual cost weights.")
@@ -243,6 +276,8 @@ class RobotConfig:
             # Both legs (q_a = [root(7), 23 joints]); the root is excluded so a nominal
             # motion from a differently sized robot (e.g. G1) only shapes the leg posture.
             return np.arange(7, 19)
+        if self.robot_type == "x2":
+            return np.arange(7, 19)  # both legs, see k1
         # Default: return empty array if robot type not defined (nominal tracking not used)
         return np.array([], dtype=int)
 

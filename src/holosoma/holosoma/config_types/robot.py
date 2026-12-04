@@ -138,6 +138,16 @@ class RobotConfig:
     flip_sign_joint_names: list[str] | None = None
 
     apply_dof_armature_in_isaacgym: bool = True
+
+    dof_joint_dynamic_friction_list: list[float] | None = None
+    """Per-dof dynamic (Coulomb) joint friction [N m]. IsaacSim only; ``None`` keeps the simulator default.
+
+    PhysX requires dynamic friction <= static friction (``dof_joint_friction_list``).
+    """
+
+    dof_joint_viscous_friction_list: list[float] | None = None
+    """Per-dof viscous joint friction [N m s/rad]. IsaacSim only; ``None`` keeps the simulator default."""
+
     knee_joint_min_threshold: float = 0.2
     lidar_height_offset: float = 0.5
 

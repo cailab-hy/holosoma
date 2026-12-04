@@ -70,6 +70,41 @@ K1_JOINT_NAMES: tuple[str, ...] = (
 )
 _ROBOT_JOINT_NAMES_DEFAULT["k1"] = list(K1_JOINT_NAMES)
 
+# AgiBot X2 Ultra, 29 DoF (head locked). Order matches models/x2/x2_29dof.{urdf,xml},
+# holosoma.config_values.robot.x2_ultra_29dof.dof_names and the x2_lab / x2_deploy policy order.
+X2_JOINT_NAMES: tuple[str, ...] = (
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_pitch_joint",
+    "waist_roll_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_yaw_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_yaw_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_roll_joint",
+)
+_ROBOT_JOINT_NAMES_DEFAULT["x2"] = list(X2_JOINT_NAMES)
+
 
 @dataclass(frozen=True)
 class DataConversionConfig:

@@ -100,6 +100,12 @@ class TrainingConfig:
     eval_num_envs: int = 4096
     """Number of parallel environments used by eval_agent.py. Set <=0 to use eval_overrides.num_envs."""
 
+    offline_eval: bool = True
+    """Offline training: evaluate the policy in the simulator after every offline_learn() chunk
+    (algo.config.eval_interval iterations), giving the Eval/* curves. False trains only (the
+    simulator is still built, so num_envs can be 1); evaluate the saved checkpoints afterwards
+    with offline_eval_checkpoints.py, which writes the same Eval/* scalars into the run directory."""
+
     export_onnx: bool = True
     """Export policy as ONNX model."""
 

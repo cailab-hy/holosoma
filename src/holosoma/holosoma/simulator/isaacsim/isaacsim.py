@@ -272,6 +272,11 @@ class IsaacSim(BaseSimulator):
         dof_vel_limit_list = self.robot_config.dof_vel_limit_list
         dof_armature_list = self.robot_config.dof_armature_list
         dof_joint_friction_list = self.robot_config.dof_joint_friction_list
+        # Optional Coulomb / viscous joint friction (e.g. from system identification).
+        dof_extra_friction_lists = {
+            "dynamic_friction": self.robot_config.dof_joint_dynamic_friction_list,
+            "viscous_friction": self.robot_config.dof_joint_viscous_friction_list,
+        }
 
         # get kp and kd from config
         kp_list = []
@@ -299,6 +304,7 @@ class IsaacSim(BaseSimulator):
                 damping=0,
                 armature=dof_armature_list[i],
                 friction=dof_joint_friction_list[i],
+                **{key: values[i] for key, values in dof_extra_friction_lists.items() if values is not None},
             )
             for i in range(len(dof_names_list))
         }
