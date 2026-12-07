@@ -173,6 +173,9 @@ from holosoma.config_values.wbt.x2.lafan_dance1.experiment import (
     x2_ultra_29dof_wbt_lafan_dance1_td3_bc,
     x2_ultra_29dof_wbt_lafan_dance1_w_bc,
 )
+from holosoma.config_values.wbt.x2.lafan_dance1.experiment_soft_gains import (
+    x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains,
+)
 from holosoma.config_values.wbt.x2.lafan_kick2.experiment import (
     x2_ultra_29dof_wbt_lafan_kick2,
     x2_ultra_29dof_wbt_lafan_kick2_acl_ql,
@@ -342,6 +345,7 @@ DEFAULTS = {
     "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1,
     "x2_ultra_29dof_wbt_lafan_dance1_fast_sac": x2_ultra_29dof_wbt_lafan_dance1_fast_sac,
     "x2_ultra_29dof_wbt_lafan_dance1_fast_sac_episode_data": x2_ultra_29dof_wbt_lafan_dance1_fast_sac_episode_data,
+    "x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains": x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains,
     "x2_ultra_29dof_wbt_lafan_dance1_cql": x2_ultra_29dof_wbt_lafan_dance1_cql,
     "x2_ultra_29dof_wbt_lafan_dance1_aw_cql": x2_ultra_29dof_wbt_lafan_dance1_aw_cql,
     "x2_ultra_29dof_wbt_lafan_dance1_b_arm": x2_ultra_29dof_wbt_lafan_dance1_b_arm,
