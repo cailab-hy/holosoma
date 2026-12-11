@@ -17,8 +17,10 @@
 #   bash validation/optional/x2_grid_pcs.sh start <pc>       queue the jobs once (STATE=validation/logs/x2_grid1211_<pc>)
 #                                                             and start the workers in the background (nohup)
 #   bash validation/optional/x2_grid_pcs.sh status <pc>      queue position, finished trainings and evaluations
-#   bash validation/optional/x2_grid_pcs.sh pack  <pc>       tar of the finished runs (eval results, config, events,
-#                                                             checkpoints 91k-100k) to bring back to the main PC
+#   bash validation/optional/x2_grid_pcs.sh pack  <pc> [dir]  tar of the evaluated runs not packed before (eval results,
+#                                                             config, events, checkpoints 91k-100k), written to [dir]
+#                                                             (e.g. the SSD; not FAT32, the tar is tens of GB)
+#   bash validation/optional/x2_grid_pcs.sh unpack <tar>...  on the main PC: add the packed runs to logs/WholeBodyTracking
 # Files to copy to r3090 / r7780 next to the code (same paths under the repo root), listed in x2_grid1211.md5.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -103,20 +105,40 @@ case "${1:-}" in
       grep -qs '"100000"' "${d}/posthoc_eval.json" && evaluated=$((evaluated + 1))
     done
     echo "X2 offline runs on this PC: ${trained} trained, ${evaluated} evaluated (of $(pc_jobs "${pc}" | wc -l) jobs)" ;;
-  pack)
-    pc="${2:?pc}"
+  pack)  # pack <pc> [dest dir, e.g. the SSD]   only runs not packed before (ALL=1: every evaluated run)
+    pc="${2:?pc}"; dest="${3:-${ROOT}}"
     cd "${ROOT}"
-    out="x2_grid1211_${pc}_results_$(date +%Y%m%d_%H%M).tar"
-    list="$(mktemp)"
+    packed="${ROOT}/validation/logs/x2_grid1211_${pc}_packed.txt"
+    touch "${packed}"
+    out="${dest}/x2_grid1211_${pc}_results_$(date +%Y%m%d_%H%M).tar"
+    list="$(mktemp)"; runs="$(mktemp)"
     for d in logs/WholeBodyTracking/*-x2_ultra_29dof_wbt*_seed[1-5]-locomotion; do
       [[ "${d}" == *fast_sac* ]] && continue
       grep -qs '"100000"' "${d}/posthoc_eval.json" || continue
+      if [[ "${ALL:-0}" != "1" ]] && grep -qxF "${d}" "${packed}"; then continue; fi
+      n_ckpt="$(ls "${d}"/model_009[1-9]000.pt "${d}"/model_0100000.pt 2>/dev/null | wc -l)"
+      [[ "${n_ckpt}" == 10 ]] || echo "warning: ${d} has ${n_ckpt} of the 10 checkpoints 91k-100k" >&2
+      echo "${d}" >> "${runs}"
       ls "${d}"/posthoc_eval.json "${d}"/posthoc_eval.log "${d}"/holosoma_config.yaml "${d}"/events.out.tfevents* \
          "${d}"/train.log "${d}"/model_009[1-9]000.pt "${d}"/model_0100000.pt 2>/dev/null >> "${list}"
     done
-    tar -cf "${out}" -T "${list}"
-    echo "${out}: $(grep -c posthoc_eval.json "${list}") evaluated runs, $(du -h "${out}" | cut -f1)"
-    rm -f "${list}" ;;
+    n_runs="$(wc -l < "${runs}")"
+    if [[ "${n_runs}" == 0 ]]; then
+      echo "nothing new to pack (${packed} lists the runs packed before; ALL=1 packs every evaluated run)"
+    else
+      tar -cf "${out}" -T "${list}"
+      [[ "$(tar -tf "${out}" | wc -l)" == "$(wc -l < "${list}")" ]] || { echo "archive check failed: ${out}" >&2; exit 1; }
+      cat "${runs}" >> "${packed}"
+      echo "${out}: ${n_runs} runs, $(wc -l < "${list}") files, $(du -h "${out}" | cut -f1)"
+    fi
+    rm -f "${list}" "${runs}" ;;
+  unpack)  # unpack <tar>...   on the main PC: adds the runs under logs/WholeBodyTracking, never overwrites a file
+    shift; [[ $# -gt 0 ]] || { echo "unpack <tar>..." >&2; exit 1; }
+    cd "${ROOT}"
+    for t in "$@"; do
+      tar -xf "${t}" --skip-old-files
+      echo "${t}: $(tar -tf "${t}" | grep -c '/posthoc_eval.json$') runs unpacked into logs/WholeBodyTracking"
+    done ;;
   *)
-    sed -n '2,25p' "$0"; exit 1 ;;
+    sed -n '2,24p' "$0"; exit 1 ;;
 esac
