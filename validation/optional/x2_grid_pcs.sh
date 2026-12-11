@@ -16,12 +16,15 @@
 #   bash validation/optional/x2_grid_pcs.sh jobs  <pc>       print the job lines of <pc>
 #   bash validation/optional/x2_grid_pcs.sh start <pc>       queue the jobs once (STATE=validation/logs/x2_grid1211_<pc>)
 #                                                             and start the workers in the background (nohup)
+#   bash validation/optional/x2_grid_pcs.sh restart <pc>     after a crash / reboot (no workers running): queue the whole
+#                                                             list again (finished runs and evals are skipped), start workers
 #   bash validation/optional/x2_grid_pcs.sh status <pc>      queue position, finished trainings and evaluations
 #   bash validation/optional/x2_grid_pcs.sh pack  <pc> [dir]  tar of the evaluated runs not packed before (eval results,
 #                                                             config, events, checkpoints 91k-100k), written to [dir]
 #                                                             (e.g. the SSD; not FAT32, the tar is tens of GB)
 #   bash validation/optional/x2_grid_pcs.sh unpack <tar>...  on the main PC: add the packed runs to logs/WholeBodyTracking
 # Files to copy to r3090 / r7780 next to the code (same paths under the repo root), listed in x2_grid1211.md5.
+# Step-by-step guide per PC (Korean): validation/optional/x2_grid1211_README_ko.md
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${HERE}/../.." && pwd)"
@@ -72,13 +75,21 @@ case "${1:-}" in
     md5sum -c "${MANIFEST}" ;;
   jobs)
     pc_jobs "${2:?pc}" ;;
-  start)
+  start|restart)
     pc="${2:?pc}"; pc_blocks "${pc}" > /dev/null
     cd "${ROOT}"
     md5sum -c --quiet "${MANIFEST}" || { echo "data check failed: copy the files listed in ${MANIFEST}" >&2; exit 1; }
     state="$(state_of "${pc}")"
-    if [[ -s "${state}/jobs.txt" ]]; then
-      echo "queue exists (${state}), starting workers only"
+    if pgrep -f "offline_queue.sh worker" > /dev/null; then
+      echo "queue workers are already running on this PC (pgrep -af offline_queue.sh); stop them or let them finish first" >&2
+      exit 1
+    fi
+    if [[ "$1" == restart ]]; then
+      # After a crash or reboot: the jobs that were running are gone from the queue, so queue the whole list again.
+      # Finished trainings and evaluations are skipped, unfinished runs start over in a new run directory.
+      pc_jobs "${pc}" | STATE="${state}" bash "${HERE}/offline_queue.sh" add
+    elif [[ -s "${state}/jobs.txt" ]]; then
+      echo "queue exists (${state}), starting workers only (after a crash use: restart ${pc})"
     else
       mkdir -p "${state}"
       pc_jobs "${pc}" | STATE="${state}" bash "${HERE}/offline_queue.sh" add
@@ -140,5 +151,5 @@ case "${1:-}" in
       echo "${t}: $(tar -tf "${t}" | grep -c '/posthoc_eval.json$') runs unpacked into logs/WholeBodyTracking"
     done ;;
   *)
-    sed -n '2,24p' "$0"; exit 1 ;;
+    sed -n '2,27p' "$0"; exit 1 ;;
 esac
