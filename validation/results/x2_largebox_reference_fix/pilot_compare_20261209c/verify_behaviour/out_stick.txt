@@ -1,0 +1,5 @@
+knee spread = lateral separation of the knee origins / L (heading frame), p50 of settled rows; refs mean over the segment
+   hold1: HP 0.41 (feet 0.42), GM 0.42 (feet 0.40), G1 0.32 (feet 0.39), Xref 0.37, G1ref 0.39
+   rise1: HP 0.43 (feet 0.38), GM 0.43 (feet 0.39), G1 0.33 (feet 0.35), Xref 0.33, G1ref 0.33
+   hold2: HP 0.42 (feet 0.42), GM 0.42 (feet 0.39), G1 0.36 (feet 0.39), Xref 0.40, G1ref 0.39
+   rise2: HP 0.45 (feet 0.42), GM 0.43 (feet 0.39), G1 0.35 (feet 0.43), Xref 0.40, G1ref 0.38

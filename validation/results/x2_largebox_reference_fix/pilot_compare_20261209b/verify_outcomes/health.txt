@@ -1,0 +1,67 @@
+===== GM rows 2511857 (bound 0.64, effort 48.0)
+  non-finite: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   1.04 p99.9   2.37 max   2.61
+  observations              row max|x| p50   4.66 p99.9  14.13 max  74.97
+  next_observations         row max|x| p50   4.69 p99.9  14.36 max  74.97
+  critic_observations       row max|x| p50   4.62 p99.9  14.14 max  74.60
+  next_critic_observations  row max|x| p50   4.65 p99.9  14.36 max  74.60
+  |dof_pos-default| max 2.29, |dof_vel| max 74.6 (p99.99 18.0), |action| max 2.61
+  per-joint |action| max / FastSAC scaling: max 1.0000 (joint 10), joints at >=0.999 of bound: [4, 5, 10, 11, 13, 14]
+  continuity within episode: next_critic[i] vs critic[i+1] max 0 | next_obs vs obs max 0 | pairs 2472259
+  torso_link 6D in anchor frame vs I: max 3.45e-07 (anchor = torso_link)
+  waist-pitch action range [-0.6400,+0.6344] (bound +-0.64); |a|>bound+1e-4 rows 0
+  bias-free waist pitch (pelvis-in-torso) range [-0.314,+0.314] (stop +-0.314) | >0.314+0.02: 0.000% rows
+  recovered per-episode bias (q_true - obs): |median| p50 0.0125 max 0.0250 (cfg +-0.025) | within-episode ptp p50 0.0000 p99 0.0000
+  late [6000,9399] arrived rows (waist pitch, q true; tau = 40(a-q_rel)-5qd):
+    hold1: tgt at bound  3.5%, q>0.9stop  1.7%, tau p50 -26.2 p5 -39.6, |tau|>=eff  0.4%, ceil p50 33.7
+    rise1: tgt at bound 17.2%, q>0.9stop  1.4%, tau p50 -25.6 p5 -40.9, |tau|>=eff  0.7%, ceil p50 31.6
+    carry: tgt at bound  0.3%, q>0.9stop  0.2%, tau p50  -8.8 p5 -30.3, |tau|>=eff  0.1%, ceil p50 28.8
+    hold2: tgt at bound  3.1%, q>0.9stop  1.9%, tau p50 -26.1 p5 -39.9, |tau|>=eff  0.4%, ceil p50 33.7
+    rise2: tgt at bound 17.1%, q>0.9stop  2.9%, tau p50 -26.6 p5 -41.4, |tau|>=eff  0.9%, ceil p50 31.7
+  non-done rows | ||ref_pos_b(next)|| - next_err_root_pos | max 3.58e-07; done rows p50 0.077 -> next_err_* post-reset on done rows: bad-tracking rows with ||ref_pos_b||>0.5: 4.5% vs next_err_root_pos>0.5: 0.0%
+  last rows with >1 flag: 29 -> bt&me 29, bt&to 0, me&to 0
+  rewards [-0.865,0.117]; undesired-contact-scale negatives: rows with reward < -0.3: 4449
+===== W48 rows 2512793 (bound 0.886, effort 48.0)
+  non-finite: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.97 p99.9   2.25 max   2.64
+  observations              row max|x| p50   4.64 p99.9  13.84 max  38.58
+  next_observations         row max|x| p50   4.67 p99.9  14.06 max  38.58
+  critic_observations       row max|x| p50   4.58 p99.9  13.80 max  38.55
+  next_critic_observations  row max|x| p50   4.63 p99.9  14.04 max  38.55
+  |dof_pos-default| max 2.29, |dof_vel| max 38.5 (p99.99 15.5), |action| max 2.64
+  continuity within episode: next_critic[i] vs critic[i+1] max 0 | next_obs vs obs max 0 | pairs 2472093
+  torso_link 6D in anchor frame vs I: max 3.53e-07 (anchor = torso_link)
+  waist-pitch action range [-0.8860,+0.8512] (bound +-0.886); |a|>bound+1e-4 rows 0
+  bias-free waist pitch (pelvis-in-torso) range [-0.314,+0.314] (stop +-0.314) | >0.314+0.02: 0.000% rows
+  recovered per-episode bias (q_true - obs): |median| p50 0.0125 max 0.0250 (cfg +-0.025) | within-episode ptp p50 0.0000 p99 0.0000
+  late [6000,9399] arrived rows (waist pitch, q true; tau = 40(a-q_rel)-5qd):
+    hold1: tgt at bound 49.4%, q>0.9stop  4.2%, tau p50 -38.3 p5 -51.3, |tau|>=eff 10.5%, ceil p50 38.7
+    rise1: tgt at bound 26.4%, q>0.9stop  5.0%, tau p50 -35.6 p5 -50.9, |tau|>=eff  9.4%, ceil p50 41.1
+    carry: tgt at bound  0.1%, q>0.9stop  0.3%, tau p50 -10.3 p5 -33.9, |tau|>=eff  0.3%, ceil p50 39.0
+    hold2: tgt at bound 53.8%, q>0.9stop  6.8%, tau p50 -41.3 p5 -53.1, |tau|>=eff 16.0%, ceil p50 41.7
+    rise2: tgt at bound 22.5%, q>0.9stop  4.2%, tau p50 -36.1 p5 -50.9, |tau|>=eff  9.7%, ceil p50 42.3
+  non-done rows | ||ref_pos_b(next)|| - next_err_root_pos | max 3.87e-07; done rows p50 0.077 -> next_err_* post-reset on done rows: bad-tracking rows with ||ref_pos_b||>0.5: 4.9% vs next_err_root_pos>0.5: 0.0%
+  last rows with >1 flag: 47 -> bt&me 45, bt&to 0, me&to 2
+  rewards [-0.922,0.117]; undesired-contact-scale negatives: rows with reward < -0.3: 6376
+===== BASE rows 2542626 (bound 0.314, effort 24.0)
+  non-finite: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.89 p99.9   2.38 max   2.61
+  observations              row max|x| p50   4.72 p99.9  14.51 max  86.38
+  next_observations         row max|x| p50   4.78 p99.9  14.62 max  86.38
+  critic_observations       row max|x| p50   4.69 p99.9  14.51 max  86.03
+  next_critic_observations  row max|x| p50   4.74 p99.9  14.67 max  86.03
+  |dof_pos-default| max 2.29, |dof_vel| max 86.0 (p99.99 20.2), |action| max 2.61
+  continuity within episode: next_critic[i] vs critic[i+1] max 0 | next_obs vs obs max 0 | pairs 2493396
+  torso_link 6D in anchor frame vs I: max 3.69e-07 (anchor = torso_link)
+  waist-pitch action range [-0.3140,+0.3138] (bound +-0.314); |a|>bound+1e-4 rows 0
+  bias-free waist pitch (pelvis-in-torso) range [-0.315,+0.315] (stop +-0.314) | >0.314+0.02: 0.000% rows
+  recovered per-episode bias (q_true - obs): |median| p50 0.0125 max 0.0250 (cfg +-0.025) | within-episode ptp p50 0.0000 p99 0.0000
+  late [6000,9399] arrived rows (waist pitch, q true; tau = 40(a-q_rel)-5qd):
+    hold1: tgt at bound  1.7%, q>0.9stop  1.0%, tau p50 -14.1 p5 -26.7, |tau|>=eff  9.7%, ceil p50 20.5
+    rise1: tgt at bound  1.4%, q>0.9stop  0.7%, tau p50 -13.3 p5 -28.0, |tau|>=eff 11.0%, ceil p50 19.9
+    carry: tgt at bound  1.5%, q>0.9stop  0.6%, tau p50  -9.1 p5 -24.8, |tau|>=eff  6.3%, ceil p50 17.8
+    hold2: tgt at bound  2.1%, q>0.9stop  0.6%, tau p50 -13.7 p5 -26.9, |tau|>=eff  9.8%, ceil p50 19.7
+    rise2: tgt at bound  2.1%, q>0.9stop  0.6%, tau p50 -14.5 p5 -28.5, |tau|>=eff 12.5%, ceil p50 20.0
+  non-done rows | ||ref_pos_b(next)|| - next_err_root_pos | max 3.28e-07; done rows p50 0.080 -> next_err_* post-reset on done rows: bad-tracking rows with ||ref_pos_b||>0.5: 1.1% vs next_err_root_pos>0.5: 0.0%
+  last rows with >1 flag: 29 -> bt&me 29, bt&to 0, me&to 0
+  rewards [-0.861,0.118]; undesired-contact-scale negatives: rows with reward < -0.3: 4469

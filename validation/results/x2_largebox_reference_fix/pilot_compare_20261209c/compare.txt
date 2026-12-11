@@ -1,0 +1,23 @@
+
+== outcomes (late 40% of each collection)
+dataset                      full runs / started at 0 motion-end % mean ep len | hazard per 100 steps: stoop1desc stoop1hold stoop1rise carry105- stoop2desc stoop2hold stoop2rise
+X2 cap22fc pilot                    384 / 690                 77.2         263 |       0.03       0.02       0.05       0.18       0.12       0.05       0.11
+X2 thighsx pilot                    348 / 704                 72.0         252 |       0.02       0.02       0.09       0.24       0.19       0.07       0.11
+X2 waist48 pilot                    256 / 905                 54.9         214 |       0.14       0.18       0.16       0.43       0.41       0.18       0.23
+X2 G1-matched pilot                 308 / 784                 63.6         239 |       0.06       0.03       0.12       0.34       0.23       0.06       0.19
+X2 G1-matched handpen               243 / 943                 52.9         205 |       0.28       0.27       0.19       0.41       0.46       0.25       0.20
+G1                                   95 / 1193                38.8         158 |       0.66       1.21       0.23       0.44       0.88       1.29       0.26
+
+== sampled states (episodes started >= 30 frames earlier): trunk lean p50 / hands within 1 cm of the floor / static waist load p50 / waist pitch beyond 0.9*limit
+X2 cap22fc pilot           | stoop1 hold: lean  15, hands   0%, load 15.9, wp>soft   1% | stoop1 rise: lean  13, hands   0%, load 13.5, wp>soft   1% | stoop2 hold: lean  12, hands   0%, load 14.5, wp>soft   0% | stoop2 rise: lean  17, hands   0%, load 12.0, wp>soft   1%
+                             reward per step: stoop1desc 0.073 stoop1hold 0.077 stoop1rise 0.076 carry105- 0.063 stoop2desc 0.069 stoop2hold 0.076 stoop2rise 0.073
+X2 thighsx pilot           | stoop1 hold: lean  43, hands   0%, load 30.6, wp>soft   0% | stoop1 rise: lean  33, hands   0%, load 25.9, wp>soft   0% | stoop2 hold: lean  45, hands   0%, load 31.0, wp>soft   4% | stoop2 rise: lean  37, hands   0%, load 28.2, wp>soft   1%
+                             reward per step: stoop1desc 0.072 stoop1hold 0.077 stoop1rise 0.073 carry105- 0.060 stoop2desc 0.064 stoop2hold 0.076 stoop2rise 0.070
+X2 waist48 pilot           | stoop1 hold: lean  52, hands   0%, load 35.5, wp>soft   3% | stoop1 rise: lean  53, hands   0%, load 34.6, wp>soft   4% | stoop2 hold: lean  62, hands   0%, load 38.2, wp>soft   7% | stoop2 rise: lean  60, hands   0%, load 30.7, wp>soft   2%
+                             reward per step: stoop1desc 0.050 stoop1hold 0.057 stoop1rise 0.059 carry105- 0.058 stoop2desc 0.046 stoop2hold 0.056 stoop2rise 0.053
+X2 G1-matched pilot        | stoop1 hold: lean  84, hands  98%, load 44.3, wp>soft   1% | stoop1 rise: lean  53, hands  17%, load 31.2, wp>soft   2% | stoop2 hold: lean  90, hands  98%, load 43.7, wp>soft   2% | stoop2 rise: lean  59, hands  27%, load 28.7, wp>soft   2%
+                             reward per step: stoop1desc 0.061 stoop1hold 0.073 stoop1rise 0.056 carry105- 0.062 stoop2desc 0.053 stoop2hold 0.072 stoop2rise 0.047
+X2 G1-matched handpen      | stoop1 hold: lean  50, hands   1%, load 33.5, wp>soft  12% | stoop1 rise: lean  43, hands   0%, load 28.7, wp>soft  13% | stoop2 hold: lean  56, hands   1%, load 34.3, wp>soft  18% | stoop2 rise: lean  45, hands   0%, load 24.5, wp>soft   5%
+                             reward per step: stoop1desc 0.045 stoop1hold 0.047 stoop1rise 0.051 carry105- 0.061 stoop2desc 0.042 stoop2hold 0.040 stoop2rise 0.048
+G1                         | stoop1 hold: lean  49, hands   0%, load 26.5, wp>soft   3% | stoop1 rise: lean  45, hands   0%, load 21.4, wp>soft   2% | stoop2 hold: lean  52, hands   0%, load 27.0, wp>soft   8% | stoop2 rise: lean  48, hands   0%, load 19.3, wp>soft   1%
+                             reward per step: stoop1desc 0.048 stoop1hold 0.019 stoop1rise 0.059 carry105- 0.065 stoop2desc 0.045 stoop2hold 0.016 stoop2rise 0.044

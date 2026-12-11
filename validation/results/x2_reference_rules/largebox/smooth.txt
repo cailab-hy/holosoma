@@ -1,0 +1,7 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/check_reference_smoothness.py validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz validation/results/x2_reference_rules/largebox/rules_orig_depth/sub3_largebox_003_mj.orig.npz --json validation/results/x2_reference_rules/largebox/rules_orig_depth/smooth.json
+glitch: before 0, after 0, new 0
+reversal: before 0, after 0, new 0
+joint                         acc max before -> after (frame)  ratio | frames over the clip's max | vel max before -> after
+largest acc ratio: waist_pitch_joint x1.00;  largest acc after: 205 rad/s2 (before 376)
+OK: no new glitch, no new reversal
+[exit 0]

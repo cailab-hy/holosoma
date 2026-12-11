@@ -1,0 +1,29 @@
+heel/toe bottom z (cm, min over both feet of each) and CoM margins (cm, + inside)
+== orig
+  s1 deep 15-74    heel z max  2.10 (p50  1.21) | toe z max -0.05 | strict margin min  -1.74 p50  -0.83 | flat-foot margin min  -1.74
+  s1 heel 32-55    heel z max  2.10 (p50  1.91) | toe z max -0.10 | strict margin min  -1.74 p50  -1.49 | flat-foot margin min  -1.74
+  s2 deep 240-299  heel z max  2.30 (p50  1.60) | toe z max  0.12 | strict margin min  -4.21 p50  -2.98 | flat-foot margin min  -4.20
+  s2 heel 284-299  heel z max  2.30 (p50  1.93) | toe z max -0.10 | strict margin min  -4.01 p50  -3.30 | flat-foot margin min  -4.01
+  carry 115-195    heel z max 15.04 (p50  6.67) | toe z max  3.05 | strict margin min  -3.21 p50   2.60 | flat-foot margin min   1.21
+  SG21 waist demand: max 52.2 Nm, frames over PD envelope 174, max excess 28.55 Nm | frames with waist_pitch > 0.2826: 325
+== cap24
+  s1 deep 15-74    heel z max  2.10 (p50  1.21) | toe z max -0.05 | strict margin min  -8.18 p50  -6.51 | flat-foot margin min   7.70
+  s1 heel 32-55    heel z max  2.10 (p50  1.91) | toe z max -0.10 | strict margin min  -7.42 p50  -6.54 | flat-foot margin min   8.17
+  s2 deep 240-299  heel z max  2.30 (p50  1.60) | toe z max  0.12 | strict margin min  -4.23 p50   4.58 | flat-foot margin min   5.73
+  s2 heel 284-299  heel z max  2.30 (p50  1.93) | toe z max -0.10 | strict margin min  -4.07 p50  -3.51 | flat-foot margin min   5.73
+  carry 115-195    heel z max 15.04 (p50  6.67) | toe z max  3.05 | strict margin min  -3.21 p50   2.60 | flat-foot margin min   1.21
+  SG21 waist demand: max 26.5 Nm, frames over PD envelope 51, max excess 2.93 Nm | frames with waist_pitch > 0.2826: 105
+== cap22
+  s1 deep 15-74    heel z max  2.10 (p50  1.21) | toe z max -0.05 | strict margin min  -9.14 p50  -7.20 | flat-foot margin min   6.74
+  s1 heel 32-55    heel z max  2.10 (p50  1.91) | toe z max -0.10 | strict margin min  -8.05 p50  -7.22 | flat-foot margin min   7.54
+  s2 deep 240-299  heel z max  2.30 (p50  1.60) | toe z max  0.12 | strict margin min  -5.12 p50   3.97 | flat-foot margin min   6.59
+  s2 heel 284-299  heel z max  2.30 (p50  1.93) | toe z max -0.10 | strict margin min  -5.08 p50  -4.53 | flat-foot margin min   6.59
+  carry 115-195    heel z max 15.04 (p50  6.67) | toe z max  3.05 | strict margin min  -3.21 p50   2.60 | flat-foot margin min   1.21
+  SG21 waist demand: max 25.5 Nm, frames over PD envelope 28, max excess 1.85 Nm | frames with waist_pitch > 0.2826: 105
+== cap20
+  s1 deep 15-74    heel z max  2.10 (p50  1.21) | toe z max -0.05 | strict margin min -10.24 p50  -8.13 | flat-foot margin min   5.67
+  s1 heel 32-55    heel z max  2.10 (p50  1.91) | toe z max -0.10 | strict margin min  -9.15 p50  -8.13 | flat-foot margin min   6.43
+  s2 deep 240-299  heel z max  2.30 (p50  1.60) | toe z max  0.12 | strict margin min  -6.07 p50   3.37 | flat-foot margin min   6.01
+  s2 heel 284-299  heel z max  2.30 (p50  1.93) | toe z max -0.10 | strict margin min  -6.07 p50  -5.52 | flat-foot margin min   7.44
+  carry 115-195    heel z max 15.04 (p50  6.67) | toe z max  3.05 | strict margin min  -3.21 p50   2.60 | flat-foot margin min   1.21
+  SG21 waist demand: max 26.1 Nm, frames over PD envelope 17, max excess 2.60 Nm | frames with waist_pitch > 0.2826: 105

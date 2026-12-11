@@ -106,6 +106,11 @@ class TrainingConfig:
     simulator is still built, so num_envs can be 1); evaluate the saved checkpoints afterwards
     with offline_eval_checkpoints.py, which writes the same Eval/* scalars into the run directory."""
 
+    sim_free: bool = False
+    """Offline training with offline_eval=False only: do not start the simulator, read the static environment values
+    the trainers need (observation dims, robot config, action scales, checkpoint state) from a spec captured once by
+    scripts/capture_offline_env_spec.py (holosoma/utils/offline_env_spec.py). No ONNX export at the checkpoints."""
+
     export_onnx: bool = True
     """Export policy as ONNX model."""
 

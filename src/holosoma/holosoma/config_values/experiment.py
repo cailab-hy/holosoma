@@ -17,6 +17,7 @@ from holosoma.config_values.loco.g1.experiment import (
     g1_29dof_vc_cql,
 )
 from holosoma.config_values.loco.t1.experiment import t1_29dof, t1_29dof_fast_sac
+from holosoma.config_values.loco.x2.experiment import x2_ultra_29dof, x2_ultra_29dof_fast_sac
 from holosoma.config_values.wbt.g1.experiment import (
     g1_29dof_wbt,
     g1_29dof_wbt_acl_ql,
@@ -173,9 +174,6 @@ from holosoma.config_values.wbt.x2.lafan_dance1.experiment import (
     x2_ultra_29dof_wbt_lafan_dance1_td3_bc,
     x2_ultra_29dof_wbt_lafan_dance1_w_bc,
 )
-from holosoma.config_values.wbt.x2.lafan_dance1.experiment_soft_gains import (
-    x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains,
-)
 from holosoma.config_values.wbt.x2.lafan_kick2.experiment import (
     x2_ultra_29dof_wbt_lafan_kick2,
     x2_ultra_29dof_wbt_lafan_kick2_acl_ql,
@@ -213,6 +211,8 @@ DEFAULTS = {
     "g1_29dof_os_cal_ql": g1_29dof_os_cal_ql,
     "g1_29dof_cal_ql": g1_29dof_cal_ql,
     "g1_29dof_os_cql": g1_29dof_os_cql,
+    "x2_ultra_29dof": x2_ultra_29dof,
+    "x2_ultra_29dof_fast_sac": x2_ultra_29dof_fast_sac,
     "t1_29dof": t1_29dof,
     "t1_29dof_fast_sac": t1_29dof_fast_sac,
     "t1_29dof_wbt": t1_29dof_wbt,
@@ -345,7 +345,6 @@ DEFAULTS = {
     "x2_ultra_29dof_wbt_lafan_dance1": x2_ultra_29dof_wbt_lafan_dance1,
     "x2_ultra_29dof_wbt_lafan_dance1_fast_sac": x2_ultra_29dof_wbt_lafan_dance1_fast_sac,
     "x2_ultra_29dof_wbt_lafan_dance1_fast_sac_episode_data": x2_ultra_29dof_wbt_lafan_dance1_fast_sac_episode_data,
-    "x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains": x2_ultra_29dof_wbt_lafan_dance1_fast_sac_soft_gains,
     "x2_ultra_29dof_wbt_lafan_dance1_cql": x2_ultra_29dof_wbt_lafan_dance1_cql,
     "x2_ultra_29dof_wbt_lafan_dance1_aw_cql": x2_ultra_29dof_wbt_lafan_dance1_aw_cql,
     "x2_ultra_29dof_wbt_lafan_dance1_b_arm": x2_ultra_29dof_wbt_lafan_dance1_b_arm,

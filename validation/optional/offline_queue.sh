@@ -20,7 +20,10 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
 STATE="${STATE:-${VALIDATION_DIR}/logs/alpha_grid_queue2}"
-TRAIN_MB="${TRAIN_MB:-13000}"        # free GPU memory before a CQL-family / IQL training starts
+SIM_FREE="${SIM_FREE:-0}"            # 1: train without the simulator (training.sim_free; env spec captured once per config)
+# free GPU memory before a CQL-family / IQL training starts; measured peaks (X2 dance1, 2026-12-10): CQL 12.0 GiB with
+# the simulator, CQL 9.7 / ACL-QL v2 9.9 GiB without it (8.7 GiB of it the dataset GPU cache)
+TRAIN_MB="${TRAIN_MB:-$([[ "${SIM_FREE}" == "1" ]] && echo 11000 || echo 13000)}"
 BC_TRAIN_MB="${BC_TRAIN_MB:-6000}"   # ... before a BC training starts (about 3.3 GB with one simulator env)
 EVAL_MB="${EVAL_MB:-11000}"
 EVAL_HONG_MB="${EVAL_HONG_MB:-${EVAL_MB}}"   # Hong-AW evaluation no longer puts the dataset on the GPU (offline_eval_checkpoints.py, 2026-12-01)
@@ -105,8 +108,13 @@ run_job() {  # <seed> <dataset> <algo> <alpha|->
     name="${name}_alpha$(alpha_tag "${alpha}")"
     extra+=(--algo.config.cql-weight "${alpha}")
   fi
+  local -a simfree=()
+  if [[ "${SIM_FREE}" == "1" ]]; then
+    ensure_env_spec "${exp//_/-}" --training.offline-eval False --training.num-envs 1 "${extra[@]}" || return 1
+    simfree=(--training.sim-free True)
+  fi
   SEEDS="${seed}" GPU_FREE_MB="${train_mb}" run_seeds "${name}" "${exp//_/-}" \
-    --training.offline-eval False --training.num-envs 1 "${extra[@]}"
+    --training.offline-eval False --training.num-envs 1 "${extra[@]}" "${simfree[@]}"
   SEEDS="${seed}" EVAL_GPU_FREE_MB="${eval_mb}" eval_seeds "${name}" --last 10 --every 0 --num-envs 4096
 }
 

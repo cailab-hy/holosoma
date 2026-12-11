@@ -26,25 +26,14 @@ from holosoma.config_values import (
     termination,
     terrain,
 )
+from holosoma.config_values.wbt.x2.teacher_robot import LARGEBOX_WAIST_PITCH_TARGET_BOUND, unit_action_scale_robot
 
 
 def _robot_unit_action_scale():
-    # FastSAC and the offline algorithms trained on its datasets use action_scale=1.0 (one action
-    # unit = 1 rad), like the G1 presets. The action-rate penalty is computed in action units and the
-    # previous action is zero after a reset, so with the x2_lab per-joint scale (down to 0.03 rad per
-    # unit) commanding the reference pose on the first step costs more than tracking can pay back and
-    # the policy stays at the default pose until it is terminated. Policies exported from these
-    # presets need action_scale 1.0 in the deploy contract.
-    return replace(
-        robot.x2_ultra_29dof,
-        asset=replace(robot.x2_ultra_29dof.asset, enable_self_collisions=True),
-        init_state=replace(robot.x2_ultra_29dof.init_state, pos=[0.0, 0.0, 0.66]),
-        control=replace(
-            robot.x2_ultra_29dof.control,
-            action_scale=1.0,
-            action_scales_by_effort_limit_over_p_gain=False,
-        ),
-    )
+    # 48 Nm waist, action_scale 1.0 and, for this motion only, the wider waist-pitch PD-target range
+    # (see teacher_robot.py). Every preset that trains on or evaluates the largebox dataset uses it.
+    bound = LARGEBOX_WAIST_PITCH_TARGET_BOUND
+    return unit_action_scale_robot({"waist_pitch_joint": (-bound, bound)})
 
 
 x2_ultra_29dof_wbt = ExperimentConfig(

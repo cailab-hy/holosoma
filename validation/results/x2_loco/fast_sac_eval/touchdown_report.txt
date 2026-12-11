@@ -1,0 +1,560 @@
+=== Q1 touchdown speed (m/s, median; extrapolated = lin2 at dt_c=(k+0.5)*5ms; quad3 in brackets) ===
+data           cmd         n  vz_td  v_c lin2  [quad3]  v_low |v_c|<=0.4 h_cp td mm h_low td h_cp +1  vz +1
+ppo2200        vx0.3    1044  -0.83     -0.91 [ -0.91]  -0.84       0.00       11.9     11.0    -0.0  -0.01
+ppo2200        vx0.6    1116  -0.84     -0.92 [ -0.92]  -0.87       0.00       11.9     10.7    -0.0  -0.01
+ppo2200        vx1.0    1152  -0.87     -0.95 [ -0.96]  -0.90       0.00       12.9     10.9    -0.0  -0.01
+ppo2200        vx-0.5   1152  -0.78     -0.84 [ -0.84]  -0.78       0.00       10.4      8.6    -0.0  -0.00
+ppo2200        vy0.5    1116  -0.81     -0.87 [ -0.87]  -0.82       0.00       10.6      8.9    -0.0  -0.01
+ppo2200        yaw1.0   1116  -0.81     -0.88 [ -0.88]  -0.82       0.00       11.9     10.5    -0.0  -0.01
+sac20k         vx0.3    1152  -0.60     -0.62 [ -0.62]  -0.64       0.00        9.8      6.4     0.0  -0.05
+sac20k         vx0.6    1152  -0.62     -0.65 [ -0.66]  -0.63       0.00        8.4      6.8    -0.0  -0.01
+sac20k         vx1.0    1152  -0.64     -0.68 [ -0.69]  -0.67       0.00       10.7      7.5     0.0  -0.12
+sac20k         vx-0.5   1152  -0.56     -0.58 [ -0.58]  -0.73       0.00       24.2      8.5    10.9  -0.69
+sac20k         vy0.5    1152  -0.58     -0.60 [ -0.60]  -0.69       0.00       15.7      7.5     4.4  -0.49
+sac20k         yaw1.0   1152  -0.58     -0.60 [ -0.61]  -0.67       0.00       15.9      7.5     4.3  -0.48
+sac50k         vx0.3    1152  -0.59     -0.61 [ -0.61]  -0.61       0.00        8.8      7.0    -0.0  -0.01
+sac50k         vx0.6    1152  -0.62     -0.65 [ -0.66]  -0.64       0.00       10.1      7.3     0.1  -0.13
+sac50k         vx1.0    1152  -0.60     -0.64 [ -0.64]  -0.65       0.00       11.0      7.3     0.7  -0.27
+sac50k         vx-0.5   1152  -0.53     -0.55 [ -0.56]  -0.70       0.01       22.9      7.4     9.9  -0.69
+sac50k         vy0.5    1152  -0.59     -0.61 [ -0.61]  -0.67       0.00       14.4      7.8     2.5  -0.46
+sac50k         yaw1.0   1152  -0.59     -0.60 [ -0.61]  -0.68       0.00       13.4      7.0     1.8  -0.47
+sac50k_train   vx0.3    1152  -0.58     -0.61 [ -0.61]  -0.60       0.01       17.4     14.8     9.3  -0.17
+sac50k_train   vx0.6    1154  -0.62     -0.65 [ -0.66]  -0.64       0.01       17.2     14.5     8.5  -0.17
+sac50k_train   vx1.0    1155  -0.62     -0.66 [ -0.66]  -0.66       0.01       16.2     12.4     8.1  -0.12
+sac50k_train   vx-0.5   1152  -0.54     -0.56 [ -0.57]  -0.71       0.03       24.2      7.5    11.9  -0.67
+sac50k_train   vy0.5    1153  -0.59     -0.62 [ -0.62]  -0.68       0.03       19.6     11.9    10.2  -0.31
+sac50k_train   yaw1.0   1152  -0.59     -0.62 [ -0.62]  -0.68       0.02       20.2     12.5    10.4  -0.33
+
+=== Q2 band / penalty (per touchdown, this foot; reward units = raw x weight x 0.02) ===
+data           cmd     v_entry t_band ms acc_band acc_last land raw land rew force rew  x_td ref mm refO mm pel vz rel vz GRF-20ms
+ppo2200        vx0.3     -0.47        67    -6.66    -6.89    0.448  -0.0470   -0.0810  0.68   63.4    26.6  -0.33  -0.50     0.58
+ppo2200        vx0.6     -0.47        66    -6.96    -7.32    0.463  -0.0490   -0.0760  0.68   63.4    26.6  -0.34  -0.50     0.56
+ppo2200        vx1.0     -0.48        63    -7.43    -7.94    0.472  -0.0520   -0.0840  0.68   63.4    26.6  -0.38  -0.49     0.53
+ppo2200        vx-0.5    -0.43        71    -5.67    -5.86    0.430  -0.0440   -0.0870  0.70   58.3    31.7  -0.29  -0.49     0.63
+ppo2200        vy0.5     -0.46        69    -6.06    -6.22    0.459  -0.0470   -0.0750  0.70   58.3    31.7  -0.31  -0.50     0.61
+ppo2200        yaw1.0    -0.47        67    -6.02    -6.33    0.442  -0.0460   -0.0840  0.70   58.3    31.7  -0.32  -0.49     0.59
+sac20k         vx0.3     -0.45        83    -2.10    -1.95    0.268  -0.0270   -0.0230  0.68   63.4    26.6  -0.25  -0.35     0.79
+sac20k         vx0.6     -0.42        86    -2.76    -2.93    0.276  -0.0280   -0.0270  0.68   63.4    26.6  -0.31  -0.32     0.72
+sac20k         vx1.0     -0.39        83    -3.57    -4.17    0.272  -0.0290   -0.0280  0.70   58.3    31.7  -0.40  -0.24     0.62
+sac20k         vx-0.5    -0.46        59    -2.08    -2.25    0.320  -0.0320   -0.0150  0.66   68.2    21.8  -0.24  -0.32     0.78
+sac20k         vy0.5     -0.46        73    -1.99    -1.89    0.258  -0.0260   -0.0200  0.66   68.2    21.8  -0.22  -0.35     0.81
+sac20k         yaw1.0    -0.46        73    -1.80    -2.11    0.250  -0.0250   -0.0230  0.68   63.4    26.6  -0.21  -0.37     0.78
+sac50k         vx0.3     -0.44        87    -1.90    -1.96    0.251  -0.0260   -0.0210  0.70   58.3    31.7  -0.24  -0.34     0.79
+sac50k         vx0.6     -0.41        86    -2.89    -3.33    0.258  -0.0260   -0.0200  0.70   58.3    31.7  -0.32  -0.30     0.70
+sac50k         vx1.0     -0.34        89    -3.37    -4.08    0.230  -0.0240   -0.0170  0.70   58.3    31.7  -0.44  -0.16     0.61
+sac50k         vx-0.5    -0.41        65    -2.21    -2.65    0.303  -0.0310   -0.0210  0.66   68.2    21.8  -0.25  -0.29     0.77
+sac50k         vy0.5     -0.46        76    -1.97    -2.12    0.263  -0.0270   -0.0310  0.68   63.4    26.6  -0.22  -0.36     0.80
+sac50k         yaw1.0    -0.45        77    -1.95    -2.25    0.257  -0.0260   -0.0210  0.70   58.3    31.7  -0.20  -0.38     0.80
+sac50k_train   vx0.3     -0.46        71    -2.15    -2.34    0.165  -0.0180   -0.0200  0.68   63.4    26.6  -0.24  -0.34     0.78
+sac50k_train   vx0.6     -0.45        70    -3.15    -3.46    0.187  -0.0200   -0.0290  0.70   58.3    31.7  -0.32  -0.30     0.70
+sac50k_train   vx1.0     -0.39        74    -3.72    -4.30    0.183  -0.0210   -0.0350  0.70   58.3    31.7  -0.43  -0.18     0.62
+sac50k_train   vx-0.5    -0.41        65    -2.47    -2.96    0.280  -0.0280   -0.0370  0.66   68.2    21.8  -0.26  -0.28     0.75
+sac50k_train   vy0.5     -0.47        65    -2.19    -2.43    0.185  -0.0200   -0.0330  0.68   63.4    26.6  -0.23  -0.35     0.78
+sac50k_train   yaw1.0    -0.47        65    -2.34    -2.58    0.190  -0.0200   -0.0300  0.70   58.3    31.7  -0.21  -0.38     0.77
+
+  counterfactuals (mean per touchdown, reward units): A = same contact time, lower earlier; B = slow down in band, land later
+  ppo2200        vx0.3   v0.35: A dFP -0.119 dLand +0.039 | B dFP +0.064 dLand +0.039 delay 70ms  ||  v0.2: A dFP -0.303 dLand +0.046 | B dFP +0.354 dLand +0.047 delay 171ms
+  ppo2200        vx0.6   v0.35: A dFP -0.117 dLand +0.039 | B dFP +0.065 dLand +0.041 delay 70ms  ||  v0.2: A dFP -0.296 dLand +0.046 | B dFP +0.357 dLand +0.049 delay 169ms
+  ppo2200        vx1.0   v0.35: A dFP -0.121 dLand +0.042 | B dFP +0.070 dLand +0.044 delay 71ms  ||  v0.2: A dFP -0.297 dLand +0.049 | B dFP +0.373 dLand +0.052 delay 169ms
+  ppo2200        vx-0.5  v0.35: A dFP -0.105 dLand +0.034 | B dFP +0.054 dLand +0.036 delay 64ms  ||  v0.2: A dFP -0.289 dLand +0.041 | B dFP +0.304 dLand +0.044 delay 164ms
+  ppo2200        vy0.5   v0.35: A dFP -0.113 dLand +0.038 | B dFP +0.060 dLand +0.039 delay 67ms  ||  v0.2: A dFP -0.297 dLand +0.045 | B dFP +0.333 dLand +0.047 delay 167ms
+  ppo2200        yaw1.0  v0.35: A dFP -0.111 dLand +0.036 | B dFP +0.059 dLand +0.038 delay 68ms  ||  v0.2: A dFP -0.295 dLand +0.043 | B dFP +0.326 dLand +0.046 delay 167ms
+  sac20k         vx0.3   v0.35: A dFP -0.085 dLand +0.019 | B dFP +0.050 dLand +0.019 delay 50ms  ||  v0.2: A dFP -0.256 dLand +0.025 | B dFP +0.250 dLand +0.027 delay 148ms
+  sac20k         vx0.6   v0.35: A dFP -0.084 dLand +0.020 | B dFP +0.046 dLand +0.020 delay 51ms  ||  v0.2: A dFP -0.260 dLand +0.028 | B dFP +0.266 dLand +0.028 delay 152ms
+  sac20k         vx1.0   v0.35: A dFP -0.078 dLand +0.020 | B dFP +0.044 dLand +0.021 delay 48ms  ||  v0.2: A dFP -0.249 dLand +0.027 | B dFP +0.252 dLand +0.029 delay 145ms
+  sac20k         vx-0.5  v0.35: A dFP -0.048 dLand +0.007 | B dFP +0.039 dLand +0.028 delay 32ms  ||  v0.2: A dFP -0.162 dLand +0.011 | B dFP +0.109 dLand +0.032 delay 99ms
+  sac20k         vy0.5   v0.35: A dFP -0.069 dLand +0.013 | B dFP +0.049 dLand +0.019 delay 42ms  ||  v0.2: A dFP -0.215 dLand +0.018 | B dFP +0.180 dLand +0.026 delay 127ms
+  sac20k         yaw1.0  v0.35: A dFP -0.068 dLand +0.014 | B dFP +0.042 dLand +0.019 delay 43ms  ||  v0.2: A dFP -0.220 dLand +0.019 | B dFP +0.173 dLand +0.025 delay 131ms
+  sac50k         vx0.3   v0.35: A dFP -0.082 dLand +0.018 | B dFP +0.045 dLand +0.018 delay 49ms  ||  v0.2: A dFP -0.257 dLand +0.025 | B dFP +0.245 dLand +0.026 delay 150ms
+  sac50k         vx0.6   v0.35: A dFP -0.073 dLand +0.018 | B dFP +0.039 dLand +0.019 delay 48ms  ||  v0.2: A dFP -0.240 dLand +0.025 | B dFP +0.231 dLand +0.026 delay 147ms
+  sac50k         vx1.0   v0.35: A dFP -0.057 dLand +0.015 | B dFP +0.025 dLand +0.016 delay 40ms  ||  v0.2: A dFP -0.210 dLand +0.021 | B dFP +0.193 dLand +0.024 delay 135ms
+  sac50k         vx-0.5  v0.35: A dFP -0.038 dLand +0.006 | B dFP +0.033 dLand +0.026 delay 28ms  ||  v0.2: A dFP -0.153 dLand +0.009 | B dFP +0.103 dLand +0.031 delay 96ms
+  sac50k         vy0.5   v0.35: A dFP -0.075 dLand +0.015 | B dFP +0.049 dLand +0.021 delay 45ms  ||  v0.2: A dFP -0.231 dLand +0.021 | B dFP +0.202 dLand +0.027 delay 134ms
+  sac50k         yaw1.0  v0.35: A dFP -0.071 dLand +0.014 | B dFP +0.043 dLand +0.019 delay 42ms  ||  v0.2: A dFP -0.230 dLand +0.020 | B dFP +0.183 dLand +0.026 delay 132ms
+
+  realised per second over the rollout (reward units; training log 49-50k: feet_phase +4.28, landing -0.050, force -0.089)
+  ppo2200        stand   feet_phase +5.000  landing -0.0000  force -0.0000
+  ppo2200        vx0.3   feet_phase +4.280  landing -0.0950  force -0.1610
+  ppo2200        vx0.6   feet_phase +4.269  landing -0.0980  force -0.1520
+  ppo2200        vx1.0   feet_phase +4.295  landing -0.1040  force -0.1680
+  ppo2200        vx-0.5  feet_phase +4.268  landing -0.0890  force -0.1730
+  ppo2200        vy0.5   feet_phase +4.280  landing -0.0940  force -0.1500
+  ppo2200        yaw1.0  feet_phase +4.287  landing -0.0920  force -0.1690
+  sac20k         stand   feet_phase +4.999  landing -0.0000  force -0.0000
+  sac20k         vx0.3   feet_phase +4.112  landing -0.0550  force -0.0470
+  sac20k         vx0.6   feet_phase +4.148  landing -0.0570  force -0.0550
+  sac20k         vx1.0   feet_phase +4.251  landing -0.0580  force -0.0570
+  sac20k         vx-0.5  feet_phase +4.229  landing -0.0640  force -0.0310
+  sac20k         vy0.5   feet_phase +4.151  landing -0.0510  force -0.0400
+  sac20k         yaw1.0  feet_phase +4.188  landing -0.0510  force -0.0470
+  sac50k         stand   feet_phase +5.000  landing -0.0000  force -0.0000
+  sac50k         vx0.3   feet_phase +4.126  landing -0.0520  force -0.0420
+  sac50k         vx0.6   feet_phase +4.167  landing -0.0530  force -0.0400
+  sac50k         vx1.0   feet_phase +4.184  landing -0.0470  force -0.0330
+  sac50k         vx-0.5  feet_phase +4.215  landing -0.0620  force -0.0420
+  sac50k         vy0.5   feet_phase +4.173  landing -0.0550  force -0.0630
+  sac50k         yaw1.0  feet_phase +4.183  landing -0.0520  force -0.0420
+
+=== Q3 force after onset (BW unless noted; medians) ===
+data           cmd     ens0-15   dip  plat  t_pl   t90 |   m10   m20   m40  pk60  >3BW |    Jex Jex<0   meff | F10max F20max Ftot20  J10ex  J20ex   dV40 tpk10
+ppo2200        vx0.3      2.38  1.22  1.40    60    25 |  2.34  1.80  1.54  3.13 0.584 |   4.25  0.00    5.0 |   2.42   1.83   2.25   8.24  10.52  0.331     0
+ppo2200        vx0.6      2.32  1.24  1.42    60    25 |  2.26  1.78  1.54  2.90 0.449 |   3.89  0.00    4.6 |   2.37   1.82   2.23   7.83  10.38  0.334     0
+ppo2200        vx1.0      2.51  1.32  1.49    60    20 |  2.27  1.83  1.61  2.85 0.413 |   3.67  0.00    4.2 |   2.39   1.88   2.25   7.70  10.65  0.358     0
+ppo2200        vx-0.5     2.39  1.11  1.32    65    35 |  2.17  1.66  1.41  3.38 0.783 |   4.03  0.00    5.2 |   2.37   1.74   2.19   7.91  10.01  0.284     0
+ppo2200        vy0.5      2.31  1.18  1.38    60    30 |  2.22  1.72  1.48  3.10 0.570 |   3.94  0.00    4.8 |   2.35   1.78   2.21   7.84  10.23  0.311     0
+ppo2200        yaw1.0     2.45  1.22  1.36    60    25 |  2.23  1.76  1.52  3.27 0.646 |   3.95  0.00    4.8 |   2.40   1.82   2.24   7.95  10.43  0.319     0
+sac20k         vx0.3      1.22  0.89  1.26   100    65 |  1.03  1.11  1.00  1.94 0.001 |   1.46  0.28    2.4 |   1.56   1.23   1.83   3.56   7.06  0.216     5
+sac20k         vx0.6      1.67  0.98  1.30    95    50 |  1.49  1.25  1.13  2.00 0.015 |   1.66  0.08    2.7 |   1.65   1.32   1.88   5.26   7.40  0.239     5
+sac20k         vx1.0      1.56  1.15  1.36    75    40 |  0.87  1.22  1.20  1.98 0.010 |   0.13  0.48    0.2 |   1.67   1.42   1.88   1.96   6.58  0.258    10
+sac20k         vx-0.5     0.40  0.40  1.28   110    75 |  0.27  0.30  0.73  1.75 0.000 |  -4.56  1.00   -8.1 |   1.44   1.25   1.75   0.13   0.16  0.143    25
+sac20k         vy0.5      1.14  0.91  1.29   100    70 |  0.41  0.62  0.85  1.80 0.001 |  -3.63  0.94   -6.2 |   1.52   1.22   1.76   0.76   3.26  0.180    15
+sac20k         yaw1.0     0.90  0.90  1.26   105    65 |  0.42  0.72  0.87  1.84 0.019 |  -3.06  0.70   -5.3 |   1.56   1.23   1.75   0.81   3.69  0.173    15
+sac50k         vx0.3      1.40  0.88  1.24    95    55 |  1.30  1.14  1.02  1.80 0.008 |   1.73  0.13    3.0 |   1.52   1.22   1.84   4.76   7.22  0.219     5
+sac50k         vx0.6      1.41  1.04  1.26    95    45 |  1.00  1.20  1.13  1.87 0.001 |   0.97  0.33    1.6 |   1.56   1.31   1.84   2.80   6.88  0.241     5
+sac50k         vx1.0      1.38  1.13  1.29    85    40 |  0.57  1.03  1.08  1.80 0.000 |  -2.40  0.72   -4.0 |   1.51   1.33   1.81   0.63   5.10  0.230    10
+sac50k         vx-0.5     0.47  0.47  1.29   105    75 |  0.25  0.27  0.75  1.84 0.001 |  -4.67  1.00   -8.8 |   1.55   1.28   1.80  -0.04  -0.13  0.148    20
+sac50k         vy0.5      1.36  0.92  1.27    95    65 |  0.40  0.93  0.94  2.08 0.099 |  -2.40  0.72   -4.4 |   1.62   1.27   1.80   0.77   5.77  0.197    15
+sac50k         yaw1.0     0.91  0.91  1.26   100    65 |  0.46  0.91  0.91  1.77 0.015 |  -2.01  0.59   -3.7 |   1.57   1.23   1.79   0.91   5.61  0.187    15
+sac50k_train   vx0.3      1.21  0.83  1.23    95    60 |  0.97  0.95  0.93  1.72 0.032 |   0.33  0.44    0.6 |   1.37   1.21   1.74   3.20   5.69  0.202    15
+sac50k_train   vx0.6      1.31  1.00  1.27    90    45 |  1.12  1.08  1.08  1.91 0.068 |   0.30  0.46    0.5 |   1.51   1.32   1.81   3.46   6.18  0.231    10
+sac50k_train   vx1.0      1.25  1.07  1.32    95    40 |  1.10  1.11  1.12  1.96 0.087 |  -0.16  0.52   -0.3 |   1.56   1.38   1.86   3.04   5.83  0.247    10
+sac50k_train   vx-0.5     0.73  0.73  1.29   105    70 |  0.27  0.38  0.82  2.09 0.117 |  -4.37  0.82   -8.1 |   1.69   1.32   1.83  -0.01   0.47  0.162    20
+sac50k_train   vy0.5      1.08  0.90  1.27   100    60 |  0.73  0.90  0.93  2.02 0.117 |  -0.17  0.53   -0.3 |   1.53   1.28   1.79   2.15   5.47  0.193    15
+sac50k_train   yaw1.0     1.04  0.90  1.26   100    60 |  0.76  0.89  0.93  1.97 0.080 |  -0.48  0.56   -0.9 |   1.53   1.27   1.77   2.24   5.06  0.184    20
+
+=== Q4 strike type at the last pre-contact sample (flat: |z_heel - z_toe| and |z_lat - z_med| <= 5 mm) ===
+ppo2200        vx0.3   pitch  -0.8 deg  lat-lower -0.2 mm  flat=0.85 heel=0.15  flat@+1 0.89  corr(dt_c, kin low/cp) 0.97/0.96
+                       flat: n=891 m20=1.80 F20=1.84 tpk=0ms vz+1=-0.01 | heel: n=153 m20=1.74 F20=1.77 tpk=0ms vz+1=-0.00
+ppo2200        vx0.6   pitch  -1.0 deg  lat-lower -0.1 mm  flat=0.73 heel=0.27  flat@+1 0.85  corr(dt_c, kin low/cp) 0.97/0.96
+                       flat: n=819 m20=1.77 F20=1.81 tpk=0ms vz+1=-0.01 | heel: n=297 m20=1.82 F20=1.86 tpk=0ms vz+1=-0.00
+ppo2200        vx1.0   pitch  -1.6 deg  lat-lower +0.1 mm  flat=0.45 heel=0.56  flat@+1 0.81  corr(dt_c, kin low/cp) 0.97/0.97
+                       flat: n=513 m20=1.87 F20=1.91 tpk=0ms vz+1=-0.03 | heel: n=639 m20=1.82 F20=1.85 tpk=0ms vz+1=-0.01
+ppo2200        vx-0.5  pitch  +0.7 deg  lat-lower -0.5 mm  flat=0.91 heel=0.00 toe=0.09  flat@+1 0.93  corr(dt_c, kin low/cp) 0.96/0.94
+                       flat: n=1050 m20=1.67 F20=1.74 tpk=0ms vz+1=-0.00 | toe: n=100 m20=1.52 F20=1.72 tpk=5ms vz+1=-0.01
+ppo2200        vy0.5   pitch  -0.5 deg  lat-lower -0.6 mm  flat=0.80 heel=0.17 toe=0.03  flat@+1 0.90  corr(dt_c, kin low/cp) 0.97/0.96
+                       flat: n=894 m20=1.73 F20=1.79 tpk=0ms vz+1=-0.01 | heel: n=192 m20=1.70 F20=1.76 tpk=0ms vz+1=-0.00 | toe: n=30 m20=1.65 F20=1.76 tpk=5ms vz+1=-0.01
+ppo2200        yaw1.0  pitch  -0.4 deg  lat-lower -1.8 mm  flat=0.93 heel=0.06 toe=0.02  flat@+1 0.87  corr(dt_c, kin low/cp) 0.97/0.96
+                       flat: n=1032 m20=1.76 F20=1.83 tpk=0ms vz+1=-0.01 | heel: n=64 m20=1.77 F20=1.78 tpk=0ms vz+1=-0.00 | toe: n=20 m20=1.42 F20=1.57 tpk=5ms vz+1=-0.00
+sac20k         vx0.3   pitch  +1.1 deg  lat-lower +0.5 mm  flat=0.66 heel=0.01 toe=0.33  flat@+1 0.75  corr(dt_c, kin low/cp) 0.97/0.85
+                       flat: n=761 m20=1.16 F20=1.23 tpk=5ms vz+1=-0.01 | toe: n=385 m20=0.99 F20=1.22 tpk=10ms vz+1=-0.33
+sac20k         vx0.6   pitch  -1.4 deg  lat-lower -0.2 mm  flat=0.57 heel=0.43  flat@+1 0.86  corr(dt_c, kin low/cp) 0.96/0.94
+                       flat: n=657 m20=1.30 F20=1.34 tpk=0ms vz+1=-0.00 | heel: n=495 m20=1.17 F20=1.30 tpk=5ms vz+1=-0.01
+sac20k         vx1.0   pitch  -3.3 deg  lat-lower -0.2 mm  flat=0.05 heel=0.95  flat@+1 0.66  corr(dt_c, kin low/cp) 0.96/0.93
+                       flat: n=58 m20=1.43 F20=1.50 tpk=5ms vz+1=-0.01 | heel: n=1094 m20=1.21 F20=1.42 tpk=10ms vz+1=-0.13
+sac20k         vx-0.5  pitch  +6.7 deg  lat-lower +2.3 mm  toe=1.00  flat@+1 0.00  corr(dt_c, kin low/cp) 0.97/0.77
+                       toe: n=1152 m20=0.30 F20=1.25 tpk=25ms vz+1=-0.69
+sac20k         vy0.5   pitch  +3.4 deg  lat-lower +1.0 mm  flat=0.02 toe=0.98  flat@+1 0.21  corr(dt_c, kin low/cp) 0.97/0.84
+                       flat: n=23 m20=0.98 F20=1.14 tpk=10ms vz+1=-0.40 | toe: n=1129 m20=0.61 F20=1.22 tpk=15ms vz+1=-0.49
+sac20k         yaw1.0  pitch  +3.4 deg  lat-lower +0.7 mm  flat=0.23 heel=0.00 toe=0.77  flat@+1 0.35  corr(dt_c, kin low/cp) 0.96/0.57
+                       flat: n=265 m20=1.21 F20=1.28 tpk=5ms vz+1=-0.01 | toe: n=883 m20=0.40 F20=1.22 tpk=20ms vz+1=-0.50
+sac50k         vx0.3   pitch  -0.0 deg  lat-lower +1.3 mm  flat=0.85 heel=0.10 toe=0.04  flat@+1 0.82  corr(dt_c, kin low/cp) 0.97/0.88
+                       flat: n=982 m20=1.16 F20=1.23 tpk=5ms vz+1=-0.01 | heel: n=118 m20=1.09 F20=1.20 tpk=5ms vz+1=-0.01 | toe: n=52 m20=0.92 F20=1.17 tpk=15ms vz+1=-0.23
+sac50k         vx0.6   pitch  -2.4 deg  lat-lower +1.4 mm  flat=0.26 heel=0.74 toe=0.00  flat@+1 0.69  corr(dt_c, kin low/cp) 0.97/0.92
+                       flat: n=299 m20=1.31 F20=1.35 tpk=5ms vz+1=-0.01 | heel: n=851 m20=1.15 F20=1.30 tpk=10ms vz+1=-0.17
+sac50k         vx1.0   pitch  -3.8 deg  lat-lower +1.4 mm  flat=0.02 heel=0.98  flat@+1 0.56  corr(dt_c, kin low/cp) 0.97/0.92
+                       flat: n=22 m20=1.39 F20=1.45 tpk=5ms vz+1=-0.01 | heel: n=1130 m20=1.02 F20=1.33 tpk=10ms vz+1=-0.27
+sac50k         vx-0.5  pitch  +6.6 deg  lat-lower +2.7 mm  toe=1.00  flat@+1 0.01  corr(dt_c, kin low/cp) 0.97/0.69
+                       toe: n=1152 m20=0.27 F20=1.28 tpk=20ms vz+1=-0.69
+sac50k         vy0.5   pitch  +2.6 deg  lat-lower +1.3 mm  flat=0.08 medial=0.01 toe=0.91  flat@+1 0.41  corr(dt_c, kin low/cp) 0.96/0.81
+                       flat: n=96 m20=1.30 F20=1.49 tpk=5ms vz+1=-0.09 | toe: n=1042 m20=0.88 F20=1.23 tpk=15ms vz+1=-0.46
+sac50k         yaw1.0  pitch  +2.5 deg  lat-lower +2.2 mm  flat=0.35 toe=0.65  flat@+1 0.45  corr(dt_c, kin low/cp) 0.97/0.62
+                       flat: n=404 m20=1.21 F20=1.27 tpk=5ms vz+1=-0.01 | toe: n=748 m20=0.49 F20=1.22 tpk=20ms vz+1=-0.52
+sac50k_train   vx0.3   pitch  +0.3 deg  lat-lower +1.1 mm  flat=0.69 heel=0.14 medial=0.00 toe=0.17  flat@+1 0.12  corr(dt_c, kin low/cp) 0.40/0.37
+                       flat: n=800 m20=0.96 F20=1.21 tpk=15ms vz+1=-0.17 | heel: n=155 m20=0.91 F20=1.19 tpk=20ms vz+1=-0.14 | toe: n=194 m20=0.96 F20=1.22 tpk=15ms vz+1=-0.20
+sac50k_train   vx0.6   pitch  -1.8 deg  lat-lower +1.2 mm  flat=0.41 heel=0.58 lateral=0.00 medial=0.00 toe=0.01  flat@+1 0.08  corr(dt_c, kin low/cp) -0.01/0.44
+                       flat: n=476 m20=1.10 F20=1.29 tpk=10ms vz+1=-0.18 | heel: n=665 m20=1.07 F20=1.34 tpk=15ms vz+1=-0.17
+sac50k_train   vx1.0   pitch  -3.5 deg  lat-lower +1.2 mm  flat=0.11 heel=0.89 toe=0.00  flat@+1 0.10  corr(dt_c, kin low/cp) 0.01/0.42
+                       flat: n=122 m20=1.05 F20=1.30 tpk=15ms vz+1=-0.17 | heel: n=1030 m20=1.11 F20=1.39 tpk=10ms vz+1=-0.12
+sac50k_train   vx-0.5  pitch  +7.0 deg  lat-lower +2.5 mm  flat=0.00 toe=1.00  flat@+1 0.03  corr(dt_c, kin low/cp) 0.52/0.45
+                       toe: n=1150 m20=0.38 F20=1.32 tpk=20ms vz+1=-0.67
+sac50k_train   vy0.5   pitch  +2.9 deg  lat-lower +0.7 mm  flat=0.09 heel=0.00 medial=0.07 toe=0.84  flat@+1 0.06  corr(dt_c, kin low/cp) -0.01/-0.00
+                       flat: n=103 m20=1.01 F20=1.30 tpk=10ms vz+1=-0.24 | medial: n=83 m20=1.36 F20=1.61 tpk=5ms vz+1=-0.17 | toe: n=964 m20=0.85 F20=1.25 tpk=20ms vz+1=-0.32
+sac50k_train   yaw1.0  pitch  +2.9 deg  lat-lower +2.0 mm  flat=0.28 heel=0.01 toe=0.71  flat@+1 0.06  corr(dt_c, kin low/cp) 0.44/0.41
+                       flat: n=324 m20=0.98 F20=1.25 tpk=15ms vz+1=-0.24 | toe: n=818 m20=0.85 F20=1.29 tpk=20ms vz+1=-0.40
+
+=== Q5 stand ===
+ppo2200        {"envs": 31, "share_left_mean": 0.489, "share_left_env_mean": {"median": 0.489, "p10": 0.456, "p90": 0.522, "n": 31}, "abs_share_minus_half_env_mean": {"median": 0.02, "p10": 0.005, "p90": 0.044, "n": 31}, "share_left_time_std_env_median": 0.013, "lighter_foot_load_BW": {"median": 0.477, "p10": 0.449, "p90": 0.496, "n": 111600}, "frac_time_lighter_below_50N": 0.0, "frac_time_lighter_below_20N": 0.0, "contact_losses_total": 60, "losses_before_2s": {"bounce": 24, "step": 36}, "losses_after_2s": {"bounce": 0, "step": 0}, "envs_with_loss_after_2s": 0, "after_2s_lift_mm": null, "after_2s_dxy_mm": null, "after_2s_dur_ms": null, "after_2s_load_before_BW": null, "before_2s_lift_mm": {"median": 1.368, "p10": -1.281, "p90": 17.655, "n": 60}, "before_2s_t_s": {"median": 0.505, "p10": 0.158, "p90": 0.876, "n": 60}, "foot_drift_2_20s_mm": {"median": 0.328, "p10": 0.017, "p90": 1.486, "n": 31}}
+sac20k         {"envs": 32, "share_left_mean": 0.512, "share_left_env_mean": {"median": 0.513, "p10": 0.438, "p90": 0.61, "n": 32}, "abs_share_minus_half_env_mean": {"median": 0.052, "p10": 0.015, "p90": 0.111, "n": 32}, "share_left_time_std_env_median": 0.016, "lighter_foot_load_BW": {"median": 0.448, "p10": 0.371, "p90": 0.488, "n": 115200}, "frac_time_lighter_below_50N": 0.009, "frac_time_lighter_below_20N": 0.006, "contact_losses_total": 103, "losses_before_2s": {"bounce": 34, "step": 25}, "losses_after_2s": {"bounce": 23, "step": 21}, "envs_with_loss_after_2s": 2, "after_2s_lift_mm": {"median": 2.077, "p10": -0.359, "p90": 7.341, "n": 44}, "after_2s_dxy_mm": {"median": 99.167, "p10": 15.007, "p90": 174.633, "n": 44}, "after_2s_dur_ms": {"median": 75.0, "p10": 10.0, "p90": 155.0, "n": 44}, "after_2s_load_before_BW": {"median": 0.072, "p10": 0.018, "p90": 0.162, "n": 44}, "before_2s_lift_mm": {"median": 0.271, "p10": -0.318, "p90": 9.93, "n": 59}, "before_2s_t_s": {"median": 0.6, "p10": 0.208, "p90": 1.063, "n": 59}, "foot_drift_2_20s_mm": {"median": 0.752, "p10": 0.027, "p90": 2.367, "n": 32}}
+                {'env': 11, 'foot': 0, 't': 4.72, 'dur_ms': 55.0, 'kind': 'bounce', 'lift_mm': -0.12402050197124481, 'dxy_mm': 27.647580951452255, 'load_before': 0.054778292775154114, 'other_before': 1.0227000713348389}
+                {'env': 11, 'foot': 0, 't': 6.34, 'dur_ms': 170.0, 'kind': 'step', 'lift_mm': 24.073539301753044, 'dxy_mm': 301.8963038921356, 'load_before': 0.203796848654747, 'other_before': 0.7928223609924316}
+                {'env': 11, 'foot': 0, 't': 9.4, 'dur_ms': 60.0, 'kind': 'bounce', 'lift_mm': 0.08556246757507324, 'dxy_mm': 44.08005252480507, 'load_before': 0.06098679453134537, 'other_before': 0.9629219770431519}
+                {'env': 11, 'foot': 0, 't': 10.74, 'dur_ms': 70.0, 'kind': 'bounce', 'lift_mm': 1.1999737471342087, 'dxy_mm': 59.573739767074585, 'load_before': 0.0626046359539032, 'other_before': 0.9813435077667236}
+                {'env': 11, 'foot': 0, 't': 10.82, 'dur_ms': 70.0, 'kind': 'bounce', 'lift_mm': 1.9834768027067184, 'dxy_mm': 77.7924582362175, 'load_before': 0.023479603230953217, 'other_before': 0.9644696116447449}
+                {'env': 11, 'foot': 0, 't': 13.27, 'dur_ms': 75.0, 'kind': 'bounce', 'lift_mm': 0.25968439877033234, 'dxy_mm': 50.42312666773796, 'load_before': 0.055801309645175934, 'other_before': 1.0080333948135376}
+                {'env': 11, 'foot': 0, 't': 13.38, 'dur_ms': 20.0, 'kind': 'bounce', 'lift_mm': -0.03181956708431244, 'dxy_mm': 29.478244483470917, 'load_before': 0.0477447584271431, 'other_before': 0.9319087266921997}
+                {'env': 11, 'foot': 0, 't': 16.36, 'dur_ms': 155.0, 'kind': 'step', 'lift_mm': 21.652420982718468, 'dxy_mm': 282.5213372707367, 'load_before': 0.16529622673988342, 'other_before': 0.83668452501297}
+                {'env': 11, 'foot': 0, 't': 19.06, 'dur_ms': 15.0, 'kind': 'bounce', 'lift_mm': -0.20498596131801605, 'dxy_mm': 12.48569879680872, 'load_before': 0.057284094393253326, 'other_before': 0.9844622015953064}
+                {'env': 11, 'foot': 0, 't': 19.080000000000002, 'dur_ms': 20.0, 'kind': 'bounce', 'lift_mm': -0.36132149398326874, 'dxy_mm': 23.983292281627655, 'load_before': 0.03774254769086838, 'other_before': 0.9842904210090637}
+                {'env': 11, 'foot': 0, 't': 19.105, 'dur_ms': 5.0, 'kind': 'bounce', 'lift_mm': -0.3539770841598511, 'dxy_mm': 16.71976037323475, 'load_before': 0.027620086446404457, 'other_before': 0.9700323343276978}
+                {'env': 11, 'foot': 0, 't': 19.12, 'dur_ms': 10.0, 'kind': 'bounce', 'lift_mm': -0.25644712150096893, 'dxy_mm': 14.273586682975292, 'load_before': 0.04450412839651108, 'other_before': 0.9599168300628662}
+sac50k         {"envs": 32, "share_left_mean": 0.557, "share_left_env_mean": {"median": 0.564, "p10": 0.473, "p90": 0.613, "n": 32}, "abs_share_minus_half_env_mean": {"median": 0.064, "p10": 0.015, "p90": 0.113, "n": 32}, "share_left_time_std_env_median": 0.016, "lighter_foot_load_BW": {"median": 0.437, "p10": 0.365, "p90": 0.488, "n": 115200}, "frac_time_lighter_below_50N": 0.001, "frac_time_lighter_below_20N": 0.001, "contact_losses_total": 44, "losses_before_2s": {"bounce": 17, "step": 19}, "losses_after_2s": {"bounce": 6, "step": 2}, "envs_with_loss_after_2s": 1, "after_2s_lift_mm": {"median": 0.092, "p10": -1.88, "p90": 5.598, "n": 8}, "after_2s_dxy_mm": {"median": 41.455, "p10": 15.99, "p90": 184.801, "n": 8}, "after_2s_dur_ms": {"median": 25.0, "p10": 5.0, "p90": 167.0, "n": 8}, "after_2s_load_before_BW": {"median": 0.081, "p10": 0.034, "p90": 0.108, "n": 8}, "before_2s_lift_mm": {"median": 2.797, "p10": -1.023, "p90": 8.512, "n": 36}, "before_2s_t_s": {"median": 0.365, "p10": 0.168, "p90": 0.62, "n": 36}, "foot_drift_2_20s_mm": {"median": 0.433, "p10": 0.029, "p90": 1.996, "n": 32}}
+                {'env': 11, 'foot': 0, 't': 5.465, 'dur_ms': 265.0, 'kind': 'step', 'lift_mm': 4.257652908563614, 'dxy_mm': 209.6318155527115, 'load_before': 0.10364167392253876, 'other_before': 0.9730510711669922}
+                {'env': 11, 'foot': 0, 't': 6.405, 'dur_ms': 5.0, 'kind': 'bounce', 'lift_mm': 0.19366852939128876, 'dxy_mm': 7.412646897137165, 'load_before': 0.08178476244211197, 'other_before': 0.8608774542808533}
+                {'env': 11, 'foot': 0, 't': 6.42, 'dur_ms': 35.0, 'kind': 'bounce', 'lift_mm': -0.01052767038345337, 'dxy_mm': 24.88742023706436, 'load_before': 0.04823971539735794, 'other_before': 0.8715340495109558}
+                {'env': 11, 'foot': 0, 't': 6.46, 'dur_ms': 5.0, 'kind': 'bounce', 'lift_mm': -0.25945156812667847, 'dxy_mm': 19.665593281388283, 'load_before': 0.016626030206680298, 'other_before': 0.8808370232582092}
+                {'env': 11, 'foot': 0, 't': 6.48, 'dur_ms': 50.0, 'kind': 'bounce', 'lift_mm': 0.3744065761566162, 'dxy_mm': 37.658289074897766, 'load_before': 0.08038527518510818, 'other_before': 0.9121581315994263}
+                {'env': 11, 'foot': 1, 't': 5.36, 'dur_ms': 15.0, 'kind': 'bounce', 'lift_mm': -1.565735787153244, 'dxy_mm': 45.252636075019836, 'load_before': 0.0978773683309555, 'other_before': 0.7495508790016174}
+                {'env': 11, 'foot': 1, 't': 5.38, 'dur_ms': 15.0, 'kind': 'bounce', 'lift_mm': -2.6130732148885727, 'dxy_mm': 52.76193842291832, 'load_before': 0.04106201231479645, 'other_before': 0.7618857622146606}
+                {'env': 11, 'foot': 1, 't': 5.98, 'dur_ms': 125.0, 'kind': 'step', 'lift_mm': 8.726859465241432, 'dxy_mm': 174.15879666805267, 'load_before': 0.11684831976890564, 'other_before': 0.8612358570098877}
+sac50k_train   {"envs": 32, "share_left_mean": 0.545, "share_left_env_mean": {"median": 0.524, "p10": 0.388, "p90": 0.697, "n": 32}, "abs_share_minus_half_env_mean": {"median": 0.121, "p10": 0.011, "p90": 0.212, "n": 32}, "share_left_time_std_env_median": 0.03, "lighter_foot_load_BW": {"median": 0.378, "p10": 0.243, "p90": 0.489, "n": 115200}, "frac_time_lighter_below_50N": 0.019, "frac_time_lighter_below_20N": 0.013, "contact_losses_total": 244, "losses_before_2s": {"bounce": 57, "step": 45}, "losses_after_2s": {"bounce": 105, "step": 37}, "envs_with_loss_after_2s": 11, "after_2s_lift_mm": {"median": 0.491, "p10": -1.882, "p90": 5.202, "n": 142}, "after_2s_dxy_mm": {"median": 39.452, "p10": 10.05, "p90": 180.199, "n": 142}, "after_2s_dur_ms": {"median": 22.5, "p10": 5.0, "p90": 140.0, "n": 142}, "after_2s_load_before_BW": {"median": 0.076, "p10": 0.033, "p90": 0.147, "n": 142}, "before_2s_lift_mm": {"median": 1.137, "p10": -1.147, "p90": 12.346, "n": 102}, "before_2s_t_s": {"median": 0.59, "p10": 0.202, "p90": 1.75, "n": 102}, "foot_drift_2_20s_mm": {"median": 3.978, "p10": 0.018, "p90": 260.207, "n": 32}}
+                {'env': 4, 'foot': 0, 't': 4.4, 'dur_ms': 75.0, 'kind': 'bounce', 'lift_mm': 4.728339612483978, 'dxy_mm': 71.43238931894302, 'load_before': 0.1943420022726059, 'other_before': 0.7738156914710999}
+                {'env': 4, 'foot': 0, 't': 4.48, 'dur_ms': 15.0, 'kind': 'bounce', 'lift_mm': -0.11992454528808594, 'dxy_mm': 39.15949910879135, 'load_before': 0.026542678475379944, 'other_before': 0.8620949387550354}
+                {'env': 4, 'foot': 0, 't': 4.5, 'dur_ms': 10.0, 'kind': 'bounce', 'lift_mm': -2.447962760925293, 'dxy_mm': 19.755903631448746, 'load_before': 0.025939997285604477, 'other_before': 0.7720203995704651}
+                {'env': 4, 'foot': 1, 't': 4.71, 'dur_ms': 5.0, 'kind': 'bounce', 'lift_mm': -0.021182000637054443, 'dxy_mm': 0.16159169899765402, 'load_before': 0.07296614348888397, 'other_before': 0.9176517128944397}
+                {'env': 4, 'foot': 1, 't': 4.74, 'dur_ms': 10.0, 'kind': 'bounce', 'lift_mm': -0.04221871495246887, 'dxy_mm': 0.8450878085568547, 'load_before': 0.06771139055490494, 'other_before': 0.8957360982894897}
+                {'env': 6, 'foot': 0, 't': 2.42, 'dur_ms': 205.00000000000003, 'kind': 'step', 'lift_mm': 16.046764329075813, 'dxy_mm': 170.19718885421753, 'load_before': 0.12512369453907013, 'other_before': 0.7865289449691772}
+                {'env': 6, 'foot': 1, 't': 2.3000000000000003, 'dur_ms': 35.0, 'kind': 'bounce', 'lift_mm': 0.18032081425189972, 'dxy_mm': 25.806168094277382, 'load_before': 0.13930270075798035, 'other_before': 0.780786395072937}
+                {'env': 8, 'foot': 1, 't': 2.04, 'dur_ms': 155.0, 'kind': 'step', 'lift_mm': 5.566678941249847, 'dxy_mm': 119.76569145917892, 'load_before': 0.10523428022861481, 'other_before': 1.285282015800476}
+                {'env': 8, 'foot': 1, 't': 2.21, 'dur_ms': 10.0, 'kind': 'bounce', 'lift_mm': -1.0541826486587524, 'dxy_mm': 23.518085479736328, 'load_before': 0.08668097108602524, 'other_before': 0.9243122339248657}
+                {'env': 9, 'foot': 0, 't': 2.7, 'dur_ms': 100.0, 'kind': 'step', 'lift_mm': 1.7333384603261948, 'dxy_mm': 113.67417871952057, 'load_before': 0.11166761815547943, 'other_before': 0.8779054284095764}
+                {'env': 9, 'foot': 1, 't': 2.945, 'dur_ms': 155.0, 'kind': 'step', 'lift_mm': 3.3481083810329437, 'dxy_mm': 209.74773168563843, 'load_before': 0.1416105031967163, 'other_before': 0.9911978840827942}
+                {'env': 11, 'foot': 0, 't': 3.06, 'dur_ms': 135.0, 'kind': 'step', 'lift_mm': 8.23722779750824, 'dxy_mm': 125.8637011051178, 'load_before': 0.1359517127275467, 'other_before': 0.8518701791763306}
+
+=== Q6 rough terrain (FastSAC 50k, train) ===
+{
+ "start_xy_spread_m": 0.044,
+ "walk_touchdowns": 6918,
+ "walk_touchdowns_plane": 6912,
+ "frac_peak60_gt_3BW": 0.084,
+ "frac_peak60_gt_3BW_plane": 0.021,
+ "F20max": {
+  "median": 1.298,
+  "p10": 1.057,
+  "p90": 1.619,
+  "n": 6918
+ },
+ "F20max_plane": {
+  "median": 1.274,
+  "p10": 1.125,
+  "p90": 1.463,
+  "n": 6912
+ },
+ "F10max": {
+  "median": 1.539,
+  "p10": 1.163,
+  "p90": 2.066,
+  "n": 6918
+ },
+ "F10max_plane": {
+  "median": 1.549,
+  "p10": 1.287,
+  "p90": 1.869,
+  "n": 6912
+ },
+ "J20ex": {
+  "median": 5.18,
+  "p10": 0.148,
+  "p90": 8.825,
+  "n": 6918
+ },
+ "J20ex_plane": {
+  "median": 5.845,
+  "p10": -0.011,
+  "p90": 8.087,
+  "n": 6912
+ },
+ "frac_F20max_gt_1.5BW": 0.187,
+ "frac_F20max_gt_1.5BW_plane": 0.064,
+ "v_lin2": {
+  "median": -0.618,
+  "p10": -0.752,
+  "p90": -0.488,
+  "n": 6918
+ },
+ "v_lin2_plane": {
+  "median": -0.612,
+  "p10": -0.7,
+  "p90": -0.519,
+  "n": 6912
+ },
+ "dground_mm": {
+  "median": -0.006,
+  "p10": -12.957,
+  "p90": 13.375,
+  "n": 6918
+ },
+ "abs_dground_mm": {
+  "median": 6.5,
+  "p10": 0.216,
+  "p90": 16.817,
+  "n": 6918
+ },
+ "h_contact_mm": {
+  "median": 5.551,
+  "p10": -1.826,
+  "p90": 16.99,
+  "n": 6918
+ },
+ "h_contact_mm_plane": {
+  "median": 0.957,
+  "p10": -0.557,
+  "p90": 2.505,
+  "n": 6912
+ },
+ "stance_tilt_mm": {
+  "median": 11.344,
+  "p10": 0.983,
+  "p90": 22.93,
+  "n": 6918
+ },
+ "gt3BW_vs_rest": {
+  "dground_mm": [
+   {
+    "median": -3.581,
+    "p10": -16.537,
+    "p90": 10.62,
+    "n": 579
+   },
+   {
+    "median": -0.005,
+    "p10": -12.636,
+    "p90": 13.521,
+    "n": 6339
+   }
+  ],
+  "v_lin2": [
+   {
+    "median": -0.712,
+    "p10": -0.866,
+    "p90": -0.56,
+    "n": 579
+   },
+   {
+    "median": -0.612,
+    "p10": -0.737,
+    "p90": -0.483,
+    "n": 6339
+   }
+  ],
+  "pelvis_vz_td": [
+   {
+    "median": -0.353,
+    "p10": -0.556,
+    "p90": -0.23,
+    "n": 579
+   },
+   {
+    "median": -0.264,
+    "p10": -0.429,
+    "p90": -0.156,
+    "n": 6339
+   }
+  ],
+  "h_contact_mm": [
+   {
+    "median": 1.979,
+    "p10": -3.591,
+    "p90": 14.586,
+    "n": 579
+   },
+   {
+    "median": 5.922,
+    "p10": -1.594,
+    "p90": 17.12,
+    "n": 6339
+   }
+  ],
+  "stance_tilt_mm": [
+   {
+    "median": 11.581,
+    "p10": 4.118,
+    "p90": 23.807,
+    "n": 579
+   },
+   {
+    "median": 11.314,
+    "p10": 0.064,
+    "p90": 22.859,
+    "n": 6339
+   }
+  ],
+  "F20max": [
+   {
+    "median": 1.717,
+    "p10": 1.49,
+    "p90": 1.995,
+    "n": 579
+   },
+   {
+    "median": 1.278,
+    "p10": 1.048,
+    "p90": 1.528,
+    "n": 6339
+   }
+  ],
+  "J20ex": [
+   {
+    "median": 8.843,
+    "p10": -0.42,
+    "p90": 11.751,
+    "n": 579
+   },
+   {
+    "median": 5.017,
+    "p10": 0.188,
+    "p90": 8.328,
+    "n": 6339
+   }
+  ],
+  "max_sample_share_of_first_20ms_impulse": [
+   {
+    "median": 0.508,
+    "p10": 0.319,
+    "p90": 0.667,
+    "n": 579
+   },
+   {
+    "median": 0.397,
+    "p10": 0.313,
+    "p90": 0.542,
+    "n": 6339
+   }
+  ],
+  "max_sample_share_plane_all": {
+   "median": 0.404,
+   "p10": 0.311,
+   "p90": 0.578,
+   "n": 6912
+  },
+  "frac_peak_after_15ms": [
+   0.278,
+   0.007
+  ],
+  "_order": "[>3BW, rest] (frac_peak_after_15ms: [train >3BW, plane >3BW])"
+ },
+ "envs_with_gt3BW": 168,
+ "envs_walking": 192,
+ "top10_envs_share_of_gt3BW": 0.147,
+ "corr": {
+  "peak60_vs_speed": 0.478,
+  "peak60_vs_speed_plane": 0.484,
+  "F20max_vs_speed": 0.646,
+  "speed_vs_dground (|v| up when stepping down)": 0.365,
+  "peak60_vs_dground": -0.18,
+  "F20max_vs_dground": -0.347
+ },
+ "by_dground_mm": {
+  "[-1000,-20)": {
+   "n": 168,
+   "rate_gt3BW": 0.196,
+   "v_lin2_median": -0.722,
+   "F20max_median": 1.493,
+   "F20max_p90": 1.947
+  },
+  "[-20,-8)": {
+   "n": 1237,
+   "rate_gt3BW": 0.12,
+   "v_lin2_median": -0.669,
+   "F20max_median": 1.387,
+   "F20max_p90": 1.728
+  },
+  "[-8,-2)": {
+   "n": 1297,
+   "rate_gt3BW": 0.112,
+   "v_lin2_median": -0.641,
+   "F20max_median": 1.331,
+   "F20max_p90": 1.678
+  },
+  "[-2,2)": {
+   "n": 1492,
+   "rate_gt3BW": 0.048,
+   "v_lin2_median": -0.59,
+   "F20max_median": 1.293,
+   "F20max_p90": 1.519
+  },
+  "[2,8)": {
+   "n": 1241,
+   "rate_gt3BW": 0.066,
+   "v_lin2_median": -0.614,
+   "F20max_median": 1.261,
+   "F20max_p90": 1.556
+  },
+  "[8,20)": {
+   "n": 1286,
+   "rate_gt3BW": 0.071,
+   "v_lin2_median": -0.586,
+   "F20max_median": 1.225,
+   "F20max_p90": 1.509
+  },
+  "[20,1000)": {
+   "n": 197,
+   "rate_gt3BW": 0.046,
+   "v_lin2_median": -0.509,
+   "F20max_median": 1.116,
+   "F20max_p90": 1.431
+  }
+ },
+ "speed_matched": {
+  "|v_c| [0.0,0.5)": {
+   "train": {
+    "n": 839,
+    "rate_gt3BW": 0.024,
+    "F20max_median": 1.082,
+    "F10max_median": 1.217
+   },
+   "plane": {
+    "n": 407,
+    "rate_gt3BW": 0.0,
+    "F20max_median": 1.168,
+    "F10max_median": 1.303
+   }
+  },
+  "|v_c| [0.5,0.6)": {
+   "train": {
+    "n": 2126,
+    "rate_gt3BW": 0.031,
+    "F20max_median": 1.229,
+    "F10max_median": 1.415
+   },
+   "plane": {
+    "n": 2626,
+    "rate_gt3BW": 0.002,
+    "F20max_median": 1.219,
+    "F10max_median": 1.437
+   }
+  },
+  "|v_c| [0.6,0.7)": {
+   "train": {
+    "n": 2480,
+    "rate_gt3BW": 0.073,
+    "F20max_median": 1.314,
+    "F10max_median": 1.565
+   },
+   "plane": {
+    "n": 3185,
+    "rate_gt3BW": 0.016,
+    "F20max_median": 1.311,
+    "F10max_median": 1.607
+   }
+  },
+  "|v_c| [0.7,0.8)": {
+   "train": {
+    "n": 1167,
+    "rate_gt3BW": 0.16,
+    "F20max_median": 1.466,
+    "F10max_median": 1.774
+   },
+   "plane": {
+    "n": 669,
+    "rate_gt3BW": 0.13,
+    "F20max_median": 1.467,
+    "F10max_median": 1.813
+   }
+  },
+  "|v_c| [0.8,2.0)": {
+   "train": {
+    "n": 304,
+    "rate_gt3BW": 0.414,
+    "F20max_median": 1.723,
+    "F10max_median": 2.125
+   },
+   "plane": {
+    "n": 25,
+    "rate_gt3BW": 0.0,
+    "F20max_median": 1.517,
+    "F10max_median": 1.929
+   }
+  }
+ }
+}
+plane reference: {"frac_peak60_gt_3BW": 0.021, "F20max": {"median": 1.274, "p10": 1.125, "p90": 1.463, "n": 6912}, "F10max": {"median": 1.549, "p10": 1.287, "p90": 1.869, "n": 6912}, "J20ex": {"median": 5.845, "p10": -0.011, "p90": 8.087, "n": 6912}, "peak60": {"median": 1.842, "p10": 1.466, "p90": 2.51, "n": 6912}, "corr_peak60_vs_speed": 0.484}

@@ -1,0 +1,15 @@
+/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/g1matched_verify/outcomes/vel_spikes.py:15: RuntimeWarning: Mean of empty slice.
+  m = dv > thr; print(f'{tag}: rows |qd|>{thr}: {m.sum()} ({1e4*m.mean():.2f} per 10k); in eps ending bad-tracking {100*bt[m].mean():.0f}%; within 10 steps of end {100*(toend[m] <= 10).mean():.0f}%; gs>=6000 {100*(s["next_global_step"][m] >= 6000).mean():.0f}%')
+/home/cai/.holosoma_deps/miniconda3/envs/hssim/lib/python3.11/site-packages/numpy/core/_methods.py:190: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+GM: rows |qd|>20: 169 (0.67 per 10k); in eps ending bad-tracking 63%; within 10 steps of end 17%; gs>=6000 44%
+GM: rows |qd|>30: 46 (0.18 per 10k); in eps ending bad-tracking 57%; within 10 steps of end 11%; gs>=6000 48%
+GM: rows |qd|>40: 16 (0.06 per 10k); in eps ending bad-tracking 50%; within 10 steps of end 6%; gs>=6000 44%
+   >40 rows by joint: {20: 3, 21: 3, 27: 3, 28: 7}; clip frames [17.0, 134.5, 246.5]; steps to end p50 163.5
+BASE: rows |qd|>20: 269 (1.06 per 10k); in eps ending bad-tracking 98%; within 10 steps of end 16%; gs>=6000 45%
+BASE: rows |qd|>30: 83 (0.33 per 10k); in eps ending bad-tracking 100%; within 10 steps of end 13%; gs>=6000 51%
+BASE: rows |qd|>40: 33 (0.13 per 10k); in eps ending bad-tracking 100%; within 10 steps of end 12%; gs>=6000 61%
+   >40 rows by joint: {11: 1, 20: 7, 21: 3, 27: 13, 28: 9}; clip frames [14.2, 23.0, 246.8]; steps to end p50 53.0
+W48: rows |qd|>20: 33 (0.13 per 10k); in eps ending bad-tracking 85%; within 10 steps of end 42%; gs>=6000 42%
+W48: rows |qd|>30: 3 (0.01 per 10k); in eps ending bad-tracking 100%; within 10 steps of end 33%; gs>=6000 33%
+W48: rows |qd|>40: 0 (0.00 per 10k); in eps ending bad-tracking nan%; within 10 steps of end nan%; gs>=6000 nan%

@@ -1,0 +1,6 @@
+== resting at the stop: 3000 rows; waist-pitch Nm p10/50/90: full ID -148.6/-80.9/-41.6, static -39.5/-37.0/-33.2, velocity terms -2.6/0.0/2.6
+   acceleration parts: base lin -20.1/10.1/37.4, base ang -152.5/-58.5/8.7, legs 0.0/0.0/0.0, waist -21.9/1.0/23.3, arms -12.4/3.2/19.4
+   pelvis-frame angular acceleration about y (local, rad/s^2) p10/50/90 -73.6/-27.8/7.9, angular velocity y -1.64/-0.48/0.70
+== off stop (q < 0.28): 3000 rows; waist-pitch Nm p10/50/90: full ID -38.0/-26.0/-10.4, static -35.1/-28.0/-18.0, velocity terms -2.6/-0.1/2.3
+   acceleration parts: base lin -29.1/-0.3/26.2, base ang -167.4/-1.1/162.5, legs 0.0/0.0/0.0, waist -147.6/3.9/161.3, arms -11.0/0.2/10.9
+   pelvis-frame angular acceleration about y (local, rad/s^2) p10/50/90 -86.4/0.0/84.5, angular velocity y -1.31/-0.04/1.38

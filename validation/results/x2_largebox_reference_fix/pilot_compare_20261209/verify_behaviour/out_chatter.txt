@@ -1,0 +1,8 @@
+W48 hold1: |d action| p50/p90 0.9/5.3 deg/step; |qd waist| p50/p90 0.74/1.99 rad/s; |d q| p50/p90 0.82/2.16 deg/step; |d tau| p50/p90 5.0/12.9 Nm/step; qd sign flips 45% of steps; |d lean| p50/p90 0.45/1.15 deg/step
+W48 hold2: |d action| p50/p90 0.8/5.0 deg/step; |qd waist| p50/p90 0.72/1.96 rad/s; |d q| p50/p90 0.79/2.08 deg/step; |d tau| p50/p90 4.7/12.2 Nm/step; qd sign flips 46% of steps; |d lean| p50/p90 0.53/1.25 deg/step
+W48 rise1: |d action| p50/p90 2.4/16.2 deg/step; |qd waist| p50/p90 0.82/2.12 rad/s; |d q| p50/p90 0.90/2.29 deg/step; |d tau| p50/p90 6.3/17.5 Nm/step; qd sign flips 44% of steps; |d lean| p50/p90 0.92/2.05 deg/step
+W48 rise2: |d action| p50/p90 2.8/16.3 deg/step; |qd waist| p50/p90 0.81/2.13 rad/s; |d q| p50/p90 0.87/2.28 deg/step; |d tau| p50/p90 6.5/17.9 Nm/step; qd sign flips 46% of steps; |d lean| p50/p90 0.98/2.08 deg/step
+CAP hold1: |d action| p50/p90 2.2/11.1 deg/step; |qd waist| p50/p90 0.64/1.72 rad/s; |d q| p50/p90 0.73/1.90 deg/step; |d tau| p50/p90 5.1/13.4 Nm/step; qd sign flips 48% of steps; |d lean| p50/p90 0.29/0.74 deg/step
+CAP hold2: |d action| p50/p90 3.1/13.3 deg/step; |qd waist| p50/p90 0.65/1.70 rad/s; |d q| p50/p90 0.74/1.91 deg/step; |d tau| p50/p90 5.5/14.3 Nm/step; qd sign flips 46% of steps; |d lean| p50/p90 0.29/0.74 deg/step
+CAP rise1: |d action| p50/p90 5.1/17.4 deg/step; |qd waist| p50/p90 0.70/1.76 rad/s; |d q| p50/p90 0.80/2.00 deg/step; |d tau| p50/p90 6.6/17.2 Nm/step; qd sign flips 45% of steps; |d lean| p50/p90 0.32/0.82 deg/step
+CAP rise2: |d action| p50/p90 4.6/16.8 deg/step; |qd waist| p50/p90 0.69/1.78 rad/s; |d q| p50/p90 0.79/2.00 deg/step; |d tau| p50/p90 6.3/16.6 Nm/step; qd sign flips 45% of steps; |d lean| p50/p90 0.33/0.83 deg/step

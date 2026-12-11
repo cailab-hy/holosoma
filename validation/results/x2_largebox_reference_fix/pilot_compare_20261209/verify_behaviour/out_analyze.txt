@@ -1,0 +1,143 @@
+============================== 1. posture in the stoops (late 40%, episodes started >= 30 frames earlier)
+--- W48
+seg     n      | lean ref | lean p10/25/50/75/90         | head z p10/50/90 cm | hand lo p10/50/90 cm | <1cm  <3cm | elbow lo p10/50/90 | knee z p50 | torso z p50 | foot tilt p50/p90 | heel/toe p90 cm | flat%
+desc1    43367 |          |    38/   41/   45/   48/   52 |    75/   84/   96 |  11.6/ 19.7/ 30.2 |  0.0  0.1 |  31.8/ 40.0/ 52.4 |  31.6 |  55.7 |  3.5/11.6 |  4.2 |   59
+hold1    46971 |          |    45/   48/   52/   57/   62 |    69/   75/   78 |   7.9/ 13.1/ 18.3 |  0.2  0.8 |  28.0/ 32.0/ 35.6 |  31.2 |  50.2 |  2.1/ 9.6 |  2.7 |   74
+rise1    77771 |          |    25/   36/   52/   59/   64 |    79/   95/  114 |  21.4/ 37.3/ 54.1 |  0.0  0.0 |  38.5/ 54.4/ 68.3 |  33.0 |  71.1 |  3.6/12.2 |  5.4 |   54
+hold2    52495 |          |    54/   58/   63/   67/   72 |    67/   73/   78 |   7.1/ 13.1/ 18.1 |  0.2  1.1 |  28.2/ 32.4/ 36.1 |  32.4 |  55.1 |  2.1/ 9.5 |  2.9 |   73
+rise2    75614 |          |    34/   45/   59/   67/   72 |    69/   83/  106 |  11.2/ 25.3/ 40.2 |  0.0  0.1 |  33.3/ 47.8/ 62.7 |  32.6 |  63.8 |  3.5/13.3 |  4.5 |   57
+--- CAP
+seg     n      | lean ref | lean p10/25/50/75/90         | head z p10/50/90 cm | hand lo p10/50/90 cm | <1cm  <3cm | elbow lo p10/50/90 | knee z p50 | torso z p50 | foot tilt p50/p90 | heel/toe p90 cm | flat%
+desc1    34193 |          |    10/   12/   14/   16/   18 |   100/  104/  110 |  35.9/ 40.6/ 44.7 |  0.0  0.0 |  52.6/ 56.8/ 61.3 |  29.5 |  64.9 |  2.1/ 7.7 |  2.6 |   75
+hold1    38756 |          |    11/   12/   15/   17/   19 |    99/  101/  104 |  34.9/ 39.5/ 45.5 |  0.0  0.0 |  50.7/ 54.1/ 57.7 |  29.1 |  62.0 |  1.7/ 6.6 |  2.0 |   81
+rise1    67479 |          |     9/   11/   14/   16/   19 |   107/  115/  118 |  47.3/ 58.2/ 65.2 |  0.0  0.0 |  60.5/ 69.1/ 73.0 |  30.5 |  75.5 |  4.0/12.8 |  5.6 |   51
+hold2    63541 |          |     8/   10/   13/   15/   17 |   104/  106/  108 |  38.4/ 43.1/ 47.8 |  0.0  0.0 |  55.9/ 58.7/ 61.4 |  29.3 |  66.7 |  1.8/ 6.8 |  2.3 |   78
+rise2    92142 |          |    13/   15/   17/   20/   22 |   107/  111/  114 |  39.7/ 43.6/ 46.8 |  0.0  0.0 |  58.9/ 63.5/ 68.4 |  30.6 |  72.8 |  4.0/14.6 |  5.5 |   53
+reference lean by segment (min/median/max): {'W48': {'desc1': '43/77/87', 'hold1': '86/87/89', 'rise1': '23/54/90', 'carry': '11/14/23', 'desc2': '24/64/93', 'hold2': '90/93/94', 'rise2': '29/63/90'}, 'CAP': {'desc1': '20/22/23', 'hold1': '19/20/21', 'rise1': '17/20/22', 'carry': '11/14/20', 'desc2': '18/21/23', 'hold2': '19/19/20', 'rise2': '21/27/30'}}
+
+--- W48 lean histogram per segment (10-deg bins, % of rows) and per-episode spread
+hold1    0-: 0.0  10-: 0.0  20-: 0.0  30-: 1.2  40-:33.1  50-:51.2  60-:12.7  70-: 1.3  80-: 0.2  90-: 0.1 100-: 0.1 110-: 0.1
+        episodes with >=15 rows: 1570, per-episode mean lean p5/25/50/75/95   45/  49/  52/  56/  63, within-episode std p50/p90  2.8/ 5.4
+        f30: ref 87 robot 49 (p10 42 p90 57); f35: ref 86 robot 50 (p10 43 p90 59); f40: ref 86 robot 51 (p10 45 p90 61); f45: ref 86 robot 52 (p10 46 p90 62); f50: ref 87 robot 53 (p10 47 p90 62); f55: ref 89 robot 55 (p10 48 p90 64)
+rise1    0-: 0.0  10-: 3.2  20-:13.8  30-:12.8  40-:15.5  50-:33.9  60-:18.9  70-: 1.6  80-: 0.2  90-: 0.1 100-: 0.0 110-: 0.0
+        episodes with >=15 rows: 1810, per-episode mean lean p5/25/50/75/95   36/  43/  47/  53/  61, within-episode std p50/p90 12.4/15.1
+        f60: ref 90 robot 58 (p10 51 p90 65); f67: ref 84 robot 59 (p10 53 p90 67); f74: ref 74 robot 59 (p10 52 p90 66); f81: ref 57 robot 54 (p10 46 p90 64); f88: ref 40 robot 44 (p10 34 p90 58); f95: ref 29 robot 33 (p10 25 p90 50); f102: ref 24 robot 24 (p10 18 p90 37)
+hold2    0-: 0.0  10-: 0.0  20-: 0.0  30-: 0.0  40-: 2.1  50-:31.7  60-:51.9  70-:13.2  80-: 0.8  90-: 0.2 100-: 0.1 110-: 0.0
+        episodes with >=15 rows: 1741, per-episode mean lean p5/25/50/75/95   55/  60/  63/  66/  71, within-episode std p50/p90  4.2/ 6.7
+        f255: ref 93 robot 54 (p10 49 p90 61); f260: ref 94 robot 58 (p10 52 p90 65); f265: ref 94 robot 61 (p10 55 p90 68); f270: ref 93 robot 64 (p10 57 p90 71); f275: ref 93 robot 66 (p10 59 p90 73); f280: ref 91 robot 67 (p10 60 p90 75)
+rise2    0-: 0.0  10-: 0.0  20-: 5.1  30-:13.2  40-:13.8  50-:19.2  60-:32.7  70-:14.6  80-: 1.2  90-: 0.1 100-: 0.1 110-: 0.0
+        episodes with >=15 rows: 1943, per-episode mean lean p5/25/50/75/95   46/  51/  55/  61/  70, within-episode std p50/p90 12.4/15.1
+        f285: ref 90 robot 68 (p10 61 p90 76); f291: ref 86 robot 68 (p10 61 p90 76); f297: ref 79 robot 67 (p10 60 p90 75); f303: ref 66 robot 62 (p10 54 p90 72); f309: ref 51 robot 54 (p10 45 p90 66); f315: ref 37 robot 43 (p10 35 p90 57); f321: ref 30 robot 33 (p10 27 p90 48)
+lean p50 hold1/hold2 by collection decile (all arrived rows, not only late):
+  hold1: 0:- 1:- 2:83 3:65 4:57 5:54 6:51 7:52 8:54 9:53
+  hold2: 0:- 1:- 2:88 3:77 4:68 5:63 6:63 7:64 8:63 9:62
+
+============================== 2. waist pitch (bias-free angle from pelvis-in-torso orientation; target = default + per-env bias + action)
+per-env dof-pos bias recovered: p0.1/50/99.9 -0.0249/+0.0006/+0.0249 rad (config range +-0.025)
+--- W48 (effort limit 48 Nm, kp 40, kd 5; torque from pre-step state [mean over 4 substeps])
+desc1  n  43367 | q deg p1/10/50/90/99 -14.1/ -8.2/ -0.8/  7.1/ 14.4; >soft(16.2)  0.5% >=17.8  0.2% <-16.2  0.3%
+       target deg p1/10/50/90/99  -51.7/ -50.6/ -47.8/ -34.8/  -6.8; < -18 97.5%  < -34.4 90.4%  at -bound  7.9%  > +18  0.1%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -48.0/ -44.5/ -32.2/ -16.7/   4.4 [ -48.0/ -43.4/ -32.3/ -17.8/   1.9]; |tau|>24 77.0% [78.8%]  >36 35.3% [34.4%]  at clip  4.7% [ 1.4%]  tau>0 (forward)  1.5%
+       target > +18 deg: 0.1% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +24.5 Nm, lean p50 37 (vs 45 overall)
+hold1  n  46971 | q deg p1/10/50/90/99  -9.4/ -3.4/  4.8/ 13.8/ 18.0; >soft(16.2)  4.1% >=17.8  1.5% <-16.2  0.0%
+       target deg p1/10/50/90/99  -51.9/ -51.2/ -49.4/ -45.1/ -32.0; < -18 99.8%  < -34.4 98.6%  at -bound 21.8%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -48.0/ -48.0/ -38.3/ -26.8/ -14.3 [ -48.0/ -46.6/ -38.4/ -28.0/ -16.2]; |tau|>24 94.1% [95.6%]  >36 60.6% [62.5%]  at clip 10.5% [ 3.6%]  tau>0 (forward)  0.1%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +2.6 Nm, lean p50 47 (vs 52 overall)
+rise1  n  77771 | q deg p1/10/50/90/99  -3.1/  2.0/  8.2/ 14.6/ 18.0; >soft(16.2)  4.9% >=17.8  1.7% <-16.2  0.0%
+       target deg p1/10/50/90/99  -51.7/ -50.6/ -46.8/ -10.2/  17.4; < -18 85.6%  < -34.4 73.3%  at -bound 10.9%  > +18  0.9%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -48.0/ -47.7/ -35.5/  -8.7/  11.9 [ -48.0/ -46.1/ -35.8/  -9.3/   9.3]; |tau|>24 74.5% [74.8%]  >36 48.4% [49.5%]  at clip  9.3% [ 2.9%]  tau>0 (forward)  4.7%
+       target > +18 deg: 0.9% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +11.5 Nm, lean p50 23 (vs 52 overall)
+hold2  n  52495 | q deg p1/10/50/90/99  -4.5/  1.4/  8.8/ 15.3/ 18.0; >soft(16.2)  6.6% >=17.8  2.2% <-16.2  0.0%
+       target deg p1/10/50/90/99  -51.9/ -51.2/ -49.5/ -45.6/ -32.6; < -18 99.8%  < -34.4 98.7%  at -bound 26.0%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -48.0/ -48.0/ -41.1/ -30.9/ -18.8 [ -48.0/ -47.4/ -41.3/ -32.3/ -20.7]; |tau|>24 97.5% [98.2%]  >36 74.9% [78.8%]  at clip 15.6% [ 5.4%]  tau>0 (forward)  0.1%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +29.3 Nm, lean p50 50 (vs 63 overall)
+rise2  n  75614 | q deg p1/10/50/90/99  -1.2/  4.0/  9.7/ 14.6/ 17.9; >soft(16.2)  4.1% >=17.8  1.2% <-16.2  0.0%
+       target deg p1/10/50/90/99  -51.7/ -50.5/ -45.7/ -11.9/  15.7; < -18 86.4%  < -34.4 72.3%  at -bound  9.4%  > +18  0.7%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -48.0/ -47.8/ -35.9/  -9.9/  10.5 [ -48.0/ -46.0/ -36.4/ -10.6/   7.7]; |tau|>24 75.5% [75.9%]  >36 49.8% [51.3%]  at clip  9.5% [ 2.6%]  tau>0 (forward)  4.0%
+       target > +18 deg: 0.7% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +11.1 Nm, lean p50 30 (vs 59 overall)
+carry  n 188981 | q deg p1/10/50/90/99  -7.3/ -1.3/  5.2/ 10.6/ 14.6; >soft(16.2)  0.3% >=17.8  0.1% <-16.2  0.0%
+       target deg p1/10/50/90/99  -45.9/ -34.7/ -10.0/  16.7/  32.2; < -18 35.7%  < -34.4 10.4%  at -bound  0.0%  > +18  8.8%  > +34.4  0.6%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -42.3/ -29.1/ -10.3/   9.7/  25.2 [ -39.8/ -27.6/ -10.3/   8.1/  22.7]; |tau|>24 19.5% [16.8%]  >36  3.6% [ 2.4%]  at clip  0.3% [ 0.1%]  tau>0 (forward) 25.8%
+       target > +18 deg: 8.8% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +12.6 Nm, lean p50 8 (vs 11 overall)
+--- CAP (effort limit 24 Nm, kp 40, kd 5; torque from pre-step state [mean over 4 substeps])
+desc1  n  34193 | q deg p1/10/50/90/99  -3.5/  1.6/  6.9/ 11.5/ 15.2; >soft(16.2)  0.4% >=17.8  0.1% <-16.2  0.0%
+       target deg p1/10/50/90/99  -18.8/ -17.8/ -15.1/  -4.6/  10.0; < -18  7.5%  < -34.4  0.0%  at -bound  1.1%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -23.7/ -14.9/  -3.8/   8.9 [ -24.0/ -22.1/ -15.0/  -5.0/   6.8]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip  9.3% [ 2.7%]  tau>0 (forward)  5.2%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +9.7 Nm, lean p50 8 (vs 14 overall)
+hold1  n  38756 | q deg p1/10/50/90/99  -1.0/  4.2/  9.1/ 13.0/ 16.0; >soft(16.2)  0.8% >=17.8  0.1% <-16.2  0.0%
+       target deg p1/10/50/90/99  -18.9/ -17.9/ -15.5/  -6.1/   8.5; < -18  8.7%  < -34.4  0.0%  at -bound  1.5%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -24.0/ -16.1/  -5.9/   5.9 [ -24.0/ -22.4/ -16.3/  -7.2/   3.7]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip 10.8% [ 2.7%]  tau>0 (forward)  3.3%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +20.1 Nm, lean p50 8 (vs 15 overall)
+rise1  n  67479 | q deg p1/10/50/90/99  -2.9/  2.7/  8.1/ 12.6/ 16.1; >soft(16.2)  0.9% >=17.8  0.2% <-16.2  0.0%
+       target deg p1/10/50/90/99  -18.5/ -17.0/ -11.5/   5.5/  15.4; < -18  3.1%  < -34.4  0.0%  at -bound  0.5%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -22.0/ -11.9/   2.0/  14.2 [ -24.0/ -20.6/ -11.9/   0.8/  12.0]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip  6.1% [ 1.5%]  tau>0 (forward) 13.2%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +12.8 Nm, lean p50 9 (vs 14 overall)
+hold2  n  63541 | q deg p1/10/50/90/99  -2.2/  3.1/  8.3/ 12.7/ 15.8; >soft(16.2)  0.7% >=17.8  0.1% <-16.2  0.0%
+       target deg p1/10/50/90/99  -18.8/ -17.6/ -14.6/  -2.4/  11.6; < -18  6.2%  < -34.4  0.0%  at -bound  1.0%  > +18  0.0%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -23.5/ -14.9/  -3.6/   9.1 [ -24.0/ -22.0/ -15.0/  -4.7/   6.9]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip  9.0% [ 2.5%]  tau>0 (forward)  5.5%
+       target > +18 deg: 0.0% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +15.0 Nm, lean p50 11 (vs 13 overall)
+rise2  n  92142 | q deg p1/10/50/90/99  -1.8/  3.4/  8.3/ 12.6/ 16.1; >soft(16.2)  1.0% >=17.8  0.3% <-16.2  0.0%
+       target deg p1/10/50/90/99  -18.6/ -17.2/ -12.3/   4.3/  14.9; < -18  3.7%  < -34.4  0.0%  at -bound  0.5%  > +18  0.1%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -22.6/ -12.9/   0.5/  12.5 [ -24.0/ -21.1/ -12.9/  -0.7/  10.2]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip  7.1% [ 1.9%]  tau>0 (forward) 10.8%
+       target > +18 deg: 0.1% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +11.2 Nm, lean p50 14 (vs 17 overall)
+carry  n 185533 | q deg p1/10/50/90/99 -10.6/ -2.3/  5.0/ 10.7/ 14.9; >soft(16.2)  0.4% >=17.8  0.1% <-16.2  0.2%
+       target deg p1/10/50/90/99  -18.3/ -16.5/  -8.6/  10.1/  16.7; < -18  2.0%  < -34.4  0.0%  at -bound  0.3%  > +18  0.2%  > +34.4  0.0%  at +bound  0.0%
+       tau Nm p1/10/50/90/99  -24.0/ -20.0/  -8.1/   7.4/  21.0 [ -24.0/ -18.8/  -8.2/   6.1/  19.2]; |tau|>24  0.0% [ 0.0%]  >36  0.0% [ 0.0%]  at clip  4.4% [ 1.3%]  tau>0 (forward) 24.5%
+       target > +18 deg: 0.2% of rows; of these waist at the forward stop (>17.4 deg) 0%, tau p50 +13.6 Nm, lean p50 6 (vs 9 overall)
+W48 hold rows (hold1+hold2): |tau|>24 and at-clip share by collection decile (arrived rows):
+  decile 2: n  11419 |tau|>24 97.9% clip 18.2% target<-18 99.7% target>+18  0.0% lean 83
+  decile 3: n  24124 |tau|>24 97.2% clip 16.2% target<-18 99.8% target>+18  0.0% lean 67
+  decile 4: n  24564 |tau|>24 95.9% clip 13.3% target<-18 99.7% target>+18  0.0% lean 59
+  decile 5: n  25182 |tau|>24 95.2% clip 13.2% target<-18 99.7% target>+18  0.0% lean 57
+  decile 6: n  24935 |tau|>24 94.8% clip 12.9% target<-18 99.7% target>+18  0.0% lean 57
+  decile 7: n  25554 |tau|>24 96.0% clip 14.0% target<-18 99.7% target>+18  0.0% lean 58
+  decile 8: n  25575 |tau|>24 96.6% clip 13.6% target<-18 99.9% target>+18  0.0% lean 59
+  decile 9: n  20709 |tau|>24 96.0% clip 11.9% target<-18 99.7% target>+18  0.0% lean 58
+
+============================== 3b. waist roll / yaw torque use (late, arrived)
+W48 hold1  roll tau |.| p50/90/99    7.1/  19.2/  31.2 Nm, >24  4.7%, at clip  0.0%; roll angle |.| p50/99   17.0/  24.3 deg; yaw tau |.| p99 58.2
+W48 rise1  roll tau |.| p50/90/99    9.0/  20.0/  30.0 Nm, >24  4.3%, at clip  0.0%; roll angle |.| p50/99    7.3/  23.4 deg; yaw tau |.| p99 54.1
+W48 hold2  roll tau |.| p50/90/99    6.7/  19.2/  31.3 Nm, >24  4.9%, at clip  0.0%; roll angle |.| p50/99   18.4/  25.2 deg; yaw tau |.| p99 59.4
+W48 rise2  roll tau |.| p50/90/99    7.9/  18.9/  28.8 Nm, >24  3.5%, at clip  0.0%; roll angle |.| p50/99   10.9/  23.6 deg; yaw tau |.| p99 55.9
+CAP hold1  roll tau |.| p50/90/99    8.2/  18.2/  24.0 Nm, >24  0.0%, at clip  3.0%; roll angle |.| p50/99   12.2/  21.8 deg; yaw tau |.| p99 51.3
+CAP rise1  roll tau |.| p50/90/99    8.7/  18.7/  24.0 Nm, >24  0.0%, at clip  3.1%; roll angle |.| p50/99    4.9/  16.2 deg; yaw tau |.| p99 49.8
+CAP hold2  roll tau |.| p50/90/99    8.1/  18.6/  24.0 Nm, >24  0.0%, at clip  3.4%; roll angle |.| p50/99   10.2/  19.6 deg; yaw tau |.| p99 50.4
+CAP rise2  roll tau |.| p50/90/99    8.8/  20.1/  24.0 Nm, >24  0.0%, at clip  4.6%; roll angle |.| p50/99    8.6/  18.8 deg; yaw tau |.| p99 50.5
+
+============================== 4. joint tracking error q - q_ref (deg; late, arrived; waist pitch bias-free)
+tag seg   |   hipP mean/|p50|/|p90| |   knee mean/|p50|/|p90| |   ankP mean/|p50|/|p90| |   hipR mean/|p50|/|p90| | waistP mean/|p50|/|p90|
+W48 hold1 |  +12.3/ 12.3/ 18.1 |   +8.1/  8.7/ 16.4 |   +0.1/  4.7/ 11.0 |   +6.3/  6.6/ 10.5 |  -13.0/ 13.2/ 21.4
+CAP hold1 |   +2.8/  4.1/  9.6 |  -10.6/ 10.9/ 17.7 |   +4.7/  4.8/  9.6 |   +5.9/  6.4/ 12.8 |   -7.4/  7.0/ 12.0
+W48 rise1 |   -9.8/ 12.0/ 30.1 |  +11.3/ 13.5/ 25.1 |   -5.1/  6.2/ 14.3 |   -1.4/  6.4/ 11.8 |   -9.8/  9.8/ 16.0
+CAP rise1 |   -5.5/  5.5/ 16.8 |  +11.0/ 10.9/ 23.3 |   -8.2/  8.4/ 13.9 |   -1.9/  7.8/ 13.5 |   -8.4/  8.1/ 13.5
+W48 hold2 |  +12.2/ 12.5/ 19.5 |   +6.5/  8.3/ 18.6 |   +3.3/  6.3/ 13.6 |   +5.5/  5.6/  8.0 |   -9.5/  9.2/ 16.6
+CAP hold2 |   -2.0/  3.5/  9.0 |   -4.4/  5.0/ 12.0 |   +4.4/  4.4/  9.3 |   +3.4/  3.9/  8.8 |   -8.1/  7.9/ 13.1
+W48 rise2 |  -15.6/ 13.6/ 37.4 |   +9.8/ 11.7/ 24.0 |   -0.5/  4.7/ 13.1 |   -0.9/  3.3/  6.7 |   -8.5/  8.3/ 14.0
+CAP rise2 |   -2.2/  4.3/ 11.3 |   +4.1/  6.3/ 14.2 |   -2.2/  3.3/ 10.1 |   -2.7/  4.3/  9.6 |   -8.1/  7.9/ 12.8
+W48 desc1 |   +0.9/  8.8/ 20.1 |   +6.1/  7.4/ 15.5 |   +2.3/  4.5/ 11.2 |   -0.5/  3.4/  7.8 |  -18.6/ 18.8/ 26.2
+CAP desc1 |   +0.9/  4.6/ 11.4 |   -1.2/  4.6/ 11.9 |   -1.0/  2.5/  6.8 |   -0.2/  5.2/  9.8 |   -9.5/  9.3/ 14.6
+W48 desc2 |   -5.9/ 13.0/ 25.9 |  +10.6/ 10.6/ 22.1 |   +0.9/  5.2/ 12.5 |   -0.9/  6.0/ 13.7 |  -17.3/ 17.2/ 25.0
+CAP desc2 |   -1.4/  3.9/ 10.4 |   +8.7/  8.7/ 20.6 |   -5.5/  5.7/ 13.8 |   -0.7/  7.1/ 16.1 |   -9.5/  9.1/ 15.0
+absolute joint angles p50 (deg) robot vs ref:
+  W48 hold1: hipP  -128/ -142, knee   110/  102, ankP   -29/  -26, waistP   4.8/ 18.0
+  CAP hold1: hipP   -72/  -75, knee   100/  112, ankP   -36/  -40, waistP   9.1/ 16.2
+  W48 rise1: hipP   -84/  -69, knee    56/   53, ankP   -13/   -9, waistP   8.2/ 18.0
+  CAP rise1: hipP   -41/  -36, knee    61/   56, ankP   -28/  -21, waistP   8.1/ 16.2
+  W48 hold2: hipP  -125/ -137, knee    95/   82, ankP   -23/  -22, waistP   8.8/ 18.0
+  CAP hold2: hipP   -60/  -56, knee    88/   89, ankP   -36/  -39, waistP   8.3/ 16.2
+  W48 rise2: hipP  -106/  -89, knee    75/   67, ankP   -17/  -18, waistP   9.7/ 18.0
+  CAP rise2: hipP   -53/  -52, knee    73/   72, ankP   -29/  -27, waistP   8.3/ 16.2
+
+============================== 6. full runs: seconds per stoop with |commanded waist-pitch torque| above 24 / 36 Nm
+W48 late: 256 full runs (stoop1 = frames 0-104 = 2.1 s, stoop2 = frames 210-324 = 2.3 s)
+   s1: time |tau|>24 Nm p10/50/90 1.50/1.74/1.96 s [substep-mean 1.50/1.76/1.98], longest stretch 0.50/1.18/1.83 s; >36 Nm 0.60/1.01/1.55 s [0.58/1.02/1.63], longest 0.10/0.26/0.60 s; mean |tau| 28.6/33.8/39.8 Nm, max 47.2/48.0/48.0
+   s2: time |tau|>24 Nm p10/50/90 1.60/1.89/2.12 s [substep-mean 1.62/1.90/2.14], longest stretch 0.56/1.26/1.86 s; >36 Nm 0.70/1.18/1.64 s [0.66/1.22/1.72], longest 0.12/0.28/0.60 s; mean |tau| 28.9/34.0/39.2 Nm, max 47.5/48.0/48.0
+W48 all: 277 full runs (stoop1 = frames 0-104 = 2.1 s, stoop2 = frames 210-324 = 2.3 s)
+   s1: time |tau|>24 Nm p10/50/90 1.49/1.72/1.97 s [substep-mean 1.50/1.76/2.00], longest stretch 0.49/1.14/1.82 s; >36 Nm 0.59/1.02/1.55 s [0.58/1.02/1.63], longest 0.10/0.24/0.60 s; mean |tau| 28.6/33.8/39.8 Nm, max 47.2/48.0/48.0
+   s2: time |tau|>24 Nm p10/50/90 1.60/1.88/2.12 s [substep-mean 1.62/1.90/2.14], longest stretch 0.54/1.24/1.86 s; >36 Nm 0.69/1.18/1.64 s [0.65/1.22/1.71], longest 0.12/0.28/0.60 s; mean |tau| 28.9/34.0/39.2 Nm, max 47.5/48.0/48.0
+CAP late: 384 full runs (stoop1 = frames 0-104 = 2.1 s, stoop2 = frames 210-324 = 2.3 s)
+   s1: time |tau|>24 Nm p10/50/90 0.00/0.00/0.00 s [substep-mean 0.00/0.00/0.00], longest stretch 0.00/0.00/0.00 s; >36 Nm 0.00/0.00/0.00 s [0.00/0.00/0.00], longest 0.00/0.00/0.00 s; mean |tau| 11.0/13.8/16.4 Nm, max 23.5/24.0/24.0
+   s2: time |tau|>24 Nm p10/50/90 0.00/0.00/0.00 s [substep-mean 0.00/0.00/0.00], longest stretch 0.00/0.00/0.00 s; >36 Nm 0.00/0.00/0.00 s [0.00/0.00/0.00], longest 0.00/0.00/0.00 s; mean |tau| 10.5/13.4/16.1 Nm, max 23.6/24.0/24.0
+CAP all: 542 full runs (stoop1 = frames 0-104 = 2.1 s, stoop2 = frames 210-324 = 2.3 s)
+   s1: time |tau|>24 Nm p10/50/90 0.00/0.00/0.00 s [substep-mean 0.00/0.00/0.00], longest stretch 0.00/0.00/0.00 s; >36 Nm 0.00/0.00/0.00 s [0.00/0.00/0.00], longest 0.00/0.00/0.00 s; mean |tau| 11.0/13.8/16.6 Nm, max 23.5/24.0/24.0
+   s2: time |tau|>24 Nm p10/50/90 0.00/0.00/0.00 s [substep-mean 0.00/0.00/0.00], longest stretch 0.00/0.00/0.00 s; >36 Nm 0.00/0.00/0.00 s [0.00/0.00/0.00], longest 0.00/0.00/0.00 s; mean |tau| 10.6/13.5/16.3 Nm, max 23.5/24.0/24.0

@@ -1,0 +1,66 @@
+--- validation/results/x2_largebox_reference_fix/check_support_dynamics.py	2026-12-08 14:10:26.210230353 +0900
++++ validation/results/x2_reference_rules/largebox/tools/check_support_dynamics_w48.py	2026-12-10 11:05:53.519221390 +0900
+@@ -1,13 +1,17 @@
+-"""Heel lift, foot support and dynamic waist demand of the X2 largebox reference variants (orig, cap24/22/20).
++"""Heel lift, foot support and dynamic waist demand of the X2 largebox reference variants, 48 Nm waist conditions.
+ 
+-usage (retargeting python, repo root): python validation/results/x2_largebox_reference_fix/check_support_dynamics.py [OUT.npz]
++W48 COPY of validation/results/x2_largebox_reference_fix/check_support_dynamics.py (2026-12-10). Changes: the clip list
++(orig, feetcom/orig_fixed, feetcom/cap22_fixed, lean_cap35, cap35_fixed, variant_dyn_tol2.5/*), the import path of check_largebox_reference,
++and the PD envelope min(24, 40(q+0.314)+5 qd) - 0.33 -> min(48, 40(q+0.64)+5 qd) - 0.33 (kp 40, kd 5 unchanged).
++
++usage (retargeting python, repo root): python validation/results/x2_reference_rules/largebox/tools/check_support_dynamics_w48.py [OUT.npz]
+ 
+ Per frame on the training MJCF (contacts off): for each foot, the sole capsule end points (bottom z = end point z - radius),
+ split into heel (rear) and toe (front) along the foot's x axis; static CoM (subtree of the root) projected on the floor;
+ - strict support: hull of end points whose bottom is within 5 mm of the floor,
+ - flat support: hull of all sole end points (what support would be if the policy put the heels down),
+ CoM margin = signed distance from the CoM to the hull boundary (positive inside); a 1-2 point "hull" is a segment / point.
+-Also SG21 inverse-dynamics waist-pitch demand vs the PD envelope min(24, 40(q+0.314)+5 qd) - 0.33 (holding direction).
++Also SG21 inverse-dynamics waist-pitch demand vs the PD envelope min(48, 40(q+0.64)+5 qd) - 0.33 (holding direction).
+ """
+ 
+ import sys
+@@ -19,7 +23,9 @@
+ from scipy.spatial import ConvexHull
+ 
+ HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE))
++FIX = HERE.parents[2] / "x2_largebox_reference_fix"  # validation/results/x2_largebox_reference_fix
++OUT = HERE.parent  # validation/results/x2_reference_rules/largebox
++sys.path.insert(0, str(FIX))
+ import check_largebox_reference as E  # noqa: E402
+ 
+ FPS = 50.0
+@@ -117,9 +123,13 @@
+     m = E.train_model()
+     m.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_CONTACT
+     d = mujoco.MjData(m)
+-    clips = {"orig": str(HERE / "sub3_largebox_003_mj.orig.npz")}
+-    for c in (24, 22, 20):
+-        clips[f"cap{c}"] = str(HERE / f"cap{c}" / "sub3_largebox_003_mj.npz")
++    clips = {"orig": str(FIX / "sub3_largebox_003_mj.orig.npz"),
++             "orig_fixed": str(FIX / "feetcom" / "orig_fixed" / "sub3_largebox_003_mj.npz"),
++             "cap22_fixed": str(FIX / "feetcom" / "cap22_fixed" / "sub3_largebox_003_mj.npz"),
++             "lean_cap35": str(OUT / "lean_cap35" / "sub3_largebox_003_mj.npz"),
++             "cap35_fixed": str(OUT / "cap35_fixed" / "sub3_largebox_003_mj.npz"),
++             "variant_dyn_tol2.5/lean_cap35": str(OUT / "variant_dyn_tol2.5" / "lean_cap35" / "sub3_largebox_003_mj.npz"),
++             "variant_dyn_tol2.5/cap35_fixed": str(OUT / "variant_dyn_tol2.5" / "cap35_fixed" / "sub3_largebox_003_mj.npz")}
+     res = {k: analyse(v, m, d) for k, v in clips.items()}
+     sgn = np.sign(np.median(res["orig"]["tau_dyn"][20:70]))
+     W = {"s1 deep 15-74": (15, 75), "s1 heel 32-55": (32, 56), "s2 deep 240-299": (240, 300), "s2 heel 284-299": (284, 300),
+@@ -135,12 +145,12 @@
+                   f" | strict margin min {np.nanmin(r['m_strict'][s])*100:6.2f} p50 {np.nanmedian(r['m_strict'][s])*100:6.2f}"
+                   f" | flat-foot margin min {np.nanmin(r['m_flat'][s])*100:6.2f}")
+         hold = sgn * r["tau_dyn"]
+-        cap = np.minimum(24, 40 * (r["wp"] + 0.314) + 5 * sgn * r["wpd"]) - 0.33
++        cap = np.minimum(48, 40 * (r["wp"] + 0.64) + 5 * sgn * r["wpd"]) - 0.33
+         over = hold - cap
+         print(f"  SG21 waist demand: max {hold.max():.1f} Nm, frames over PD envelope {int((over > 0).sum())}, max excess {over.max():.2f} Nm"
+               f" | frames with waist_pitch > 0.2826: {int((r['wp'] > 0.2826).sum())}")
+     if len(sys.argv) > 1:
+-        np.savez(sys.argv[1], **{f"{k}_{kk}": v for k, r in res.items() for kk, v in r.items()})
++        np.savez(sys.argv[1], **{f"{k.replace('/', '_')}_{kk}": v for k, r in res.items() for kk, v in r.items()})
+ 
+ 
+ if __name__ == "__main__":

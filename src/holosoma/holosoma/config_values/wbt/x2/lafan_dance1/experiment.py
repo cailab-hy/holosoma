@@ -35,6 +35,7 @@ from holosoma.config_values.wbt.x2.lafan_dance1.reward import (
 from holosoma.config_values.wbt.x2.lafan_dance1.termination import (
     x2_ultra_29dof_wbt_lafan_dance1_termination,
 )
+from holosoma.config_values.wbt.x2.teacher_robot import unit_action_scale_robot
 
 # Collection targets: FastSAC writes these, nothing reads them for training.
 _FAST_SAC_DATASET = "offline_data/x2_ultra_29dof_wbt_lafan_dance1_fastsac_dataset.h5"
@@ -99,22 +100,8 @@ def _robot():
 
 
 def _robot_unit_action_scale():
-    # FastSAC and the offline algorithms trained on its datasets use action_scale=1.0 (one action
-    # unit = 1 rad), like the G1 presets. The action-rate penalty is computed in action units and the
-    # previous action is zero after a reset, so with the x2_lab per-joint scale (down to 0.03 rad per
-    # unit) commanding the reference pose on the first step costs more than tracking can pay back and
-    # the policy stays at the default pose until it is terminated. Policies exported from these
-    # presets need action_scale 1.0 in the deploy contract.
-    return replace(
-        robot.x2_ultra_29dof,
-        asset=replace(robot.x2_ultra_29dof.asset, enable_self_collisions=True),
-        init_state=replace(robot.x2_ultra_29dof.init_state, pos=[0.0, 0.0, 0.66]),
-        control=replace(
-            robot.x2_ultra_29dof.control,
-            action_scale=1.0,
-            action_scales_by_effort_limit_over_p_gain=False,
-        ),
-    )
+    # 48 Nm waist and action_scale 1.0 (see teacher_robot.py); PD-target range = joint limits.
+    return unit_action_scale_robot()
 
 
 x2_ultra_29dof_wbt_lafan_dance1 = ExperimentConfig(

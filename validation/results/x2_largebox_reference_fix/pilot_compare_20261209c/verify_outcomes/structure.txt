@@ -1,0 +1,24 @@
+== HP: rows 2515394, episodes 40780, unique ids 40780, episode_length field == run length: True, complete flag all: True, next_episode_step == 1..L: False
+   inner rows with done/trunc/bt/me/to: 0/0/0/0/0; segment_ends total 0 | last rows: without done|trunc 0, exactly one flag 40745, none 0, two+ 35 (bt&me 35, me&to 0, bt&to 0)
+   mts 0..523, within-episode mts steps {0: 131646, 1: 2342968}, gs steps [1], motion-end last-row mts [522, 523], timeout lengths [601]
+   gs 0..10000, start gs max 9967, last gs max 10000, L max 601, start-mts==0 share 20.0%, start mts hist [0,1,100,200,300,385,425,525]: [8141, 6152, 6291, 6292, 5318, 2431, 6155]
+   sum(rewards) vs episode_return max diff 5.1e-06; rewards [-0.868, 0.117] p0.1 -0.381, rows < -0.3: 5631, < 0: 5.72%
+   rows per global step: p50 256, min 1, max 256; steps 9400..10000 rows/step p50 210
+== GM: rows 2511857, episodes 39598, unique ids 39598, episode_length field == run length: True, complete flag all: True, next_episode_step == 1..L: False
+   inner rows with done/trunc/bt/me/to: 0/0/0/0/0; segment_ends total 0 | last rows: without done|trunc 0, exactly one flag 39569, none 0, two+ 29 (bt&me 29, me&to 0, bt&to 0)
+   mts 0..523, within-episode mts steps {0: 124030, 1: 2348229}, gs steps [1], motion-end last-row mts [522, 523], timeout lengths [601]
+   gs 0..9999, start gs max 9968, last gs max 9999, L max 601, start-mts==0 share 20.1%, start mts hist [0,1,100,200,300,385,425,525]: [7955, 5990, 5903, 6133, 5210, 2467, 5940]
+   sum(rewards) vs episode_return max diff 5.7e-06; rewards [-0.865, 0.117] p0.1 -0.358, rows < -0.3: 4449, < 0: 4.76%
+   rows per global step: p50 256, min 1, max 256; steps 9400..10000 rows/step p50 200
+== W48: rows 2512793, episodes 40700, unique ids 40700, episode_length field == run length: True, complete flag all: True, next_episode_step == 1..L: False
+   inner rows with done/trunc/bt/me/to: 0/0/0/0/0; segment_ends total 0 | last rows: without done|trunc 0, exactly one flag 40653, none 0, two+ 47 (bt&me 45, me&to 2, bt&to 0)
+   mts 0..523, within-episode mts steps {0: 134299, 1: 2337794}, gs steps [1], motion-end last-row mts [522, 523], timeout lengths [601]
+   gs 0..10000, start gs max 9971, last gs max 10000, L max 601, start-mts==0 share 20.3%, start mts hist [0,1,100,200,300,385,425,525]: [8248, 6076, 6143, 6371, 5228, 2465, 6169]
+   sum(rewards) vs episode_return max diff 7.1e-06; rewards [-0.922, 0.117] p0.1 -0.392, rows < -0.3: 6376, < 0: 5.16%
+   rows per global step: p50 256, min 2, max 256; steps 9400..10000 rows/step p50 209
+== G1: rows 2525605, episodes 34914, unique ids 34914, episode_length field == run length: True, complete flag all: True, next_episode_step == 1..L: False
+   inner rows with done/trunc/bt/me/to: 0/0/0/0/0; segment_ends total 0 | last rows: without done|trunc 0, exactly one flag 34890, none 0, two+ 24 (bt&me 24, me&to 0, bt&to 0)
+   mts 0..523, within-episode mts steps {0: 121591, 1: 2369100}, gs steps [1], motion-end last-row mts [522, 523], timeout lengths [601]
+   gs 0..10000, start gs max 9938, last gs max 10000, L max 601, start-mts==0 share 19.7%, start mts hist [0,1,100,200,300,385,425,525]: [6893, 5179, 5459, 5339, 4600, 2122, 5322]
+   sum(rewards) vs episode_return max diff 5.0e-06; rewards [-0.620, 0.118] p0.1 -0.217, rows < -0.3: 477, < 0: 4.23%
+   rows per global step: p50 256, min 3, max 256; steps 9400..10000 rows/step p50 231

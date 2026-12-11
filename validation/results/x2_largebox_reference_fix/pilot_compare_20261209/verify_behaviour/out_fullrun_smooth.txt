@@ -1,0 +1,7 @@
+W48: 256 late full runs; commanded waist-pitch torque (substep mean) smoothed over w steps
+  w= 1 (20 ms) s1: >24 Nm total p10/50/90 1.50/1.76/1.98 s, longest 0.61/1.44/1.88 s; >36 Nm total p10/50/90 0.58/1.02/1.63 s, longest 0.12/0.36/1.07 s
+  w= 1 (20 ms) s2: >24 Nm total p10/50/90 1.62/1.90/2.14 s, longest 0.70/1.40/2.03 s; >36 Nm total p10/50/90 0.66/1.22/1.72 s, longest 0.16/0.42/0.99 s
+  w= 5 (100 ms) s1: >24 Nm total p10/50/90 1.50/1.78/2.02 s, longest 1.04/1.67/2.00 s; >36 Nm total p10/50/90 0.48/1.06/1.65 s, longest 0.22/0.62/1.60 s
+  w= 5 (100 ms) s2: >24 Nm total p10/50/90 1.66/1.92/2.18 s, longest 1.22/1.70/2.14 s; >36 Nm total p10/50/90 0.59/1.23/1.71 s, longest 0.25/0.91/1.54 s
+  w=10 (200 ms) s1: >24 Nm total p10/50/90 1.50/1.78/2.05 s, longest 1.33/1.74/2.05 s; >36 Nm total p10/50/90 0.37/1.04/1.66 s, longest 0.23/0.78/1.64 s
+  w=10 (200 ms) s2: >24 Nm total p10/50/90 1.64/1.92/2.22 s, longest 1.32/1.82/2.18 s; >36 Nm total p10/50/90 0.53/1.20/1.72 s, longest 0.33/1.07/1.63 s

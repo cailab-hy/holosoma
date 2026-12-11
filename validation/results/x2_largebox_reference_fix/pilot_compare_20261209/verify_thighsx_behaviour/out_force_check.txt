@@ -1,0 +1,17 @@
+== hand-force checks, THX sample n 40000 (holds: ref lean >= 48, n 24333)
+  total normal force [ID gap, 17 eqs] all p10/50/90 21/72/134 N | holds 32/83/141 N
+  total normal force [ID gap, no wrist eqs] all p10/50/90 18/71/138 N | holds 30/84/146 N
+  total normal force [static gap, 17 eqs] all p10/50/90 25/69/119 N | holds 36/79/126 N
+  total normal force [static gap, no wrist eqs] all p10/50/90 25/70/126 N | holds 36/81/134 N
+  per hand (fit C, holds) L 16/52/90 R 6/25/51 N; tangential/normal (fit C) p50/p90 0.44/0.74
+  out-of-sample wrist p/r torque predicted by fit B (ID): |pred| p50/p90/p99 1.05/2.39/4.17 Nm, share |pred| > 2.2: 15%; vs commanded: corr 0.58, same sign 72%, |pred - cmd| p50 1.00 Nm
+      L wrist pitch: cmd p10/50/90 -2.20/+0.66/+2.20 | pred -1.36/+0.27/+2.04 | ID (no contact) p50 -0.13
+      L wrist roll: cmd p10/50/90 -2.20/+1.55/+2.20 | pred -1.87/+0.63/+2.61 | ID (no contact) p50 -0.08
+      R wrist pitch: cmd p10/50/90 -2.20/+1.08/+2.20 | pred -0.97/+0.31/+2.04 | ID (no contact) p50 -0.13
+      R wrist roll: cmd p10/50/90 -2.20/+0.14/+2.20 | pred -2.21/+0.16/+2.10 | ID (no contact) p50 +0.08
+  out-of-sample wrist p/r torque predicted by fit D (static): |pred| p50/p90/p99 0.90/2.71/5.04 Nm, share |pred| > 2.2: 16%; vs commanded: corr 0.31, same sign 61%, |pred - cmd| p50 1.59 Nm
+      L wrist pitch: cmd p10/50/90 -2.20/+0.66/+2.20 | pred -1.21/+0.24/+1.88 | ID (no contact) p50 -0.13
+      L wrist roll: cmd p10/50/90 -2.20/+1.55/+2.20 | pred -2.06/+0.27/+3.03 | ID (no contact) p50 -0.08
+      R wrist pitch: cmd p10/50/90 -2.20/+1.08/+2.20 | pred -0.68/+0.34/+1.84 | ID (no contact) p50 -0.13
+      R wrist roll: cmd p10/50/90 -2.20/+0.14/+2.20 | pred -2.72/+0.02/+2.04 | ID (no contact) p50 +0.08
+[lever] vertical-force lever about waist pitch: reference holds p50 -15.8 cm (along the contact normal -19.7 cm); THX hold sample p50 -13.7 cm

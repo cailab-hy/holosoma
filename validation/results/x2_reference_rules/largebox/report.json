@@ -1,0 +1,583 @@
+{
+ "motion": "validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz",
+ "out": "validation/results/x2_reference_rules/largebox/rules_orig_depth/sub3_largebox_003_mj.orig.npz",
+ "frames": 325,
+ "fps": 50.0,
+ "argv": [
+  "validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz",
+  "validation/results/x2_reference_rules/largebox/rules_orig_depth/sub3_largebox_003_mj.orig.npz",
+  "--report",
+  "validation/results/x2_reference_rules/largebox/rules_orig_depth/report.json",
+  "--swing-min",
+  "0.015",
+  "--land-delay",
+  "12",
+  "--land-delay-start",
+  "right:128:12",
+  "left:159:11",
+  "right:188:8",
+  "--com-shift",
+  "--keep-carry",
+  "113",
+  "197",
+  "--shift-zone",
+  "112",
+  "198",
+  "--zmp-stoops",
+  "104",
+  "210",
+  "--trunk-min",
+  "0.001",
+  "--trunk-keep",
+  "0.003"
+ ],
+ "feet": {
+  "left": {
+   "phases": [
+    {
+     "start": 0,
+     "end": 81,
+     "landing": false,
+     "moved_mm": 0.0,
+     "dx_mm": 0.0,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 2.2588727439225506e-06,
+     "ankle_inside_min_deg": 7.669006408975938,
+     "src_tilt_max_deg": 14.88448431917177,
+     "src_low_min_mm": -17.15055990408876
+    },
+    {
+     "start": 109,
+     "end": 136,
+     "landing": false,
+     "moved_mm": 27.0,
+     "dx_mm": 27.0,
+     "dy_mm": 0.0,
+     "turned_deg": -8.1,
+     "reachable": true,
+     "tilt_max_deg": 0.01299062402141782,
+     "ankle_inside_min_deg": 2.0000000000000018,
+     "src_tilt_max_deg": 5.940951449051025,
+     "src_low_min_mm": -16.878744833644753
+    },
+    {
+     "start": 170,
+     "end": 204,
+     "landing": true,
+     "moved_mm": 9.499999999999998,
+     "dx_mm": 9.499999999999998,
+     "dy_mm": 0.0,
+     "turned_deg": -4.2749999999999995,
+     "reachable": true,
+     "tilt_max_deg": 0.9921410775135621,
+     "ankle_inside_min_deg": 2.845540914262207,
+     "src_tilt_max_deg": 7.450117290396687,
+     "src_low_min_mm": -21.35698910716137
+    },
+    {
+     "start": 226,
+     "end": 300,
+     "landing": false,
+     "moved_mm": 9.499999999999998,
+     "dx_mm": 9.499999999999998,
+     "dy_mm": 0.0,
+     "turned_deg": -5.114999999999999,
+     "reachable": true,
+     "tilt_max_deg": 2.091309789151873e-06,
+     "ankle_inside_min_deg": 2.0000024332072144,
+     "src_tilt_max_deg": 10.563521636849957,
+     "src_low_min_mm": -15.118697343642227
+    }
+   ],
+   "touchdowns": [
+    {
+     "contact": 170,
+     "src_contact": 159,
+     "apex_frame": 147,
+     "apex_cm": [
+      1.755097919687272,
+      1.8547743183192495
+     ],
+     "tilt_deg": [
+      40.623439259399376,
+      1.2074182697257333e-06
+     ],
+     "tilt_flat_window_max_deg": 1.9090959104164224e-06,
+     "ankle_pitch_roll_deg": [
+      [
+       -5.0339518711369475,
+       15.011493918238866
+      ],
+      [
+       5.770849392689263,
+       12.068982273240561
+      ]
+     ],
+     "vz_last5cm_max": [
+      0.5052024725327502,
+      0.1835052748008742
+     ],
+     "vxy_at_contact": [
+      1.7894446895892917,
+      3.684284767501182e-13
+     ],
+     "moved_from_src_contact_mm": 398.9484011733098,
+     "turned_from_src_contact_deg": 17.845747228931263,
+     "placement_moved_mm": 9.499999999999998,
+     "placement_turned_deg": -4.2749999999999995,
+     "phase": [
+      170,
+      204
+     ],
+     "created": false,
+     "approach_start": 148,
+     "flat_frames": 8,
+     "delay_frames": 11,
+     "knee_deg": [
+      68.24756437546922,
+      24.611176962623528
+     ],
+     "reach_height_cm": 1.0,
+     "vz_cap_slack": 1.265264665294914e-11,
+     "acc_bound_slack": 1.7997793330576015e-09
+    }
+   ],
+   "floor_motion": [
+    {
+     "start": 82,
+     "end": 108,
+     "slide_path_mm": 455.022939094434,
+     "yaw_range_deg": 13.67375015687737,
+     "tilt_max_deg": 18.264828353773826,
+     "tilt_mean_deg": 7.416363680571874,
+     "src_slide_path_mm": 456.8386689877043,
+     "src_yaw_range_deg": 19.20363041857511,
+     "src_tilt_max_deg": 20.62716326544973,
+     "low_min_mm": -2.2365838778237723e-05,
+     "src_low_min_mm": -5.269184049854464
+    },
+    {
+     "start": 137,
+     "end": 145,
+     "slide_path_mm": 3.7157069971010177,
+     "yaw_range_deg": 0.3372834194126075,
+     "tilt_max_deg": 14.797567382070158,
+     "tilt_mean_deg": 5.225764878577407,
+     "src_slide_path_mm": 4.279376767447657,
+     "src_yaw_range_deg": 0.7303392439425747,
+     "src_tilt_max_deg": 16.50620375829701,
+     "low_min_mm": 7.484984854144727e-11,
+     "src_low_min_mm": -1.1797522573600143
+    },
+    {
+     "start": 148,
+     "end": 153,
+     "slide_path_mm": 174.31353399897804,
+     "yaw_range_deg": 1.9519297025812594,
+     "tilt_max_deg": 43.50457779459061,
+     "tilt_mean_deg": 38.256466832658084,
+     "src_slide_path_mm": 93.2046813366377,
+     "src_yaw_range_deg": 11.27218958146976,
+     "src_tilt_max_deg": 56.37371151769298,
+     "low_min_mm": 9.772322031780092,
+     "src_low_min_mm": 5.44121605611296
+    },
+    {
+     "start": 155,
+     "end": 161,
+     "slide_path_mm": 310.4827544491804,
+     "yaw_range_deg": 7.073696519826729,
+     "tilt_max_deg": 24.538618807969005,
+     "tilt_mean_deg": 8.751106550013441,
+     "src_slide_path_mm": 208.92725691690015,
+     "src_yaw_range_deg": 1.2958636628630764,
+     "src_tilt_max_deg": 55.845320488051335,
+     "low_min_mm": 10.459016477110062,
+     "src_low_min_mm": -1.9036497822497167
+    },
+    {
+     "start": 164,
+     "end": 169,
+     "slide_path_mm": 10.240335492128203,
+     "yaw_range_deg": 5.877665051344579e-12,
+     "tilt_max_deg": 1.9090959104164224e-06,
+     "tilt_mean_deg": 8.040102454408905e-07,
+     "src_slide_path_mm": 165.09406496741565,
+     "src_yaw_range_deg": 12.825216418050879,
+     "src_tilt_max_deg": 11.764617216523504,
+     "low_min_mm": 0.720965136735481,
+     "src_low_min_mm": -1.4072698094794585
+    },
+    {
+     "start": 205,
+     "end": 225,
+     "slide_path_mm": 327.44065579420186,
+     "yaw_range_deg": 43.55255479890469,
+     "tilt_max_deg": 23.958254225555166,
+     "tilt_mean_deg": 9.329453550440698,
+     "src_slide_path_mm": 324.4232311172171,
+     "src_yaw_range_deg": 30.254673975558617,
+     "src_tilt_max_deg": 24.11332625999727,
+     "low_min_mm": 5.0584536559483695e-11,
+     "src_low_min_mm": -4.3531566302906635
+    },
+    {
+     "start": 301,
+     "end": 324,
+     "slide_path_mm": 304.5051181265576,
+     "yaw_range_deg": 25.353655282962094,
+     "tilt_max_deg": 30.189306898294422,
+     "tilt_mean_deg": 19.078591983512634,
+     "src_slide_path_mm": 291.4122402315189,
+     "src_yaw_range_deg": 24.521040371589717,
+     "src_tilt_max_deg": 30.18930689829415,
+     "low_min_mm": 8.007483565108942e-11,
+     "src_low_min_mm": -6.832299510290005
+    }
+   ]
+  },
+  "right": {
+   "phases": [
+    {
+     "start": 0,
+     "end": 103,
+     "landing": false,
+     "moved_mm": 14.249999999999998,
+     "dx_mm": 0.0,
+     "dy_mm": -14.249999999999998,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 1.9090959104164224e-06,
+     "ankle_inside_min_deg": 2.4052374025373418,
+     "src_tilt_max_deg": 15.829360729268513,
+     "src_low_min_mm": -17.53156594891929
+    },
+    {
+     "start": 140,
+     "end": 171,
+     "landing": true,
+     "moved_mm": 87.5,
+     "dx_mm": -87.5,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 2.091309789151873e-06,
+     "ankle_inside_min_deg": 5.303614932384479,
+     "src_tilt_max_deg": 7.8770324394581674,
+     "src_low_min_mm": -20.692345984194713
+    },
+    {
+     "start": 196,
+     "end": 324,
+     "landing": true,
+     "moved_mm": 40.31128874149275,
+     "dx_mm": -40.0,
+     "dy_mm": -5.0,
+     "turned_deg": 0.7500000000000001,
+     "reachable": true,
+     "tilt_max_deg": 2.699869328381916e-06,
+     "ankle_inside_min_deg": 3.504251956900667,
+     "src_tilt_max_deg": 14.537061174490503,
+     "src_low_min_mm": -19.618595449723998
+    }
+   ],
+   "touchdowns": [
+    {
+     "contact": 140,
+     "src_contact": 128,
+     "apex_frame": 116,
+     "apex_cm": [
+      3.047158527126802,
+      2.8002031957444466
+     ],
+     "tilt_deg": [
+      34.956227589498745,
+      0.0
+     ],
+     "tilt_flat_window_max_deg": 2.091309789151873e-06,
+     "ankle_pitch_roll_deg": [
+      [
+       -7.127687023935942,
+       -15.040141439165193
+      ],
+      [
+       7.218764330159016,
+       -9.736527189799633
+      ]
+     ],
+     "vz_last5cm_max": [
+      0.7409664552308022,
+      0.3381818827281155
+     ],
+     "vxy_at_contact": [
+      2.190038153855131,
+      9.834214552450046e-14
+     ],
+     "moved_from_src_contact_mm": 420.5462936366043,
+     "turned_from_src_contact_deg": -25.55977491975817,
+     "placement_moved_mm": 87.5,
+     "placement_turned_deg": 0.0,
+     "phase": [
+      140,
+      171
+     ],
+     "created": false,
+     "approach_start": 116,
+     "flat_frames": 8,
+     "delay_frames": 12,
+     "knee_deg": [
+      66.74236826731683,
+      26.453823400741197
+     ],
+     "reach_height_cm": 2.1171875,
+     "vz_cap_slack": 2.530588711979623e-12,
+     "acc_bound_slack": 4.27469703422897e-10
+    },
+    {
+     "contact": 196,
+     "src_contact": 188,
+     "apex_frame": 182,
+     "apex_cm": [
+      2.004291435783194,
+      1.855511932161176
+     ],
+     "tilt_deg": [
+      40.982833284674086,
+      0.0
+     ],
+     "tilt_flat_window_max_deg": 1.7075472925031877e-06,
+     "ankle_pitch_roll_deg": [
+      [
+       -11.589806493136136,
+       -15.040141439165193
+      ],
+      [
+       2.2277363152796092,
+       -11.535890165283444
+      ]
+     ],
+     "vz_last5cm_max": [
+      0.5207716752741287,
+      0.19054510830947766
+     ],
+     "vxy_at_contact": [
+      1.151288598617671,
+      1.8321791630807825e-12
+     ],
+     "moved_from_src_contact_mm": 400.53473236698017,
+     "turned_from_src_contact_deg": -13.456003094496797,
+     "placement_moved_mm": 40.31128874149275,
+     "placement_turned_deg": 0.7500000000000001,
+     "phase": [
+      196,
+      324
+     ],
+     "created": false,
+     "approach_start": 180,
+     "flat_frames": 8,
+     "delay_frames": 8,
+     "knee_deg": [
+      60.54173812367167,
+      22.987522796999592
+     ],
+     "reach_height_cm": 0.078125,
+     "vz_cap_slack": 7.2547473049639274e-12,
+     "acc_bound_slack": 1.594473840243103e-09
+    }
+   ],
+   "floor_motion": [
+    {
+     "start": 104,
+     "end": 114,
+     "slide_path_mm": 5.2666412107293965,
+     "yaw_range_deg": 10.12799205278622,
+     "tilt_max_deg": 18.788870429110943,
+     "tilt_mean_deg": 7.058558869598513,
+     "src_slide_path_mm": 4.015994723347409,
+     "src_yaw_range_deg": 2.9637144214746747,
+     "src_tilt_max_deg": 19.339378903667317,
+     "low_min_mm": 7.892853037816394e-10,
+     "src_low_min_mm": -1.124123122857243
+    },
+    {
+     "start": 120,
+     "end": 129,
+     "slide_path_mm": 520.2206273052684,
+     "yaw_range_deg": 13.401998877462207,
+     "tilt_max_deg": 42.265538146467016,
+     "tilt_mean_deg": 21.179131400755477,
+     "src_slide_path_mm": 312.9186703941453,
+     "src_yaw_range_deg": 8.524283199523147,
+     "src_tilt_max_deg": 54.08981292382328,
+     "low_min_mm": 10.001893612205382,
+     "src_low_min_mm": -2.3627807411772395
+    },
+    {
+     "start": 136,
+     "end": 139,
+     "slide_path_mm": 0.5708059604944147,
+     "yaw_range_deg": 1.323110747488823e-12,
+     "tilt_max_deg": 1.7075472925031877e-06,
+     "tilt_mean_deg": 8.537736462515939e-07,
+     "src_slide_path_mm": 64.22899202995585,
+     "src_yaw_range_deg": 8.52853867627694,
+     "src_tilt_max_deg": 4.7005815399854285,
+     "low_min_mm": 1.3165206194379122,
+     "src_low_min_mm": -1.563821707352489
+    },
+    {
+     "start": 172,
+     "end": 181,
+     "slide_path_mm": 29.822694589055043,
+     "yaw_range_deg": 0.9818490291502527,
+     "tilt_max_deg": 17.33278996092478,
+     "tilt_mean_deg": 8.8738595655492,
+     "src_slide_path_mm": 4.739477858282654,
+     "src_yaw_range_deg": 0.9003667317741251,
+     "src_tilt_max_deg": 18.75977901759937,
+     "low_min_mm": 3.320824171204606e-08,
+     "src_low_min_mm": -1.181645871778686
+    },
+    {
+     "start": 183,
+     "end": 186,
+     "slide_path_mm": 188.4801712272423,
+     "yaw_range_deg": 7.14335264969184,
+     "tilt_max_deg": 16.435477645422157,
+     "tilt_mean_deg": 10.28320027972892,
+     "src_slide_path_mm": 57.200369020765876,
+     "src_yaw_range_deg": 0.4507948243968037,
+     "src_tilt_max_deg": 40.514244962359065,
+     "low_min_mm": 13.070152336791875,
+     "src_low_min_mm": 7.344169763901051
+    },
+    {
+     "start": 191,
+     "end": 195,
+     "slide_path_mm": 17.35627591253783,
+     "yaw_range_deg": 9.266864119912102e-11,
+     "tilt_max_deg": 1.7075472925031877e-06,
+     "tilt_mean_deg": 3.4150945850063754e-07,
+     "src_slide_path_mm": 133.77097197468282,
+     "src_yaw_range_deg": 1.5343130134433773,
+     "src_tilt_max_deg": 32.65831043439989,
+     "low_min_mm": 0.8870317796602565,
+     "src_low_min_mm": -1.6715652896772264
+    }
+   ]
+  }
+ },
+ "checks": {
+  "stance soles on the floor (lowest point |z| <= 1 mm)": true,
+  "no sole below the floor (any frame, 0.05 mm numerical tolerance)": true,
+  "stance feet pinned (xy <= 1 mm, yaw <= 0.1 deg)": true,
+  "rule 3: sole flat (<= 3 deg) at every touchdown and over its flat approach": true,
+  "rule 3: descent <= 0.5 m/s in the last 5 cm of every touchdown": true,
+  "rule 3: ankle pitch / roll >= 2.0 deg inside their limits in every pinned frame": true,
+  "rule 3: horizontal speed at contact <= 0.05 m/s": true,
+  "static CoM >= 4 cm inside the support (stoop frames, both feet in stance; 2 cm with one foot in stance and both down)": true,
+  "SG21 ZMP in single stance: the shift pushes it no further out of the stance foot (2 mm)": true,
+  "SG21 ZMP >= 1.5 cm inside the 1-cm support (stoop double-support frames)": true,
+  "SG21 ZMP elsewhere no worse than min(1.5 cm, clip - 5 mm), or than the fixed feet without the shift - 2 mm": true,
+  "arm geoms >= 2.5 cm above the floor": true,
+  "forearm >= 3 mm, leg-leg >= 4 mm (or >= the clip's), torso-thigh (training capsules) >= 1 mm and >= min(3 mm, clip's)": true,
+  "knee >= 13 deg (clip min 15.1)": true,
+  "no new one-frame glitch (> 3 deg off its neighbours' mean) or reversal (> 4 deg / frame both sides) in any joint": true,
+  "every joint inside its limits (1e-6 rad)": true,
+  "joint speeds <= the URDF limits (or within 1 % of the clip's own peak)": true
+ },
+ "notes": {
+  "static waist-pitch load <= the clip's in every frame (1 mNm; largest increase 0.000 Nm)": true,
+  "joint speeds <= 0.9 x URDF (or <= the clip's)": true,
+  "joint accelerations <= the clip's own maximum for that joint, root acceleration <= the clip's": true
+ },
+ "joint_speed_share_max": {
+  "left_hip_roll_joint": [
+   0.17295791592758558,
+   0.19967896461082993
+  ],
+  "left_hip_yaw_joint": [
+   0.32032777532815293,
+   0.3818677493447678
+  ],
+  "left_knee_joint": [
+   0.5876158561367771,
+   0.6529533098768262
+  ],
+  "left_ankle_roll_joint": [
+   0.171304448827268,
+   0.20943079791346617
+  ],
+  "right_hip_pitch_joint": [
+   0.551859561064288,
+   0.592753704549862
+  ],
+  "right_hip_roll_joint": [
+   0.13004484069571098,
+   0.2178118784788781
+  ],
+  "right_knee_joint": [
+   0.5749179095269528,
+   0.6877333847502006
+  ],
+  "left_shoulder_roll_joint": [
+   0.04152456255206124,
+   0.11573547290009398
+  ],
+  "left_elbow_joint": [
+   0.4960604171628953,
+   0.4992557924831685
+  ],
+  "right_shoulder_pitch_joint": [
+   0.2938887436844609,
+   0.29703433557299247
+  ],
+  "right_shoulder_roll_joint": [
+   0.18600361936322635,
+   0.1877498353484426
+  ],
+  "right_elbow_joint": [
+   0.824304176522437,
+   0.8267405609912649
+  ]
+ },
+ "joint_acc_over_clip_max": {},
+ "root_acc_max_xyz": [
+  [
+   12.577399611473083,
+   14.243647456169128,
+   18.023550510406494
+  ],
+  [
+   3.262822337022908,
+   6.327377052542104,
+   10.8143417366105
+  ]
+ ],
+ "root_shift_max_mm": 93.02626888622459,
+ "root_drop_max_mm": 4.889892578125001,
+ "joint_change_max_deg": {
+  "left_hip_pitch_joint": 11.479290981281695,
+  "left_hip_roll_joint": 6.10063206194014,
+  "left_hip_yaw_joint": 18.32562882762793,
+  "left_knee_joint": 31.79100248288758,
+  "left_ankle_pitch_joint": 24.55614939161286,
+  "left_ankle_roll_joint": 18.155995849108372,
+  "right_hip_pitch_joint": 17.165896287162447,
+  "right_hip_roll_joint": 12.70291138089875,
+  "right_hip_yaw_joint": 22.254537927284783,
+  "right_knee_joint": 32.6320365947002,
+  "right_ankle_pitch_joint": 25.2265029794067,
+  "right_ankle_roll_joint": 16.2001631150337,
+  "waist_yaw_joint": 0.24401385349028487,
+  "waist_roll_joint": 0.2881966948967409,
+  "left_shoulder_pitch_joint": 10.810157046099086,
+  "left_shoulder_roll_joint": 9.959156856421313,
+  "left_elbow_joint": 16.274189673365477,
+  "right_shoulder_pitch_joint": 3.4171942334327805,
+  "right_shoulder_roll_joint": 11.581644935554976,
+  "right_elbow_joint": 12.936039399548005
+ }
+}

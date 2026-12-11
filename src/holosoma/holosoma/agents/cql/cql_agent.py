@@ -18,6 +18,7 @@ from holosoma.agents.modules.augmentation_utils import SymmetryUtils
 from holosoma.agents.modules.logging_utils import LoggingHelper
 from holosoma.agents.modules.q_probe import compute_q_probe_stats, load_probe_set, select_probe_indices
 from holosoma.config_types.algo import CQLConfig
+from holosoma.config_types.robot import action_target_limits
 from holosoma.data.hdf5_offline_dataset import (
     GPUTransitionCache,
     HDF5BlockReader,
@@ -106,8 +107,10 @@ class CQLEnv:
     def _compute_action_boundaries(self) -> torch.Tensor:
         robot_config = self._env.robot_config
 
-        dof_pos_lower_limits = torch.tensor(robot_config.dof_pos_lower_limit_list, device=self._env.device)
-        dof_pos_upper_limits = torch.tensor(robot_config.dof_pos_upper_limit_list, device=self._env.device)
+        # Joint limits, or the opt-in robot.control.action_bound_override for the dofs it names.
+        lower_limit_list, upper_limit_list = action_target_limits(robot_config)
+        dof_pos_lower_limits = torch.tensor(lower_limit_list, device=self._env.device)
+        dof_pos_upper_limits = torch.tensor(upper_limit_list, device=self._env.device)
 
         default_joint_angles = torch.zeros(len(robot_config.dof_names), device=self._env.device)
         for i, joint_name in enumerate(robot_config.dof_names):
@@ -1520,6 +1523,8 @@ class CQLAgent(BaseAlgo):
         )
 
     def export(self, onnx_file_path: str) -> None:
+        if getattr(self.unwrapped_env, "sim_free", False):
+            return  # training.sim_free: the ONNX embeds the motion command, which only the simulator builds
         was_training = self.actor.training
 
         self.actor.eval()

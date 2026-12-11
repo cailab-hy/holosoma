@@ -1,0 +1,44 @@
+===== THX: rows 2514428, episode blocks 30544, unique ids 30544, gs range [0, 10000], mts range [0, 523]
+  within-episode increments: mts [0 1] gs [1] next_episode_step [1]; first-row next_episode_step values [1 2]
+  dones at non-last rows: 0; last rows without done: 0; done != OR(bt,me,to,se): 0
+  flags on last rows: bad 24287 me 6293 timeout 4 segment_ends 0 | overlaps bt&me 40 bt&to 0 me&to 0
+  truncations total 4 (on last rows 4; == timeout? True, tr&~to 0, to&~tr 0)
+  episode_length == block length: True ; episode_length constant in block: True ; episode_data_complete all 1: True
+  episode length: max 601 p99.9 574; last-row gs max 10000; latest episode start gs 9978
+  start mts: share at 0 20.2%; distinct start mts 524; last-row mts of motion_end episodes: [522 523]
+  timeout episodes: n 4, lengths [601], start mts [0], last mts p50 508 range [496,513], start gs range [5459,8304], from start 0: 4
+  episode blocks sorted by last-row gs: True ; by start gs: False
+  episode_return vs sum(rewards): max abs diff 6.05e-06
+===== CAP: rows 2510761, episode blocks 34759, unique ids 34759, gs range [0, 9999], mts range [0, 523]
+  within-episode increments: mts [0 1] gs [1] next_episode_step [1]; first-row next_episode_step values [1 2]
+  dones at non-last rows: 0; last rows without done: 0; done != OR(bt,me,to,se): 0
+  flags on last rows: bad 28197 me 6593 timeout 12 segment_ends 0 | overlaps bt&me 43 bt&to 0 me&to 0
+  truncations total 12 (on last rows 12; == timeout? True, tr&~to 0, to&~tr 0)
+  episode_length == block length: True ; episode_length constant in block: True ; episode_data_complete all 1: True
+  episode length: max 601 p99.9 578; last-row gs max 9999; latest episode start gs 9983
+  start mts: share at 0 19.9%; distinct start mts 524; last-row mts of motion_end episodes: [522 523]
+  timeout episodes: n 12, lengths [601], start mts [0], last mts p50 512 range [449,517], start gs range [4306,9340], from start 0: 12
+  episode blocks sorted by last-row gs: True ; by start gs: False
+  episode_return vs sum(rewards): max abs diff 6.81e-06
+===== W48: rows 2512793, episode blocks 40700, unique ids 40700, gs range [0, 10000], mts range [0, 523]
+  within-episode increments: mts [0 1] gs [1] next_episode_step [1]; first-row next_episode_step values [1 2]
+  dones at non-last rows: 0; last rows without done: 0; done != OR(bt,me,to,se): 0
+  flags on last rows: bad 34756 me 5983 timeout 8 segment_ends 0 | overlaps bt&me 45 bt&to 0 me&to 2
+  truncations total 8 (on last rows 8; == timeout? True, tr&~to 0, to&~tr 0)
+  episode_length == block length: True ; episode_length constant in block: True ; episode_data_complete all 1: True
+  episode length: max 601 p99.9 560; last-row gs max 10000; latest episode start gs 9971
+  start mts: share at 0 20.3%; distinct start mts 524; last-row mts of motion_end episodes: [522 523]
+  timeout episodes: n 8, lengths [601], start mts [0], last mts p50 518 range [514,522], start gs range [6441,9273], from start 0: 8
+  episode blocks sorted by last-row gs: True ; by start gs: False
+  episode_return vs sum(rewards): max abs diff 7.09e-06
+===== G1: rows 2525605, episode blocks 34914, unique ids 34914, gs range [0, 10000], mts range [0, 523]
+  within-episode increments: mts [0 1] gs [1] next_episode_step [1]; first-row next_episode_step values [1 2]
+  dones at non-last rows: 0; last rows without done: 0; done != OR(bt,me,to,se): 0
+  flags on last rows: bad 28591 me 6346 timeout 1 segment_ends 0 | overlaps bt&me 24 bt&to 0 me&to 0
+  truncations total 1 (on last rows 1; == timeout? True, tr&~to 0, to&~tr 0)
+  episode_length == block length: True ; episode_length constant in block: True ; episode_data_complete all 1: True
+  episode length: max 601 p99.9 544; last-row gs max 10000; latest episode start gs 9938
+  start mts: share at 0 19.7%; distinct start mts 524; last-row mts of motion_end episodes: [522 523]
+  timeout episodes: n 1, lengths [601], start mts [0], last mts p50 463 range [463,463], start gs range [8775,8775], from start 0: 1
+  episode blocks sorted by last-row gs: True ; by start gs: False
+  episode_return vs sum(rewards): max abs diff 4.95e-06

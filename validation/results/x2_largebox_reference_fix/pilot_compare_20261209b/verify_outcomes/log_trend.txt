@@ -1,0 +1,71 @@
+block means per 1000 iterations: done=motion_end % | mean ep len (steps) | env avg ep len | mean reward
+-- GM: 100 points, last iteration 10000
+     100- 1000: me   4.9%  len   17.9  avg   16.5  rew    0.57
+    1100- 2000: me  11.3%  len   43.8  avg   41.9  rew    2.45
+    2100- 3000: me  13.1%  len   62.5  avg   61.8  rew    3.84
+    3100- 4000: me  13.4%  len   79.4  avg   78.2  rew    5.12
+    4100- 5000: me  19.8%  len  126.7  avg  118.7  rew    7.80
+    5100- 6000: me  39.3%  len  184.1  avg  172.5  rew   11.32
+    6100- 7000: me  52.6%  len  220.4  avg  215.5  rew   13.98
+    7100- 8000: me  62.8%  len  234.2  avg  237.9  rew   15.32
+    8100- 9000: me  68.0%  len  246.3  avg  251.1  rew   16.50
+    9100-10000: me  72.6%  len  265.1  avg  263.9  rew   18.01
+   it>=6000: slope of done=motion_end +6.71 pp/1k (fit at 10000: 77.0%)
+   it>=8000: slope of done=motion_end +4.83 pp/1k (fit at 10000: 74.9%)
+   last 5: 9600:71.3%, 9700:71.7%, 9800:76.5%, 9900:73.1%, 10000:75.3%
+-- W48: 100 points, last iteration 10000
+     100- 1000: me   5.1%  len   16.1  avg   16.2  rew    0.41
+    1100- 2000: me  11.4%  len   41.7  avg   39.6  rew    2.34
+    2100- 3000: me  12.7%  len   60.0  avg   60.2  rew    3.65
+    3100- 4000: me  16.7%  len   85.3  avg   83.7  rew    5.17
+    4100- 5000: me  21.6%  len  109.9  avg  109.2  rew    6.60
+    5100- 6000: me  31.4%  len  151.8  avg  146.7  rew    8.95
+    6100- 7000: me  44.0%  len  193.5  avg  185.7  rew   11.58
+    7100- 8000: me  54.1%  len  218.1  avg  214.7  rew   13.46
+    8100- 9000: me  61.1%  len  226.6  avg  230.2  rew   14.40
+    9100-10000: me  65.8%  len  249.2  avg  245.3  rew   16.14
+   it>=6000: slope of done=motion_end +7.33 pp/1k (fit at 10000: 70.5%)
+   it>=8000: slope of done=motion_end +5.08 pp/1k (fit at 10000: 68.2%)
+   last 5: 9600:67.2%, 9700:65.1%, 9800:64.7%, 9900:68.4%, 10000:69.1%
+-- CAP: 100 points, last iteration 10000
+     100- 1000: me   4.4%  len   15.2  avg   15.6  rew    0.30
+    1100- 2000: me  14.0%  len   55.3  avg   53.6  rew    2.79
+    2100- 3000: me  23.7%  len  105.4  avg  103.2  rew    6.67
+    3100- 4000: me  33.4%  len  150.9  avg  144.5  rew    9.77
+    4100- 5000: me  50.5%  len  205.0  avg  199.6  rew   13.65
+    5100- 6000: me  62.3%  len  239.5  avg  234.0  rew   16.62
+    6100- 7000: me  71.5%  len  258.6  avg  257.4  rew   18.56
+    7100- 8000: me  76.2%  len  262.3  avg  269.1  rew   19.37
+    8100- 9000: me  79.6%  len  273.8  avg  277.0  rew   20.55
+    9100-10000: me  81.5%  len  287.7  avg  283.5  rew   21.68
+   it>=6000: slope of done=motion_end +3.53 pp/1k (fit at 10000: 84.0%)
+   it>=8000: slope of done=motion_end +2.17 pp/1k (fit at 10000: 82.6%)
+   last 5: 9600:82.4%, 9700:81.7%, 9800:81.5%, 9900:82.1%, 10000:81.0%
+-- THX: 100 points, last iteration 10000
+     100- 1000: me   5.7%  len   23.3  avg   21.8  rew    0.94
+    1100- 2000: me  13.6%  len   67.2  avg   62.4  rew    3.61
+    2100- 3000: me  21.2%  len  105.0  avg  103.0  rew    6.42
+    3100- 4000: me  28.7%  len  141.2  avg  140.9  rew    8.64
+    4100- 5000: me  47.2%  len  193.0  avg  195.9  rew   12.10
+    5100- 6000: me  59.3%  len  230.5  avg  226.1  rew   15.30
+    6100- 7000: me  65.6%  len  249.0  avg  245.9  rew   17.22
+    7100- 8000: me  70.0%  len  255.5  avg  256.8  rew   18.37
+    8100- 9000: me  74.2%  len  256.8  avg  265.2  rew   18.87
+    9100-10000: me  76.9%  len  273.0  avg  271.7  rew   20.26
+   it>=6000: slope of done=motion_end +3.79 pp/1k (fit at 10000: 79.1%)
+   it>=8000: slope of done=motion_end +2.56 pp/1k (fit at 10000: 77.9%)
+   last 5: 9600:76.2%, 9700:77.2%, 9800:78.4%, 9900:78.4%, 10000:74.6%
+-- BASE: 100 points, last iteration 10000
+     100- 1000: me   5.3%  len   15.8  avg   16.3  rew    0.32
+    1100- 2000: me  12.2%  len   39.4  avg   37.2  rew    2.10
+    2100- 3000: me  13.6%  len   52.5  avg   50.9  rew    3.32
+    3100- 4000: me  14.6%  len   68.6  avg   66.0  rew    4.38
+    4100- 5000: me  14.9%  len   90.3  avg   84.6  rew    5.97
+    5100- 6000: me  15.6%  len   96.8  avg   92.0  rew    6.55
+    6100- 7000: me  15.9%  len   97.4  avg   97.0  rew    6.71
+    7100- 8000: me  15.9%  len  104.0  avg  101.7  rew    7.24
+    8100- 9000: me  16.9%  len  105.2  avg  104.3  rew    7.30
+    9100-10000: me  16.7%  len  107.8  avg  107.7  rew    7.62
+   it>=6000: slope of done=motion_end +0.28 pp/1k (fit at 10000: 16.9%)
+   it>=8000: slope of done=motion_end -0.05 pp/1k (fit at 10000: 16.7%)
+   last 5: 9600:17.6%, 9700:16.0%, 9800:17.1%, 9900:17.0%, 10000:16.4%

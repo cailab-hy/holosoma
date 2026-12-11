@@ -1,0 +1,8 @@
+A THX vs CAP: full 49.4 vs 55.7 z -2.33 | me 72.0 vs 77.2 z -5.16 | preR2 64.7 vs 70.6 z -4.82
+A THX vs W48: full 49.4 vs 28.3 z +8.69 | me 72.0 vs 54.9 z +16.14 | preR2 64.7 vs 44.3 z +16.39
+A THX vs G1: full 49.4 vs 8.0 z +20.62 | me 72.0 vs 38.8 z +32.41 | preR2 64.7 vs 22.2 z +37.49
+   hazards THX/CAP desc1: 0.02/0.03 z -0.6 hold1: 0.02/0.02 z +0.3 rise1: 0.09/0.05 z +2.5 carry: 0.24/0.18 z +4.2 desc2: 0.19/0.12 z +4.0 hold2: 0.07/0.05 z +1.6 rise2: 0.11/0.11 z -0.4 pre: 0.01/0.01 z +1.1 app: 0.08/0.08 z +0.6
+B THX vs CAP: full 50.6 vs 57.3 z -2.41 | me 72.1 vs 77.1 z -4.60 | preR2 65.3 vs 71.0 z -4.40
+B THX vs W48: full 50.6 vs 30.0 z +8.07 | me 72.1 vs 54.7 z +15.47 | preR2 65.3 vs 44.6 z +15.75
+B THX vs G1: full 50.6 vs 8.6 z +19.88 | me 72.1 vs 38.2 z +31.09 | preR2 65.3 vs 22.1 z +36.03
+   hazards THX/CAP desc1: 0.02/0.03 z -0.3 hold1: 0.03/0.02 z +1.1 rise1: 0.09/0.05 z +2.4 carry: 0.24/0.17 z +4.2 desc2: 0.19/0.12 z +3.6 hold2: 0.08/0.04 z +2.6 rise2: 0.11/0.11 z -0.2 pre: 0.01/0.01 z +1.1 app: 0.08/0.08 z +0.1

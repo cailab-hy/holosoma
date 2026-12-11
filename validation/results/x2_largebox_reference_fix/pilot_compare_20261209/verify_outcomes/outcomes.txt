@@ -1,0 +1,110 @@
+
+== A: prior definition (row gs >= 0.6-quantile, episodes by first row)
+W48   full  256/905   ( 28.3%, CI 25.4-31.3; strict 256; start0 timeouts 8) | me% all  54.9  pre-rise2  44.3 (n=3552)  | mean len  213.5 (start0  353.8) | eps 4554  q60=5889
+CAP   full  384/690   ( 55.7%, CI 51.9-59.3; strict 384; start0 timeouts 7) | me% all  77.2  pre-rise2  70.6 (n=2796)  | mean len  263.1 (start0  445.2) | eps 3643  q60=5884
+G1    full   95/1193  (  8.0%, CI 6.6-9.6; strict 95; start0 timeouts 1) | me% all  38.8  pre-rise2  22.2 (n=4899)  | mean len  158.2 (start0  252.7) | eps 6288  q60=5919
+BASE  full    0/1977  (  0.0%, CI 0.0-0.2; strict 0; start0 timeouts 0) | me% all  16.3  pre-rise2   0.0 (n=7745)  | mean len  101.4 (start0  184.4) | eps 9865  q60=5959
+
+== B: censoring-safe [6000, 9399]
+W48   full  244/814   ( 30.0%, CI 26.9-33.2; strict 244; start0 timeouts 8) | me% all  54.7  pre-rise2  44.6 (n=3182)  | mean len  218.6 (start0  359.6) | eps 4033
+CAP   full  371/648   ( 57.3%, CI 53.4-61.0; strict 371; start0 timeouts 6) | me% all  77.1  pre-rise2  71.0 (n=2525)  | mean len  271.1 (start0  449.0) | eps 3232
+G1    full   94/1097  (  8.6%, CI 7.1-10.4; strict 94; start0 timeouts 1) | me% all  38.2  pre-rise2  22.1 (n=4349)  | mean len  160.4 (start0  256.6) | eps 5542
+BASE  full    0/1726  (  0.0%, CI 0.0-0.2; strict 0; start0 timeouts 0) | me% all  15.9  pre-rise2   0.0 (n=6768)  | mean len  101.5 (start0  184.4) | eps 8589
+
+== C: whole collection
+W48   full  277/8248  (  3.4%, CI 3.0-3.8; strict 277; start0 timeouts 8) | me% all  14.7  pre-rise2   6.4 (n=32066)  | mean len   61.7 (start0  118.3) | eps 40700
+CAP   full  542/6913  (  7.8%, CI 7.2-8.5; strict 541; start0 timeouts 12) | me% all  19.0  pre-rise2  12.0 (n=27359)  | mean len   72.2 (start0  122.8) | eps 34759
+G1    full   95/6893  (  1.4%, CI 1.1-1.7; strict 95; start0 timeouts 1) | me% all  18.2  pre-rise2   4.4 (n=27470)  | mean len   72.3 (start0  128.0) | eps 34914
+BASE  full    0/9919  (  0.0%, CI 0.0-0.0; strict 0; start0 timeouts 0) | me% all  10.9  pre-rise2   0.0 (n=38807)  | mean len   51.6 (start0  106.0) | eps 49230
+
+== hazard /100 steps + reward/step, prior window
+W48   haz desc1: 0.14 hold1: 0.18 rise1: 0.16 carry: 0.43 desc2: 0.41 hold2: 0.18 rise2: 0.23 prepend: 0.03 append: 0.12 || rew 0.050 0.057 0.059 0.058 0.046 0.056 0.053 0.070 0.077
+CAP   haz desc1: 0.03 hold1: 0.02 rise1: 0.05 carry: 0.18 desc2: 0.12 hold2: 0.05 rise2: 0.11 prepend: 0.01 append: 0.08 || rew 0.073 0.077 0.076 0.063 0.069 0.076 0.073 0.080 0.081
+G1    haz desc1: 0.66 hold1: 1.21 rise1: 0.23 carry: 0.44 desc2: 0.88 hold2: 1.29 rise2: 0.26 prepend: 0.04 append: 0.11 || rew 0.048 0.019 0.059 0.065 0.045 0.016 0.044 0.079 0.081
+BASE  haz desc1: 0.07 hold1: 0.08 rise1: 7.21 carry: 0.31 desc2: 0.24 hold2: 0.10 rise2: 6.35 prepend: 0.03 append: 0.06 || rew 0.063 0.078 0.058 0.063 0.055 0.078 0.056 0.073 0.086
+
+== same, safe window
+W48   haz desc1: 0.13 hold1: 0.17 rise1: 0.16 carry: 0.43 desc2: 0.41 hold2: 0.19 rise2: 0.23 prepend: 0.03 append: 0.13 || rew 0.050 0.057 0.059 0.058 0.046 0.056 0.052 0.070 0.077
+CAP   haz desc1: 0.03 hold1: 0.02 rise1: 0.05 carry: 0.17 desc2: 0.12 hold2: 0.04 rise2: 0.11 prepend: 0.01 append: 0.08 || rew 0.073 0.077 0.076 0.063 0.069 0.076 0.073 0.080 0.081
+G1    haz desc1: 0.66 hold1: 1.23 rise1: 0.23 carry: 0.43 desc2: 0.89 hold2: 1.31 rise2: 0.25 prepend: 0.04 append: 0.11 || rew 0.048 0.017 0.059 0.065 0.045 0.014 0.044 0.079 0.081
+BASE  haz desc1: 0.07 hold1: 0.08 rise1: 7.25 carry: 0.32 desc2: 0.24 hold2: 0.11 rise2: 6.36 prepend: 0.03 append: 0.07 || rew 0.063 0.078 0.057 0.063 0.055 0.078 0.056 0.073 0.086
+
+== safe window, rows >= 10 steps into episode
+W48   haz desc1: 0.13 hold1: 0.18 rise1: 0.16 carry: 0.44 desc2: 0.41 hold2: 0.19 rise2: 0.21 || rew 0.052 0.059 0.059 0.059 0.047 0.057 0.053
+CAP   haz desc1: 0.03 hold1: 0.02 rise1: 0.06 carry: 0.17 desc2: 0.12 hold2: 0.04 rise2: 0.12 || rew 0.075 0.078 0.077 0.063 0.069 0.077 0.074
+G1    haz desc1: 0.68 hold1: 1.30 rise1: 0.25 carry: 0.44 desc2: 0.92 hold2: 1.38 rise2: 0.25 || rew 0.050 0.020 0.059 0.065 0.046 0.016 0.045
+BASE  haz desc1: 0.07 hold1: 0.08 rise1: 8.12 carry: 0.30 desc2: 0.23 hold2: 0.11 rise2: 6.76 || rew 0.064 0.079 0.061 0.067 0.057 0.079 0.059
+
+== safe window, start-0 episodes only
+W48   haz desc1: 0.15 hold1: 0.20 rise1: 0.14 carry: 0.57 desc2: 0.44 hold2: 0.17 rise2: 0.22 prepend: 0.03 append: 0.16 || rew 0.051 0.057 0.058 0.057 0.045 0.054 0.051 0.074 0.074
+CAP   haz desc1: 0.04 hold1: 0.03 rise1: 0.10 carry: 0.21 desc2: 0.17 hold2: 0.04 rise2: 0.18 prepend: 0.01 append: 0.12 || rew 0.073 0.077 0.075 0.062 0.067 0.074 0.071 0.082 0.078
+G1    haz desc1: 0.71 hold1: 1.32 rise1: 0.30 carry: 0.54 desc2: 1.03 hold2: 0.78 rise2: 0.35 prepend: 0.05 append: 0.32 || rew 0.049 0.020 0.058 0.062 0.043 0.014 0.043 0.081 0.074
+BASE  haz desc1: 0.09 hold1: 0.12 rise1: 8.35 carry: 0.00 desc2: 0.00 hold2: 0.00 rise2: 6.25 prepend: 0.03 append: 0.00 || rew 0.063 0.078 0.063 0.067 0.065 0.083 0.063 0.076 nan
+
+== reward per step overall: prior window / safe window
+W48   0.0624 / 0.0621; implied P(full|start0) from start0 hazards 27.3% vs observed 30.0%; start0 failure location {'prepend': 27, 'append': 38, 'desc1': 32, 'hold1': 38, 'rise1': 36, 'carry': 291, 'desc2': 62, 'hold2': 18, 'rise2': 22}
+CAP   0.0741 / 0.0740; implied P(full|start0) from start0 hazards 55.9% vs observed 57.3%; start0 failure location {'prepend': 7, 'append': 41, 'desc1': 8, 'hold1': 6, 'rise1': 25, 'carry': 117, 'desc2': 30, 'hold2': 5, 'rise2': 32}
+G1    0.0615 / 0.0613; implied P(full|start0) from start0 hazards 8.1% vs observed 8.6%; start0 failure location {'prepend': 63, 'append': 33, 'desc1': 197, 'hold1': 223, 'rise1': 73, 'carry': 247, 'desc2': 114, 'hold2': 36, 'rise2': 16}
+BASE  0.0695 / 0.0693; implied P(full|start0) from start0 hazards 0.1% vs observed 0.0%; start0 failure location {'prepend': 64, 'append': 0, 'desc1': 44, 'hold1': 52, 'rise1': 1565, 'carry': 0, 'desc2': 0, 'hold2': 0, 'rise2': 1}
+
+== deciles by start step (episode-level) / row step (hazards); decile 9 truncated at 9399
+-- W48
+  d0 full    0/3765    0.0% [ 0.0, 0.1] me%   4.2 preR2   0.0 len   14.1 rew -0.0020 | haz 22.96 22.97 19.80 18.34 20.78 22.59 15.03
+  d1 full    0/1304    0.0% [ 0.0, 0.3] me%  10.6 preR2   0.0 len   40.7 rew 0.0553 | haz 11.38 18.65  8.94  7.35 11.80 16.69  9.41
+  d2 full    0/876     0.0% [ 0.0, 0.4] me%  12.1 preR2   0.2 len   62.7 rew 0.0610 | haz  2.20  3.48  4.41  4.72  4.99  1.54  4.98
+  d3 full    0/616     0.0% [ 0.0, 0.6] me%  16.3 preR2   3.0 len   85.0 rew 0.0602 | haz  0.74  1.02  2.28  3.12  2.86  0.72  2.04
+  d4 full    3/466     0.6% [ 0.2, 1.9] me%  22.8 preR2   9.0 len  114.1 rew 0.0604 | haz  0.59  0.63  1.21  1.59  1.09  0.67  1.22
+  d5 full   23/368     6.2% [ 4.2, 9.2] me%  32.1 preR2  19.3 len  155.7 rew 0.0588 | haz  0.43  0.52  0.51  0.82  0.76  0.33  0.79
+  d6 full   57/262    21.8% [17.2,27.1] me%  47.0 preR2  35.5 len  195.0 rew 0.0603 | haz  0.19  0.27  0.27  0.56  0.55  0.30  0.35
+  d7 full   65/247    26.3% [21.2,32.1] me%  53.3 preR2  42.9 len  217.8 rew 0.0617 | haz  0.12  0.20  0.12  0.44  0.41  0.19  0.20
+  d8 full   85/220    38.6% [32.4,45.2] me%  62.2 preR2  53.5 len  236.2 rew 0.0633 | haz  0.10  0.08  0.10  0.34  0.35  0.11  0.15
+  d9 full   37/85     43.5% [33.5,54.1] me%  63.4 preR2  55.1 len  249.4 rew 0.0642 | haz  0.08  0.02  0.10  0.32  0.27  0.14  0.24  (uncensored d9: full 35.5% me 64.5 len 212.1)
+-- CAP
+  d0 full    0/3966    0.0% [ 0.0, 0.1] me%   3.5 preR2   0.0 len   13.3 rew -0.0016 | haz 17.49 19.24 17.97 18.88 18.70 17.90  7.39
+  d1 full    0/996     0.0% [-0.0, 0.4] me%  12.9 preR2   1.2 len   52.1 rew 0.0480 | haz  3.35  2.53  3.69  8.71  4.03  1.91  1.58
+  d2 full    0/449     0.0% [ 0.0, 0.8] me%  24.9 preR2  10.0 len  106.4 rew 0.0634 | haz  0.34  0.37  0.85  4.12  1.01  0.32  0.22
+  d3 full   23/369     6.2% [ 4.2, 9.2] me%  33.7 preR2  20.1 len  158.5 rew 0.0646 | haz  0.20  0.18  0.21  1.49  0.69  0.21  0.23
+  d4 full   62/245    25.3% [20.3,31.1] me%  52.4 preR2  40.1 len  210.4 rew 0.0665 | haz  0.11  0.09  0.14  0.65  0.39  0.14  0.21
+  d5 full   82/219    37.4% [31.3,44.0] me%  63.9 preR2  53.5 len  239.4 rew 0.0695 | haz  0.10  0.04  0.11  0.40  0.19  0.10  0.19
+  d6 full   95/185    51.4% [44.2,58.5] me%  72.9 preR2  66.1 len  263.9 rew 0.0720 | haz  0.01  0.01  0.06  0.22  0.16  0.05  0.12
+  d7 full  108/189    57.1% [50.0,64.0] me%  78.1 preR2  71.6 len  265.5 rew 0.0742 | haz  0.03  0.01  0.07  0.17  0.10  0.04  0.11
+  d8 full  127/210    60.5% [53.7,66.8] me%  78.8 preR2  72.6 len  272.2 rew 0.0753 | haz  0.04  0.04  0.03  0.14  0.15  0.04  0.12
+  d9 full   41/64     64.1% [51.8,74.7] me%  81.3 preR2  78.5 len  304.8 rew 0.0753 | haz  0.02  0.00  0.05  0.12  0.03  0.01  0.10  (uncensored d9: full 52.9% me 80.9 len 250.7)
+-- G1
+  d0 full    0/2168    0.0% [ 0.0, 0.2] me%   6.5 preR2   0.0 len   24.0 rew 0.0334 | haz 12.82 17.85  8.17  6.76 12.20 17.42  8.97
+  d1 full    0/1013    0.0% [ 0.0, 0.4] me%  14.1 preR2   0.0 len   52.9 rew 0.0643 | haz  6.31 17.74  2.59  2.87  5.87 17.78  2.91
+  d2 full    0/756     0.0% [ 0.0, 0.5] me%  17.7 preR2   0.1 len   67.5 rew 0.0685 | haz  4.34 21.21  0.68  1.06  3.53 15.54  1.69
+  d3 full    0/660     0.0% [ 0.0, 0.6] me%  20.6 preR2   0.5 len   78.4 rew 0.0686 | haz  2.59 18.75  0.57  0.56  2.17 10.42  1.44
+  d4 full    0/601     0.0% [ 0.0, 0.6] me%  19.8 preR2   1.5 len   86.2 rew 0.0683 | haz  1.86 10.28  0.58  0.46  1.50  9.47  0.86
+  d5 full    0/543     0.0% [ 0.0, 0.7] me%  22.0 preR2   2.7 len   92.2 rew 0.0676 | haz  1.34  6.53  0.60  0.41  1.18  7.46  0.78
+  d6 full   11/417     2.6% [ 1.5, 4.7] me%  29.1 preR2  10.2 len  125.7 rew 0.0628 | haz  0.94  2.54  0.44  0.48  1.12  3.30  0.52
+  d7 full   22/312     7.1% [ 4.7,10.4] me%  40.6 preR2  24.0 len  166.2 rew 0.0608 | haz  0.54  0.94  0.22  0.52  0.86  1.01  0.23
+  d8 full   45/273    16.5% [12.6,21.3] me%  45.9 preR2  32.4 len  193.4 rew 0.0602 | haz  0.51  0.45  0.16  0.35  0.81  0.64  0.16
+  d9 full   16/95     16.8% [10.6,25.6] me%  50.0 preR2  38.7 len  204.1 rew 0.0612 | haz  0.23  0.36  0.07  0.31  0.62  0.55  0.11  (uncensored d9: full 11.3% me 50.2 len 181.6)
+-- BASE
+  d0 full    0/3616    0.0% [ 0.0, 0.1] me%   4.7 preR2   0.0 len   14.6 rew 0.0033 | haz 23.29 22.01 18.92 15.50 21.65 22.19 14.72
+  d1 full    0/1387    0.0% [ 0.0, 0.3] me%  11.5 preR2   0.0 len   38.1 rew 0.0522 | haz 13.34 19.18 10.75  5.99 12.85 18.77 10.91
+  d2 full    0/1023    0.0% [-0.0, 0.4] me%  13.7 preR2   0.0 len   51.5 rew 0.0627 | haz  5.04 11.49  8.29  3.79  5.90  8.87  8.72
+  d3 full    0/795     0.0% [ 0.0, 0.5] me%  13.8 preR2   0.0 len   67.6 rew 0.0630 | haz  1.59  2.53  9.60  1.88  2.65  2.17  8.08
+  d4 full    0/606     0.0% [-0.0, 0.6] me%  15.6 preR2   0.0 len   86.3 rew 0.0650 | haz  0.28  0.29  8.79  0.84  0.52  0.26  7.10
+  d5 full    0/537     0.0% [ 0.0, 0.7] me%  15.5 preR2   0.0 len   92.2 rew 0.0673 | haz  0.17  0.17  8.09  0.48  0.42  0.12  6.64
+  d6 full    0/506     0.0% [-0.0, 0.8] me%  15.8 preR2   0.0 len   95.6 rew 0.0684 | haz  0.09  0.09  7.82  0.47  0.29  0.14  6.48
+  d7 full    0/496     0.0% [-0.0, 0.8] me%  14.4 preR2   0.0 len  102.7 rew 0.0694 | haz  0.08  0.07  7.51  0.26  0.21  0.10  6.38
+  d8 full    0/521     0.0% [ 0.0, 0.7] me%  17.2 preR2   0.0 len  104.2 rew 0.0700 | haz  0.04  0.10  6.78  0.25  0.24  0.08  6.28
+  d9 full    0/203     0.0% [ 0.0, 1.9] me%  16.9 preR2   0.0 len  107.8 rew 0.0699 | haz  0.05  0.04  6.46  0.26  0.19  0.13  6.17  (uncensored d9: full 0.0% me 18.0 len 104.0)
+
+== 500-step bins (episode start step)
+-- W48: 50:  3.8% (7/182) me 29.2 len 147.9 | 55:  8.6% (16/186) me 35.1 len 163.9 | 60: 23.8% (29/122) me 45.3 len 193.0 | 65: 20.0% (28/140) me 48.8 len 197.1 | 70: 25.6% (31/121) me 52.3 len 216.5 | 75: 27.0% (34/126) me 54.4 len 219.2 | 80: 40.0% (42/105) me 65.3 len 236.0 | 85: 37.4% (43/115) me 59.1 len 236.4 | 90: 43.5% (37/85) me 63.4 len 249.4
+-- CAP: 50: 39.6% (44/111) me 63.3 len 237.8 | 55: 35.2% (38/108) me 64.7 len 241.1 | 60: 48.4% (46/95) me 70.3 len 257.3 | 65: 54.4% (49/90) me 75.8 len 271.1 | 70: 52.9% (46/87) me 76.6 len 258.4 | 75: 60.8% (62/102) me 79.7 len 272.6 | 80: 59.3% (64/108) me 77.3 len 269.9 | 85: 61.8% (63/102) me 80.4 len 274.6 | 90: 64.1% (41/64) me 81.3 len 304.8
+-- G1: 50:  0.0% (0/265) me 21.8 len  89.7 | 55:  0.0% (0/278) me 22.3 len  94.8 | 60:  0.8% (2/249) me 26.2 len 110.9 | 65:  5.4% (9/168) me 33.2 len 147.1 | 70:  5.6% (9/161) me 38.7 len 158.6 | 75:  8.6% (13/151) me 42.7 len 174.8 | 80: 14.8% (21/142) me 44.6 len 184.7 | 85: 18.3% (24/131) me 47.3 len 203.5 | 90: 16.8% (16/95) me 50.0 len 204.1
+-- BASE: 50:  0.0% (0/269) me 14.9 len  90.7 | 55:  0.0% (0/268) me 16.2 len  93.6 | 60:  0.0% (0/246) me 15.7 len  94.7 | 65:  0.0% (0/260) me 15.9 len  96.5 | 70:  0.0% (0/255) me 14.1 len 101.4 | 75:  0.0% (0/241) me 14.8 len 104.1 | 80:  0.0% (0/266) me 17.2 len 103.7 | 85:  0.0% (0/255) me 17.2 len 104.7 | 90:  0.0% (0/203) me 16.9 len 107.8
+
+== slopes (per 1000 steps, HC0 SE)
+W48   from 5000: P(full|start0) slope +9.81 +- 0.90 pp/1k (n=1182, fitted level at 9400 46.4%) | me% slope +9.03 +- 0.49 | len slope +25.5 +- 1.4
+W48   from 7000: P(full|start0) slope +9.02 +- 2.86 pp/1k (n=552, fitted level at 9400 45.1%) | me% slope +6.11 +- 1.36 | len slope +16.9 +- 4.3
+CAP   from 5000: P(full|start0) slope +7.11 +- 1.29 pp/1k (n=867, fitted level at 9400 68.3%) | me% slope +4.84 +- 0.53 | len slope +12.7 +- 1.9
+CAP   from 7000: P(full|start0) slope +4.88 +- 3.40 pp/1k (n=463, fitted level at 9400 65.5%) | me% slope +2.06 +- 1.24 | len slope +17.6 +- 5.0
+G1    from 5000: P(full|start0) slope +4.96 +- 0.55 pp/1k (n=1640, fitted level at 9400 18.5%) | me% slope +8.01 +- 0.41 | len slope +33.3 +- 1.0
+G1    from 7000: P(full|start0) slope +6.85 +- 1.79 pp/1k (n=680, fitted level at 9400 20.9%) | me% slope +5.36 +- 1.23 | len slope +25.7 +- 3.2
+BASE  from 5000: P(full|start0) slope +0.00 +- 0.00 pp/1k (n=2263, fitted level at 9400 0.0%) | me% slope +0.44 +- 0.27 | len slope +4.3 +- 0.5
+BASE  from 7000: P(full|start0) slope +0.00 +- 0.00 pp/1k (n=1220, fitted level at 9400 0.0%) | me% slope +1.58 +- 0.69 | len slope +3.0 +- 1.2

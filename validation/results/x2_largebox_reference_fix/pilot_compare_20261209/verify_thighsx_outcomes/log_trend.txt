@@ -1,0 +1,12 @@
+THX: log entries 100 (lengths parsed 100) | log motion_ends share mean over iters (6000,7000] 65.6 (7000,8000] 70.0 (8000,9000] 74.2 (9000,10000] 76.9 | dataset motion-end share by end step, same bins 65.5 70.8 75.0 77.1
+   last 15 log values: 76 74 73 76 74 76 77 78 77 77 76 77 78 78 75
+   mean episode length last 10: 252 298 275 277 271 272 271 300 255 259
+   log slope (pp per 1k iters): from 6000 +3.73, from 8000 +2.25
+CAP: log entries 100 (lengths parsed 100) | log motion_ends share mean over iters (6000,7000] 71.5 (7000,8000] 76.2 (8000,9000] 79.6 (9000,10000] 81.5 | dataset motion-end share by end step, same bins 71.4 77.5 78.3 81.1
+   last 15 log values: 80 80 81 82 81 81 80 80 82 82 82 82 82 82 81
+   mean episode length last 10: 281 281 292 283 250 302 305 274 289 321
+   log slope (pp per 1k iters): from 6000 +3.41, from 8000 +2.09
+W48: log entries 100 (lengths parsed 100) | log motion_ends share mean over iters (6000,7000] 44.0 (7000,8000] 54.1 (8000,9000] 61.1 (9000,10000] 65.8 | dataset motion-end share by end step, same bins 43.5 53.1 61.0 63.9
+   last 15 log values: 62 62 61 63 67 65 64 65 67 63 67 65 65 68 69
+   mean episode length last 10: 240 247 238 263 250 264 217 247 272 255
+   log slope (pp per 1k iters): from 6000 +7.25, from 8000 +4.83

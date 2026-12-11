@@ -1,0 +1,136 @@
+== /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/feetcom/build/fixed/sub3_largebox_003_mj.npz  (cap 100.0 Nm)  ->  FAIL
+  [ok] H1 schema: same keys/shapes/dtypes/names/fps
+  [ok] H2 fk: body pos err 0.00e+00 m, quat err 1.78e-15
+  [ok] H3 vel: joint_vel err 8.88e-16, body vel err 1.78e-15
+  [ok] H4 waist_load: max static waist-pitch torque 41.2 Nm (cap 100.0), frames over cap 0 (orig 0)
+  [FAIL] H5 waist_band: edited frames with waist_pitch > 0.2826: 325 outside the release frames (release frames 0, above band 0, above the original 0); max 0.3140
+  [FAIL] H6 hands: min arm-geom height 2.6 cm (orig -0.1), frames < 3 cm: 55
+  [FAIL] H7 feet: stance-foot change 29.1 mm / 19.49 deg; extra floor penetration 0.0 mm
+  [ok] H8 limits: hard-limit violations 0; max speed share 0.83 (orig 0.82, right_elbow_joint)
+  [FAIL] H9 support: core double-support frames 0: CoM margin min nan cm (orig nan); blend frames 297: worst shortfall vs allowed -0.2 cm; core frames NOT in double support: 0
+  [ok] H10 self: edited frames min distance: forearm 3.0 mm, leg-leg 4.0 mm, torso-leg 2.7 mm
+  [FAIL] H11 untouched: frames 115-195 bit-identical: False
+{
+ "edited_frames": 325,
+ "edited_ranges": [
+  [
+   0,
+   324
+  ]
+ ],
+ "max_joint_change_deg": {
+  "left_hip_yaw_joint": 18.4,
+  "left_ankle_roll_joint": 17.4,
+  "left_ankle_pitch_joint": 15.4,
+  "right_ankle_pitch_joint": 15.3,
+  "left_elbow_joint": 15.2,
+  "right_knee_joint": 14.6,
+  "left_knee_joint": 13.8,
+  "right_ankle_roll_joint": 13.7
+ },
+ "root_pos_change_cm_max": 9.9,
+ "torso_link_move_cm_max": 9.9,
+ "left_hand_tcp_move_cm_max": 9.8,
+ "right_hand_tcp_move_cm_max": 9.8,
+ "pelvis_move_cm_max": 9.9,
+ "segments [orig, cand]": {
+  "stoop1 f0-104": {
+   "lean_max_deg": [
+    89.5,
+    89.5
+   ],
+   "static_wp_max_Nm": [
+    40.8,
+    40.8
+   ],
+   "hand_min_cm": [
+    -0.1,
+    2.6
+   ],
+   "id_wp_absmax_Nm": [
+    69.8,
+    69.5
+   ],
+   "id_wp_p95_Nm": [
+    55.6,
+    57.9
+   ],
+   "id_wr_absmax_Nm": [
+    14.6,
+    15.0
+   ],
+   "com_margin_min_cm": [
+    -1.8,
+    2.1
+   ]
+  },
+  "carry f105-209": {
+   "lean_max_deg": [
+    22.9,
+    22.9
+   ],
+   "static_wp_max_Nm": [
+    18.5,
+    18.5
+   ],
+   "hand_min_cm": [
+    55.0,
+    55.0
+   ],
+   "id_wp_absmax_Nm": [
+    30.8,
+    37.8
+   ],
+   "id_wp_p95_Nm": [
+    21.6,
+    28.9
+   ],
+   "id_wr_absmax_Nm": [
+    20.6,
+    16.0
+   ],
+   "com_margin_min_cm": [
+    -2.0,
+    -1.7
+   ]
+  },
+  "stoop2 f210-324": {
+   "lean_max_deg": [
+    93.9,
+    93.9
+   ],
+   "static_wp_max_Nm": [
+    41.2,
+    41.2
+   ],
+   "hand_min_cm": [
+    -0.1,
+    2.6
+   ],
+   "id_wp_absmax_Nm": [
+    68.1,
+    69.8
+   ],
+   "id_wp_p95_Nm": [
+    56.6,
+    56.8
+   ],
+   "id_wr_absmax_Nm": [
+    25.9,
+    24.1
+   ],
+   "com_margin_min_cm": [
+    -4.2,
+    2.6
+   ]
+  }
+ },
+ "limit_penalty_per_step_raw [orig, cand]": [
+  38.5,
+  33.3
+ ],
+ "max_joint_acc_rad_s2 [orig, cand]": [
+  376,
+  311
+ ]
+}

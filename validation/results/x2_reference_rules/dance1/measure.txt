@@ -1,0 +1,12 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/measure_reference_feet.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --events --json validation/results/x2_reference_rules/dance1/measure_before.json src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz
+reference                                    foot  stance | tilt med/max | wobble p/r max | shake deg/mm | low min/max mm | slide max mm | yaw max |  touchdowns: tilt max, edge landings, vz
+acking/dance1_subject3_frames_172_412_mj.npz left     385 |   8.1/ 25.2  |   23.7/ 20.4   |  0.53/ 1.19  |  -25.5/  3.9   |           32 |    21.0 | 0 td
+acking/dance1_subject3_frames_172_412_mj.npz right    383 |   6.4/ 19.0  |   11.2/ 17.8   |  0.23/ 0.95  |  -24.8/  0.3   |           19 |    13.2 | 0 td
+                                             root acc max 15.3 m/s2 (p99 13.3)
+[exit 0]
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/measure_reference_feet.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --events --json validation/results/x2_reference_rules/dance1/measure_after.json validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz
+reference                                    foot  stance | tilt med/max | wobble p/r max | shake deg/mm | low min/max mm | slide max mm | yaw max |  touchdowns: tilt max, edge landings, vz
+dance1/dance1_subject3_frames_172_412_mj.npz left     385 |   0.3/ 17.1  |   10.8/  4.6   |  0.10/ 0.47  |   -0.0/  5.6   |           20 |     4.3 | 0 td
+dance1/dance1_subject3_frames_172_412_mj.npz right    386 |   0.0/  0.5  |    0.4/  0.3   |  0.02/ 0.10  |   -0.0/  0.1   |            2 |     0.3 | 0 td
+                                             root acc max 7.9 m/s2 (p99 7.0)
+[exit 0]

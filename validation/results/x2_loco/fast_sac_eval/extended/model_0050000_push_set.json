@@ -1,0 +1,82 @@
+{
+ "checkpoint": "/home/cai/holosoma/logs/hv-x2-manager/20261209_114145-x2_ultra_29dof_loco_fast_sac_seed1-locomotion/model_0050000.pt",
+ "algo": "holosoma.agents.fast_sac.fast_sac_agent.FastSACAgent",
+ "preset": "push",
+ "terrain": "plane",
+ "num_envs": 320,
+ "envs_per_cmd": 32,
+ "steps": 1000,
+ "groups": {
+  "walk_vx0.5_push0": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "walk_vx0.5_push0.5": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "walk_vx0.5_push1": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "walk_vx0.5_push1.5": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "walk_vx0.5_push2": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "stand_push0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stand_push0.5": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stand_push1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stand_push1.5": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stand_push2": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "push_mag": {
+  "walk_vx0.5_push0": 0.0,
+  "walk_vx0.5_push0.5": 0.5,
+  "walk_vx0.5_push1": 1.0,
+  "walk_vx0.5_push1.5": 1.5,
+  "walk_vx0.5_push2": 2.0,
+  "stand_push0": 0.0,
+  "stand_push0.5": 0.5,
+  "stand_push1": 1.0,
+  "stand_push1.5": 1.5,
+  "stand_push2": 2.0
+ },
+ "push_mode": "set",
+ "push_interval_s": 4.0,
+ "n_push_per_env": 4,
+ "seed": 0,
+ "gravity": 9.81,
+ "mass_mean": 43.908714294433594,
+ "mass_min": 40.82030487060547,
+ "mass_max": 47.097381591796875,
+ "wall_s": 74.0
+}

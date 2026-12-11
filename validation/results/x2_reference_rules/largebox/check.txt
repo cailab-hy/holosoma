@@ -1,0 +1,28 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/check_reference_rules.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --urdf src/holosoma/holosoma/data/robots/x2/x2_ultra_29dof.urdf validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz validation/results/x2_reference_rules/largebox/rules_orig_depth/sub3_largebox_003_mj.orig.npz --json validation/results/x2_reference_rules/largebox/rules_orig_depth/check.json
+== validation/results/x2_reference_rules/largebox/rules_orig_depth/sub3_largebox_003_mj.orig.npz
+   against validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz  (325 frames, 50 Hz)
+  joint-limit violations (joint-frames) / largest excess deg              0 / 0.000 ->              0 / 0.000
+  left ankle pitch / roll: closest to a limit (deg)                     6.13 / 0.00 ->            8.51 / 0.16
+  left ankle pitch / roll: frames on a limit (< 0.1 deg)                    0 / 171 ->                  0 / 0
+  right ankle pitch / roll: closest to a limit (deg)                    7.36 / 0.00 ->            9.74 / 0.24
+  right ankle pitch / roll: frames on a limit (< 0.1 deg)                    0 / 80 ->                  0 / 0
+  joint speed / URDF limit: largest share (joint)                0.82 (right_elbow) ->     0.83 (right_elbow)
+  frames with a joint over its speed limit                                        0 ->                      0
+      joints whose largest speed share went up (and is over 0.5): left_knee 0.59 -> 0.65, right_hip_pitch 0.55 -> 0.59, right_knee 0.57 -> 0.69
+  body arrays vs FK(joint_pos, joint_vel): pos m / quat           0.0e+00 / 0.0e+00 ->      5.6e-17 / 2.8e-17
+     lin vel m/s / ang vel rad/s                                  4.3e-03 / 0.0e+00 ->      4.3e-03 / 8.9e-16
+  joint_vel vs finite differences of joint_pos                              3.8e-05 ->                3.8e-05
+  deepest sole point mm / frames below the floor / below -5 mm      -21.4 / 325 / 165 ->          -0.00 / 0 / 0
+  root single-frame acceleration max m/s2 (x / y / z)            12.6 / 14.2 / 18.0 ->       3.3 / 6.3 / 10.8
+     of the smooth motion (SG11) / on top of it                          9.8 / 15.0 ->              8.7 / 2.6
+  static CoM margin to the support, min / median cm                      -4.2 / 0.9 ->            -10.3 / 4.1
+     frames outside / frames with a support                               137 / 325 ->               42 / 325
+     both feet down: frames outside / frames, min cm                134 / 298, -4.2 ->          2 / 271, -2.0
+  leg-leg clearance min mm (frame)                                       -5.1 (126) ->              4.0 (186)
+      frames where the legs are closer than in the input and closer than 4 mm: 0
+  largest change per joint (deg): right_knee 32.6, left_knee 31.8, right_ankle_pitch 25.2, left_ankle_pitch 24.6, right_hip_yaw 22.3, left_hip_yaw 18.3, left_ankle_roll 18.2, right_hip_pitch 17.2, left_elbow 16.3, right_ankle_roll 16.2, right_elbow 12.9, right_hip_roll 12.7, right_shoulder_roll 11.6, left_hip_pitch 11.5, left_shoulder_pitch 10.8, left_shoulder_roll 10.0, left_hip_roll 6.1, right_shoulder_pitch 3.4, waist_roll 0.3, waist_yaw 0.2
+  root: position change max 93.0 mm (x / y / z 45.5 / 81.2 / 19.4; down 5.8, up 19.4), orientation change max 0.28 deg
+  touchdowns (measure_reference_feet): frame, tilt deg (toe_up / roll), edge, ankle pitch / roll deg, descent last frame (mean 0.5-5 cm) m/s, frames to stop
+    right  128: tilt  35.0 ( -33.6 /   -8.6) toe+left edge   ankle   -7.1 /  -15.0, vz -0.64 (-0.12), stop 15  ->  (no touchdown found in the processed clip)
+  schema (keys, shapes, dtypes, fps, names) unchanged: OK; every joint inside its range in every frame: OK; joint speeds within the URDF limits (or within 1 % of the input's own peak): OK; body arrays consistent with forward kinematics (pos, quat 1e-6; velocities no further off than the input's + 1e-6): OK; no sole point below the floor (0.05 mm): OK; leg-leg clearance no worse than the input (or >= 4 mm): OK
+[exit 0]

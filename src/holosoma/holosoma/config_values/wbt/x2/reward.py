@@ -62,7 +62,7 @@ x2_ultra_29dof_wbt_reward = RewardManagerCfg(
     }
 )
 
-x2_ultra_29dof_wbt_fast_sac_reward = RewardManagerCfg(
+x2_ultra_29dof_wbt_fast_sac_reward_base = RewardManagerCfg(
     terms={
         **x2_ultra_29dof_wbt_reward.terms,
         "action_rate_l2": RewardTermCfg(
@@ -89,6 +89,26 @@ x2_ultra_29dof_wbt_fast_sac_reward = RewardManagerCfg(
             func="holosoma.managers.reward.terms.wbt:motion_relative_body_orientation_error_exp",
             params={"sigma": 0.4},
             weight=1.0,
+        ),
+    }
+)
+
+# largebox: hands and forearms may not rest on the floor, the legs or the box. The wrist links lose their exemption
+# from undesired_contacts and the term weighs -3.0 instead of -0.5 (the settings of the confirmed teacher, 2026-12-10).
+# kick2 and dance1 copy x2_ultra_29dof_wbt_fast_sac_reward_base.
+x2_ultra_29dof_wbt_fast_sac_reward = RewardManagerCfg(
+    terms={
+        **x2_ultra_29dof_wbt_fast_sac_reward_base.terms,
+        "undesired_contacts": RewardTermCfg(
+            func="holosoma.managers.reward.terms.wbt:UndesiredContacts",
+            params={
+                "threshold": 1.0,
+                "undesired_contacts_body_names": (
+                    "^(?!left_foot_contact_point$)(?!right_foot_contact_point$)"
+                    "(?!left_ankle_roll_link$)(?!right_ankle_roll_link$).+$"
+                ),
+            },
+            weight=-3.0,
         ),
     }
 )
@@ -129,6 +149,7 @@ x2_ultra_29dof_wbt_fast_sac_reward_offline_collect = RewardManagerCfg(
 
 __all__ = [
     "x2_ultra_29dof_wbt_fast_sac_reward",
+    "x2_ultra_29dof_wbt_fast_sac_reward_base",
     "x2_ultra_29dof_wbt_fast_sac_reward_offline_collect",
     "x2_ultra_29dof_wbt_reward",
 ]

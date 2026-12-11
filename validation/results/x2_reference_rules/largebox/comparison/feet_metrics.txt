@@ -1,0 +1,30 @@
+# command:
+/home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/measure_reference_feet.py --mjcf src/holosoma/holosoma/data/robots/x2/x2_ultra_29dof.xml validation/results/x2_largebox_reference_fix/sub3_largebox_003_mj.orig.npz validation/results/x2_largebox_reference_fix/feetcom/orig_fixed/sub3_largebox_003_mj.npz validation/results/x2_largebox_reference_fix/feetcom/cap22_fixed/sub3_largebox_003_mj.npz validation/results/x2_reference_rules/largebox/lean_cap35/sub3_largebox_003_mj.npz validation/results/x2_reference_rules/largebox/cap35_fixed/sub3_largebox_003_mj.npz validation/results/x2_reference_rules/largebox/variant_dyn_tol2.5/cap35_fixed/sub3_largebox_003_mj.npz --events --json validation/results/x2_reference_rules/largebox/comparison/feet_metrics.json
+# rows are labelled by the last two path parts; the sixth clip (second cap35_fixed/ row) is variant_dyn_tol2.5/cap35_fixed
+
+reference                                    foot  stance | tilt med/max | wobble p/r max | shake deg/mm | low min/max mm | slide max mm | yaw max |  touchdowns: tilt max, edge landings, vz
+_reference_fix/sub3_largebox_003_mj.orig.npz left     235 |   5.0/ 19.1  |   20.5/ 16.1   |  0.86/ 1.27  |  -21.4/  0.2   |           23 |    19.3 | 0 td
+_reference_fix/sub3_largebox_003_mj.orig.npz right    270 |   7.4/ 15.8  |   20.1/ 12.7   |  1.22/ 1.49  |  -20.7/ -0.3   |           19 |    15.3 | 1 td, tilt max 35.0, edge 1, vz last -0.64
+                                             root acc max 18.0 m/s2 (p99 13.8)
+      right td frame  128: apex   3.0 cm, toe_up  -33.6, roll   -8.6, tilt  35.0 deg (toe+left edge), spread 106.2 mm, vz last -0.64 (band -0.12) m/s, stops after 15 frames
+orig_fixed/sub3_largebox_003_mj.npz          left     231 |   0.0/ 10.5  |   10.0/  6.9   |  0.26/ 0.42  |   -0.0/  3.6   |            3 |     1.1 | 0 td
+orig_fixed/sub3_largebox_003_mj.npz          right    269 |   0.0/ 14.7  |   13.8/  5.5   |  0.15/ 0.25  |   -0.0/  1.9   |            2 |     7.5 | 1 td, tilt max 27.6, edge 1, vz last -0.25
+                                             root acc max 4.3 m/s2 (p99 6.9)
+      right td frame  129: apex   3.0 cm, toe_up  -25.7, roll   -9.4, tilt  27.6 deg (toe+left edge), spread  85.2 mm, vz last -0.25 (band -0.12) m/s, stops after 14 frames
+cap22_fixed/sub3_largebox_003_mj.npz         left     231 |   0.0/ 10.5  |   10.0/  5.2   |  0.24/ 0.42  |   -0.0/  3.7   |            3 |     1.4 | 0 td
+cap22_fixed/sub3_largebox_003_mj.npz         right    269 |   0.0/ 14.7  |   13.8/  5.5   |  0.15/ 0.26  |   -0.0/  1.9   |            2 |     7.5 | 1 td, tilt max 27.6, edge 1, vz last -0.25
+                                             root acc max 4.2 m/s2 (p99 6.9)
+      right td frame  129: apex   3.0 cm, toe_up  -25.7, roll   -9.4, tilt  27.6 deg (toe+left edge), spread  85.2 mm, vz last -0.25 (band -0.12) m/s, stops after 14 frames
+lean_cap35/sub3_largebox_003_mj.npz          left     235 |   5.0/ 19.1  |   20.5/ 16.1   |  0.86/ 1.27  |  -21.4/  0.2   |           23 |    19.3 | 0 td
+lean_cap35/sub3_largebox_003_mj.npz          right    270 |   7.4/ 15.8  |   20.1/ 12.7   |  1.22/ 1.49  |  -20.7/ -0.3   |           19 |    15.3 | 1 td, tilt max 35.0, edge 1, vz last -0.64
+                                             root acc max 18.0 m/s2 (p99 13.8)
+      right td frame  128: apex   3.0 cm, toe_up  -33.6, roll   -8.6, tilt  35.0 deg (toe+left edge), spread 106.2 mm, vz last -0.64 (band -0.12) m/s, stops after 15 frames
+cap35_fixed/sub3_largebox_003_mj.npz         left     231 |   0.0/ 10.5  |    9.8/  7.0   |  0.26/ 0.42  |   -0.0/  3.4   |            3 |     1.4 | 0 td
+cap35_fixed/sub3_largebox_003_mj.npz         right    269 |   0.0/ 14.7  |   13.8/  5.5   |  0.15/ 0.25  |   -0.0/  1.9   |            2 |     7.5 | 1 td, tilt max 27.6, edge 1, vz last -0.25
+                                             root acc max 4.2 m/s2 (p99 6.9)
+      right td frame  129: apex   3.0 cm, toe_up  -25.7, roll   -9.4, tilt  27.6 deg (toe+left edge), spread  85.2 mm, vz last -0.25 (band -0.12) m/s, stops after 14 frames
+cap35_fixed/sub3_largebox_003_mj.npz         left     231 |   0.0/ 10.5  |    9.8/  7.0   |  0.26/ 0.42  |   -0.0/  3.2   |            3 |     1.4 | 0 td
+cap35_fixed/sub3_largebox_003_mj.npz         right    269 |   0.0/ 14.7  |   13.8/  5.5   |  0.15/ 0.25  |   -0.0/  1.9   |            2 |     7.5 | 1 td, tilt max 27.6, edge 1, vz last -0.25
+                                             root acc max 4.2 m/s2 (p99 6.9)
+      right td frame  129: apex   3.0 cm, toe_up  -25.7, roll   -9.4, tilt  27.6 deg (toe+left edge), spread  85.2 mm, vz last -0.25 (band -0.12) m/s, stops after 14 frames
+exit 0

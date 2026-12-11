@@ -1,0 +1,26 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/check_reference_rules.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --urdf src/holosoma/holosoma/data/robots/x2/x2_ultra_29dof.urdf src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz --json validation/results/x2_reference_rules/dance1/check.json
+== validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz
+   against src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz  (400 frames, 50 Hz)
+  joint-limit violations (joint-frames) / largest excess deg              0 / 0.000 ->              0 / 0.000
+  left ankle pitch / roll: closest to a limit (deg)                    15.79 / 0.00 ->           13.39 / 0.08
+  left ankle pitch / roll: frames on a limit (< 0.1 deg)                    0 / 153 ->                  0 / 1
+  right ankle pitch / roll: closest to a limit (deg)                   13.52 / 0.00 ->           17.22 / 3.67
+  right ankle pitch / roll: frames on a limit (< 0.1 deg)                    0 / 21 ->                  0 / 0
+  joint speed / URDF limit: largest share (joint)            0.88 (right_shoulder_pitch) -> 0.88 (right_shoulder_pitch)
+  frames with a joint over its speed limit                                        0 ->                      0
+  body arrays vs FK(joint_pos, joint_vel): pos m / quat           6.4e-16 / 0.0e+00 ->      6.4e-16 / 1.4e-17
+     lin vel m/s / ang vel rad/s                                  3.5e-03 / 0.0e+00 ->      3.5e-03 / 4.4e-16
+  joint_vel vs finite differences of joint_pos                              3.9e-05 ->                3.9e-05
+  deepest sole point mm / frames below the floor / below -5 mm      -25.5 / 400 / 219 ->          -0.00 / 0 / 0
+  root single-frame acceleration max m/s2 (x / y / z)             15.3 / 14.1 / 6.8 ->        3.9 / 7.9 / 5.2
+     of the smooth motion (SG11) / on top of it                          6.9 / 15.0 ->              6.2 / 2.3
+  static CoM margin to the support, min / median cm                      -4.9 / 5.5 ->              1.1 / 5.7
+     frames outside / frames with a support                                45 / 400 ->                0 / 400
+     both feet down: frames outside / frames, min cm                 45 / 400, -4.9 ->           0 / 400, 1.1
+  leg-leg clearance min mm (frame)                                         38.9 (0) ->               38.1 (0)
+      frames where the legs are closer than in the input and closer than 4 mm: 0
+  largest change per joint (deg): left_ankle_roll 22.9, right_ankle_roll 19.0, right_knee 16.2, left_hip_yaw 14.5, left_knee 14.3, right_ankle_pitch 11.8, left_ankle_pitch 9.4, left_hip_pitch 9.3, right_hip_yaw 8.2, right_hip_pitch 7.7, left_hip_roll 5.0, right_hip_roll 2.8, left_shoulder_pitch 0.2, right_shoulder_roll 0.1, left_shoulder_roll 0.1, right_shoulder_pitch 0.1
+  root: position change max 26.2 mm (x / y / z 2.7 / 2.8 / 26.2; down 26.2, up 0.5), orientation change max 0.00 deg
+  touchdowns (measure_reference_feet): frame, tilt deg (toe_up / roll), edge, ankle pitch / roll deg, descent last frame (mean 0.5-5 cm) m/s, frames to stop
+  schema (keys, shapes, dtypes, fps, names) unchanged: OK; every joint inside its range in every frame: OK; joint speeds within the URDF limits (or within 1 % of the input's own peak): OK; body arrays consistent with forward kinematics (pos, quat 1e-6; velocities no further off than the input's + 1e-6): OK; no sole point below the floor (0.05 mm): OK; leg-leg clearance no worse than the input (or >= 4 mm): OK
+[exit 0]

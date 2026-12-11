@@ -1,0 +1,121 @@
+{
+ "npz": "/home/cai/holosoma/validation/results/x2_loco/fast_sac_eval/extended/model_0050000_push_set.npz",
+ "out": "/home/cai/holosoma/validation/results/x2_loco/fast_sac_eval/extended/x2_fastsac_50k_push_recovery.mp4",
+ "frames": 637,
+ "fps": 50,
+ "push_mode": "set",
+ "panels": [
+  {
+   "group": "walk_vx0.5_push0.5",
+   "env": 44,
+   "push_step": 227,
+   "push_vec": [
+    -0.09036289900541306,
+    0.4917667508125305
+   ],
+   "dir_deg_yaw_frame": 98.64067840576172,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 1.04,
+   "support": "L"
+  },
+  {
+   "group": "walk_vx0.5_push1",
+   "env": 74,
+   "push_step": 228,
+   "push_vec": [
+    0.005831220652908087,
+    -0.999983012676239
+   ],
+   "dir_deg_yaw_frame": -85.28062438964844,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 1.18,
+   "support": "L"
+  },
+  {
+   "group": "walk_vx0.5_push1.5",
+   "env": 107,
+   "push_step": 800,
+   "push_vec": [
+    1.015209674835205,
+    -1.1042416095733643
+   ],
+   "dir_deg_yaw_frame": -84.47838592529297,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 1.42,
+   "support": "R"
+  },
+  {
+   "group": "walk_vx0.5_push2",
+   "env": 142,
+   "push_step": 431,
+   "push_vec": [
+    -1.1138315200805664,
+    -1.6611380577087402
+   ],
+   "dir_deg_yaw_frame": -110.93431854248047,
+   "fell": true,
+   "t_fall_s": 0.4,
+   "recovery_s": null,
+   "support": "L"
+  },
+  {
+   "group": "stand_push0.5",
+   "env": 209,
+   "push_step": 408,
+   "push_vec": [
+    -0.2154267579317093,
+    -0.45121094584465027
+   ],
+   "dir_deg_yaw_frame": -134.71182250976562,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 0.78,
+   "support": "both"
+  },
+  {
+   "group": "stand_push1",
+   "env": 229,
+   "push_step": 212,
+   "push_vec": [
+    -0.7040266394615173,
+    -0.7101735472679138
+   ],
+   "dir_deg_yaw_frame": -134.44654846191406,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 1.08,
+   "support": "both"
+  },
+  {
+   "group": "stand_push1.5",
+   "env": 268,
+   "push_step": 433,
+   "push_vec": [
+    0.4115937352180481,
+    1.44242525100708
+   ],
+   "dir_deg_yaw_frame": 102.16731262207031,
+   "fell": false,
+   "t_fall_s": null,
+   "recovery_s": 1.24,
+   "support": "both"
+  },
+  {
+   "group": "stand_push2",
+   "env": 291,
+   "push_step": 805,
+   "push_vec": [
+    -1.5362368822097778,
+    -1.2806155681610107
+   ],
+   "dir_deg_yaw_frame": -105.76692199707031,
+   "fell": true,
+   "t_fall_s": 0.44,
+   "recovery_s": null,
+   "support": "both"
+  }
+ ]
+}

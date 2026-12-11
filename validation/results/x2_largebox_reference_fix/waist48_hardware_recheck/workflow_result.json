@@ -1,0 +1,418 @@
+{
+  "summary": "Re-examine whether the X2 Ultra waist can really deliver ~48 Nm (mechanism, motor specs, duty), and specify a G1-matched X2 largebox environment",
+  "agentCount": 4,
+  "logs": [],
+  "result": {
+    "judge": {
+      "verdict_48nm": "plausible",
+      "confidence": "중간, 약 60%. 근거별로 나누면 다음과 같아요. (1) 플래그십 허리 pitch/roll이 24 N·m급 모터 2개가 병렬 링크로 구동하는 구조일 가능성: 약 80%(메시와 README 문구는 직접 확인, 구조 해석은 추론). (2) 플래그십 펌웨어/HAL이 관절 토크를 48까지 실제로 통과시킬 가능성: 약 60%(AgiBot 공식 파일 3곳이 ±48, 다만 GR00T-X2는 로그 없이 '24에서 포화'라고 보고). (3) 40~48 N·m를 약 2초씩 반복해도 피크·열 여유가 있을 가능성: 약 50~60%(모터당 피크의 83~100%라 경계). G1 매칭 수준(평소 약 32, 최대 약 38 N·m, 모터당 피크의 67~80%)으로 범위를 좁히면 전체 가능성은 약 65~70%예요. X2 Ultra -N이면 AgiBot 공식 값이 36이라서 40 N·m 이상은 스펙 밖이에요.",
+      "reasoning": "직접 다시 확인한 증거 4가지\n\n[1] AgiBot 공식 값 48 (확인함)\n- x2_ultra.urdf v1.3.0: waist_pitch ±0.314 / effort 48 / vel 13.088, waist_roll ±0.488 / 48. 첫 커밋 77f43eb(2026-07-29)부터 48이었어요.\n- AimDK model_info_x2.xml: actuatorfrcrange ±48.\n- AimDK 예제 x2_rl_deploy의 MuJoCo 모델 x2.xml: motor ctrlrange ±48. 이 사본은 chifongip/aimdk 미러에서 받은 것이에요.\n\n[2] README 문구가 바뀐 이력 (GitHub raw에서 확인함)\n- 첫 커밋 77f43eb의 X2_URDF-v1.4.0/README.md는 waist_pitch/roll을 \"Peak torque upgraded from 24 N·m to 36 N·m\" 그룹에 넣었어요. 같은 그룹이 ankle roll, shoulder yaw, elbow, wrist yaw예요.\n- 60c5de5(2026-09-08)에서 이 두 관절만 빼서 \"drive configuration updated from 48 N·m to 36 N·m\"로 고쳤어요.\n- 해석: AgiBot 스스로 플래그십 허리 모터는 24 N·m 피크급이고 관절 값은 48이라고 말하는 셈이에요. 48은 한 모터의 피크로는 설명되지 않아요.\n- 아무 보고서에도 없던 증거라 새로 찾은 것이에요.\n\n[3] 메시 (공식 v1.3.0 STL을 trimesh로 독립 스캔함)\n- torso_plus_link에 watertight 144면 원통 2개가 있어요. Ø56.0×60.0 mm, 축은 x, 위치는 (0.0128, ±0.038, 0.058) m, 부피비 0.996이에요.\n- 이 원통은 shoulder yaw/elbow(24 N·m PF52) 모터 자리와 같은 형상이에요. 다른 모든 모터 자리는 자기 관절 축과 같은 축에 있는데, 이 두 개는 pitch(y)·roll(x, y=0) 어느 축과도 같은 축이 아니에요.\n- 허리 pitch와 roll 관절은 같은 원점을 쓰는 U-joint예요. 교차 부품 waist_pitch_link는 0.392 kg, 크기 57×67×30 mm이고 Ø19.5 베어링 링 3개만 있어요. 직렬 직결 모터가 들어갈 자리가 없어요.\n- 결론(추론): 좌우 대칭 모터 2개 + 링크 구조예요. G1 허리나 G1 발목 같은 병렬/차동 구동이고, 순수 pitch는 2×24 = 48(레버비 1 가정)이에요.\n- 반대 증거: 2025-03 28자유도 시제품의 '병렬 구조 없음' 보도. 다만 이 시제품에는 허리 pitch/roll이 없었을 가능성이 커서 약한 증거예요.\n\n[4] 레포 G1 비교 (확인함)\n- G1 waist roll/pitch: effort 50 = 2×25, kp 28.501 = 2*STIFFNESS_5020, kd 2*DAMPING_5020, armature 0.00722 = 2×5020 값. 즉 2모터 병렬 허리를 직렬 관절에 2배 값으로 모델링해요.\n- 같은 규칙을 X2에 적용하면 effort 48, armature 약 0.0063이에요.\n- 자기충돌: robot.py:545의 False는 기본값일 뿐이에요. G1 WBT 프리셋(episode_data 포함, g1/experiment.py:373)은 모두 enable_self_collisions=True예요. 'G1은 자기충돌 off'라는 전제와 README thighsx 메모는 틀렸어요(envdiff가 맞음).\n- 허리 위 질량: G1 14.86 kg, X2 20.13 kg으로 직접 계산했어요(비 1.35). envdiff의 역동역학 부하비 1.29와 맞아요.\n\n48을 깎는 증거\n- GR00T-X2 TRAINING_NOTES: 32~36 N·m로 학습한 정책이 \"a waist the robot holds at 24 N m\"에서 pitch 약 6°에 포화됐다고 해요. 로그는 없어요.\n- 그쪽 부팅 로그 메모상 허리 모터는 PFP-59-60(피크 36)이고 손목은 PFP-41-50(6 N·m)이에요. -N 변경 목록과 같아서 -N 하드웨어로 보여요.\n- 그들의 \"48은 모터 피크 36을 넘는 가짜 토크\"라는 논리는 관절당 모터 1개를 전제로 해요. 메시 구조와 맞지 않아요.\n- 실측 ≤약 23 N·m은 8/23 이후 24로 학습한 정책이라 상한의 증거로는 약해요.\n- -N의 '36'은 같은 2모터 배치라면 72가 자연스러운데도 36이라서 AgiBot 수치가 규약값이라는 점은 남아요.\n- 펌웨어 클램프와 열(연속 정격, 피크 허용 시간)은 공개 자료가 없어요. motor 보고서의 열 모델은 일반 가정이에요.\n\nG1 매칭 관점 (envdiff 수치 재확인)\n- G1의 허리 상한은 effort가 아니라 PD 포락선이에요. 28.5×(0.52+0.52) = 29.6 N·m이고 최대 정적 부하 32.0의 0.925배예요.\n- X2 kp 40 고정에서 같은 비율이 되려면 b = 1.29×29.64/40 − 0.314 = 0.64예요. 스톱에서 38.2 N·m, 소프트 리밋에서 36.9 N·m이고 최대 부하 41.4의 0.92배예요.\n- waist48의 b = 0.886(48 N·m)은 G1보다 상대적으로 약 25% 강했어요. 기울기 52~63° vs 45~52°, full run 28% vs 8%와 일치해요.\n- 그래서 G1 매칭에 필요한 것은 '48 N·m 상시'가 아니라 '최대 약 38 N·m(kp×1.1 랜덤화 시 42) + effort 여유'예요.\n- 2×24 가정이면 모터당 16~19 N·m(피크의 67~80%)로, G1의 55%보다는 여전히 세게 써요. 이는 X2가 상대적으로 무거워서 생기는 하드웨어 고유 차이예요.\n- 시뮬레이션의 ±48 박스는 차동 제약 |τp|+|τr| ≤ 48보다 낙관적이에요. G1의 50/50 박스도 같은 방식이라 'G1과 같은 규칙'이기는 해요.\n- 추가로 발견한 G1 비매칭 항목(별건): 레포 X2 wrist pitch/roll effort 2.2 N·m은 'estimated'인데 공식 v1.3.0 URDF는 4.8이에요. envdiff가 본 손목 포화율 62~68% vs G1 18~20%와 관련 있을 수 있어요.",
+      "what_must_be_true": [
+        "로봇이 플래그십 'X2 Ultra'(URDF v1.3.0, 허리 drive configuration 48)여야 해요. 'X2 Ultra -N'(v1.4.0)이면 AgiBot 공식 값이 36이라서 40 N·m 이상은 스펙 밖이에요. G1 매칭 피크 38 N·m도 약 5% 넘어요.",
+        "허리 pitch/roll이 24 N·m급 모터 2개(Ø56×60 자리 두 개, 몸통 안 y=±0.038)가 병렬 링크로 함께 구동하는 구조여서 순수 pitch에서 약 2×24 = 48(레버비 약 1)이 나와야 해요. 메시와 README 문구는 이 해석을 지지하지만 크랭크·로드가 메시에 없어서 레버비는 미확인이에요.",
+        "AgiBot HAL/MC/드라이브 펌웨어가 관절 토크(JointCommand effort와 PD 결과)를 24에서 자르지 않고 48(최소 약 42)까지 통과시켜야 해요. GR00T-X2의 '24에서 포화' 보고(로그 없음, -N 추정)가 반대 신호예요.",
+        "모터당 피크 근처 토크를 1~2초, 6.5초 클립당 두 번 내도 I²t·코일 과열 보호(FASM 'waist first-level over-temperature')가 걸리지 않아야 해요. G1 매칭(모터당 16~19 N·m)이면 여유가 크고, waist48(19~24 N·m)이면 경계예요.",
+        "스툽 중 동시에 걸리는 롤 토크가 작아야 해요. 차동 구조의 실제 제약은 |τp|+|τr| ≤ 48인데 시뮬레이션은 G1처럼 축별 박스(±48)라서 낙관적이에요. waist48 정책은 스툽 스텝의 35%에서 이 제약을 넘었어요.",
+        "실기 배포 스택이 관절 범위(±0.314)를 넘는 PD 목표(±0.64)를 받아들이거나, 같은 토크를 JointCommand.effort 피드포워드로 보낼 수 있어야 해요. 목표가 범위로 잘리면 실기 허리는 약 25 N·m에서 막혀요."
+      ],
+      "how_to_confirm_on_hardware": [
+        "0단계, 모델 판별(움직임 없음, 5분): AimDK 문서상 X2 Ultra는 머리 yaw만 능동이고 X2 Ultra(new version, -N)는 머리 pitch도 능동이에요. 머리 pitch가 움직이면 -N이에요. 명판, 질량(약 41 kg vs 약 45 kg), 로봇 PC의 URDF·모델 파일에서 waist_pitch effort가 48인지 36인지, 손목 pitch/roll 한계가 4.8인지 6인지로도 교차 확인할 수 있어요.",
+        "1단계, 설정 확인(움직임 없음): 로봇 PC2의 HAL/MC 설정과 URDF에서 허리 토크 클램프 값(24/36/48)과 위치 명령 클램프(관절 범위로 자르는지)를 찾아요. EtherCAT 부팅 로그의 허리 motor_type도 기록해요.",
+        "2단계, AgiBot 문의(메일 1통): 허리 pitch/roll이 PF52 두 개의 병렬 링크 구조인지, 관절 공간 피크 토크와 허용 지속시간, 연속 토크, 관절 제어 모드에서 허리 토크 클램프 값을 물어봐요.",
+        "3단계, 고정대 등척 시험(안전, 약 30분): 골반을 스탠드나 갠트리에 고정해요. 상체 위쪽에서 로봇 앞쪽 고정점으로 스트랩을 걸고 로드셀(또는 디지털 저울)을 달아요. 허리가 상체를 뒤로 당기면 스트랩이 팽팽해지는 방향이고, 레버 길이를 기록해요. waist yaw/roll은 0으로 두고 joint control 모드에서 waist pitch kp를 낮게(0~10) 둬요. effort 피드포워드를 12, 24, 30, 36, 40, 44, 48 N·m 순서로 각각 2초 유지하고 사이에 30초 쉬어요. JointState effort·position·error_code, FASM 코드, 모터 온도, 로드셀 힘×레버를 기록해요. 비상정지 담당자를 두고 오류나 과열 경고가 나면 즉시 중단해요.",
+        "판정: JointState effort나 측정 토크가 24(또는 36)에서 평평하게 잘리면 펌웨어 상한이 있는 것이라 48은 쓰면 안 돼요. 40 N·m를 2초 동안 오류·감쇄 없이 내고 측정 토크가 명령을 따라가면 48 채택 근거가 생겨요.",
+        "4단계(선택): 같은 고정 자세에서 pitch 30 N·m + roll ±10 N·m를 함께 줘서 차동 결합(한쪽 모터 포화)을 확인해요. 실제 스툽 프로파일(약 38 N·m 2초, 4.5초 휴식)을 3~5회 반복하며 온도 상승을 봐요. 이 단계 전에는 학습된 정책을 실기에 바로 올리지 않아요."
+      ],
+      "recommended_g1_matched_config": "추천 설정은 'G1 매칭' 파일럿이에요(envdiff 초안, tyro 파싱 검증됨, 레포는 수정하지 않음).\n- 레퍼런스: validation/results/x2_largebox_reference_fix/feetcom/orig_fixed. 원래 깊이이고, 발을 평평하게 고정하고 CoM을 발 안쪽으로 옮긴 버전이에요.\n- 허리 effort: waist pitch/roll 48. AgiBot 플래그십 값이고 G1의 2×모터 규칙과 같아요. 여기서는 '여유분' 역할만 해요.\n- FastSAC waist-pitch 목표 범위: action_bound_override ±0.64 rad(BOUND_MODE=g1, LOAD_RATIO 1.29). 허리 상한이 스톱에서 38.2 N·m, 소프트 리밋에서 36.9 N·m라서 G1의 29.6 N·m×1.29와 같아요. 물리 스톱 ±0.314, limit penalty, 종료조건은 그대로예요.\n- kp/kd 40/5는 고정이에요(사용자 결정).\n- 손-바닥 패널티는 없어요. G1처럼 undesired_contacts는 -0.5이고 wrist_roll_link는 면제예요.\n- 그 밖에 strict termination(0.5/0.8/0.25), 자기충돌 ON(G1도 ON), 랜덤화 그대로, 10000 iterations, 256 active envs, seed 1이에요.\n- 데이터셋 태그: g1matched_fc_e48_b0.64. 오프라인 학습과 평가에도 같은 effort 리스트와 action_bound_override를 넘겨야 해요. MuJoCo 백엔드는 여전히 24에서 자르니 sim2sim 평가 때 주의해요.\n- -N이 확인되면 대안은 WAIST_E=36 BOUND=0.59예요(스톱에서 36 N·m, G1 상대 상한의 약 0.87배).\n- 손을 바닥에 짚는 해가 나오면 HAND_W=-3.0을 대안으로 쓸 수 있지만, 그러면 G1과 같은 설정이 아니게 돼요.\n- 선택 사항: G1 규칙대로 허리 armature를 2×0.003133 = 0.0063으로 올릴 수 있어요(영향은 작음).\n- 별건: 레포 X2 손목 pitch/roll 2.2 N·m(추정값)이 공식 v1.3.0의 4.8 N·m보다 낮아요. G1 대비 손목 포화가 큰 원인일 수 있어서 따로 확인할 항목이에요.",
+      "pilot_script": "초안: /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/x2_wbt_largebox_g1matched_pilot.sh\n레포에는 아직 넣지 않았어요. 채택하면 /home/cai/holosoma/validation/optional/x2_wbt_largebox_g1matched_pilot.sh로 복사하는 것을 권해요. 스크립트는 ../common.sh를 찾고, 없으면 HOLOSOMA_REPO/validation/common.sh로 대체하기 때문에 스크래치에서도 돌아가요.\n\n실행 순서(레포 루트에서):\n1) 파싱만 확인: SEEDS=1 PARSE_ONLY=1 bash validation/optional/x2_wbt_largebox_g1matched_pilot.sh\n2) 명령만 출력: SEEDS=1 DRY_RUN=1 bash validation/optional/x2_wbt_largebox_g1matched_pilot.sh\n3) 실제 실행: SEEDS=1 bash validation/optional/x2_wbt_largebox_g1matched_pilot.sh\n   - 기본값: WAIST_E=48, BOUND_MODE=g1이라 b=0.64, MOTION=fixed, 손 패널티 없음.\n   - 약 20 GB GPU가 필요해요. 접촉이 많은 다른 작업과 동시에 돌리지 말고, 전체 동시 실행은 3개 이하로 해요.\n   - 결과는 offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_g1matched_fc_e48_b0.64_dataset.h5에 저장돼요.\n\n변형:\n- -N용: WAIST_E=36 BOUND=0.59\n- waist48 재현: BOUND_MODE=effort HAND_W=-3.0",
+      "summary_for_user": "결론부터 말하면, 로봇이 플래그십 X2 Ultra라면 허리 pitch로 40~48 N·m를 2초쯤 내는 건 스펙상 가능성이 있어요(중간 신뢰도, 약 60%). AgiBot 공식 URDF v1.3.0, AimDK SDK 모델 파일, AgiBot 예제 RL 배포용 MuJoCo 모델이 모두 허리 pitch/roll 한계를 48 N·m로 적고 있는 걸 직접 확인했어요. AgiBot README 첫 버전(7/29)은 허리 pitch/roll을 '피크 24→36 N·m' 모터 그룹에 넣었어요. 그런데 9/8에 '구동 구성 48→36 N·m'로 고쳤어요. 모터 하나는 24 N·m급인데 관절 값은 48이라는 뜻이에요. 공식 메시도 다시 스캔해 보니 몸통 안 허리 교차축 위 5.8 cm에 24 N·m급 모터 자리(Ø56×60 mm)가 좌우 대칭으로 두 개 있었어요. pitch·roll 축에 붙은 모터는 없고, 교차 부품은 0.39 kg짜리 베어링뿐이에요. 그래서 G1 허리처럼 모터 두 개가 링크로 pitch를 함께 미는 구조이고 순수 pitch는 2×24 = 48일 가능성이 높아요(추론, 약 80%). 레포의 G1도 모터 2개 허리를 effort 50(2×25)으로 모델링하고 있어서, X2를 48로 두는 게 G1과 같은 규칙이에요. 반대 증거도 있어요. GR00T-X2 팀은 실기 허리가 24 N·m에서 포화됐다고 적었지만 로그가 없고, 그쪽 로봇은 부팅 로그상 -N 모터를 쓴 것으로 보여요. 로봇이 X2 Ultra -N이면 AgiBot 공식 값이 36이라서 40 N·m 이상은 스펙 밖이에요. 펌웨어가 24 이상을 실제로 통과시키는지, 피크를 몇 초 버티는지(열)는 공개 자료로 확인할 수 없었어요. 중요한 점은 waist48 파일럿(목표 범위 ±0.886)이 G1보다 허리를 약 25% 더 세게 쓰는 설정이었다는 거예요(기울기 52~63° vs G1 45~52°). X2 상체가 G1보다 1.29배 무거운 걸 반영해 목표 범위를 ±0.64로 잡으면, 허리 상한이 약 38 N·m(평소 약 32)가 돼서 G1과 같은 상대 강도가 돼요. 보상, 종료조건, 랜덤화, 자기충돌은 이미 G1과 같아요(G1도 자기충돌이 켜져 있는 걸 확인했어요). 추천 파일럿은 effort 48, 목표 범위 ±0.64, 손-바닥 패널티 없음, feetcom/orig_fixed 레퍼런스, 10000 iteration, 256 env, seed 1이에요. 스크립트 초안은 /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/x2_wbt_largebox_g1matched_pilot.sh에 있고 레포에는 아직 넣지 않았어요. 실기 확인은 먼저 모델부터 판별하면 돼요(머리 pitch가 움직이면 -N이에요). 그다음 로봇 PC 설정에서 허리 한계가 48인지 확인해요. 마지막으로 골반을 고정하고 몸통을 앞쪽 고정점에 스트랩과 저울로 묶은 뒤, 허리 토크를 24→30→36→40 N·m로 2초씩 올리며 측정값, 온도, 오류코드를 보면 돼요. 측정 토크가 24에서 평평하게 잘리면 48은 쓰면 안 되고, 40 N·m를 2초 동안 오류 없이 내면 48을 채택할 근거가 생겨요."
+    },
+    "reports": [
+      {
+        "key": "mechanism",
+        "report": {
+          "key_answer": "Most likely answer (about 70% confidence): the X2 Ultra flagship (URDF v1.3.0) does not have one motor per axis. Its waist pitch and roll are driven together by TWO motors of the 24 Nm class through a parallel 2-rod linkage. This is the same architecture as the G1 waist (Unitree's WaistA/WaistB motors, with a parallel \"AB\" control mode).\n\nWhat this means for torque:\n- AgiBot's URDF value of 48 Nm is 2 x 24 Nm: both motors at their peak torque pushing the same way, which is pure pitch. It is a peak value, not a continuous one.\n- It is a coupled limit, not a box. In the form |tau_p|/k_p + |tau_r|/k_r <= 48, any roll torque used at the same time takes away from pitch.\n- The geometry suggests pitch is the stronger axis. The rod pivots sit about 3-5 cm behind the U-joint but only 2.7 cm to the side. The joint ranges (pitch +/-18 deg, roll +/-28 deg) fit a common rod stroke. So roll strength is probably about 0.55-0.65 of pitch.\n- For the largebox stoop, which is almost pure pitch, roughly 40-48 Nm is mechanically available. That covers the waist48 pilot's ceiling of 39-42 Nm. The exact pure-pitch peak cannot be computed from public data, because the cranks and rods are not in the meshes; 48 rests on AgiBot's own number, with a plausible range of about 40-60.\n- The repo's current 24 Nm is the peak of a single motor. It is only correct if the waist has one motor per axis.\n\nMatching G1: the repo already models G1's two-motor waist as serial joints with 2x the single-motor values (effort 50 = 2 x 25, kp/kd = 2x the 5020 motor, armature 2x). The same convention applied to X2 gives effort 48 and armature about 2 x 0.003133 = 0.0063 at unit ratio. So 48 is the setting consistent with G1; 24 makes X2 weaker than the G1 convention would.\n\nThe decisive evidence is in the official v1.3.0 meshes:\n- AgiBot marks motors with low-poly placeholder cylinders. The 120 Nm motors are Ø96.5x48.5 mm, and the 24 Nm shoulder-yaw and elbow motors are Ø56x60 mm.\n- The torso holds a symmetric pair of those Ø56x60 placeholders at y=+/-0.038, 5.8 cm above the waist cross, with both axes along x. Neither is coaxial with the pitch or roll axis.\n- The cross (0.39 kg) holds only bearings. The waist_yaw_link has two symmetric pivot bosses at y=+/-0.027, behind and slightly above the U-joint, which look like the rod-end mounts.\n- Supporting this: the vendor motor sheet lists PF52 (24 Nm) for both waist joints; the FASM fault codes show exactly 3 waist motors; and 48 is the only URDF effort that is not a single motor's catalog value.\n\nEvidence against:\n- Launch coverage of the 28-DoF prototype in March 2025 said it used no parallel structure at all.\n- AgiBot's fault table names the waist motors \"yaw/pitch/roll\". By contrast, it calls the wrist's two motors \"pitch motors 1/2\".\n- For the X2 Ultra -N, AgiBot lists 36 Nm, which is one motor's peak (two would give 72). AgiBot's effort numbers are therefore conventions, not measured joint capacity.\n\nWhat is still not verified:\n- Whether the real controller passes more than 24 Nm on the waist. GR00T-X2's real data, apparently from an -N robot, never exceeded about 23 Nm.\n- The continuous (thermal) rating. The pilot needs about 17-21 Nm per motor for 1-2 s, twice per 6.5 s clip.\n\nThe X2 ankle is different: one motor per axis. The roll motor is coaxial inside ankle_pitch_link, and the pitch motor sits in the shank (an Ø82 mm ring about 11 cm above the ankle). The URDF gives each its single-motor peak (36 / 24).",
+          "findings": [
+            {
+              "claim": "The official X2 Ultra flagship URDF v1.3.0 gives waist pitch and waist roll an effort of 48 each (velocity 13.088). Every other joint's effort is a single-motor catalog value (120 / 36 / 24 / 4.8 / 2.6 / 0.6); 48 is the only exception.",
+              "evidence": "Joint table parsed from x2_ultra.urdf. Ankle pitch is 36, ankle roll 24, shoulder pitch/roll 36, shoulder yaw / elbow / wrist yaw 24, hip / knee / waist yaw 120.",
+              "source": "https://github.com/AgibotTech/agibot_x2_urdf (X2_URDF-v1.3.0/x2_ultra.urdf); local copy /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/waist48/official/agibot_x2_urdf/X2_URDF-v1.3.0/x2_ultra.urdf",
+              "verified": true
+            },
+            {
+              "claim": "AgiBot describes the waist value as a 'drive configuration' (驱动配置), 48 -> 36 N·m on X2 Ultra -N. It lists this separately from the motor 'peak torque' upgrades (24 -> 36 and 36 -> 60). The v1.4.0 (-N) URDF gives waist pitch/roll 36, with velocity 14.6608, the same as the -N 36 Nm motor class.",
+              "evidence": "X2_URDF-v1.4.0/README.md and README_CN.md changelog (commit 60c5de5). The v1.4.0 X2-Ultra.urdf joint table shows waist 36 / 14.6608, elbow 36 / 14.6608, ankle pitch 60 / 13.6136.",
+              "source": "https://github.com/AgibotTech/agibot_x2_urdf/blob/main/X2_URDF-v1.4.0/README.md; local /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/waist48/official/agibot_x2_urdf/hist/60c5de582c523cd188f563819e62d34cfdc3d2d0/",
+              "verified": true
+            },
+            {
+              "claim": "The official meshes mark motors with low-poly watertight placeholder cylinders. Ø96.5x48.5 mm (152 faces) is the 120 Nm motor: in the pelvis for hip pitch, hip_pitch_link, hip_roll_link, and waist_yaw_link for waist yaw. Ø56x60 mm (144 faces) is the small motor: in shoulder_roll_link and shoulder_yaw_link for shoulder yaw and elbow, which are 24 Nm / PF52 on the flagship.",
+              "evidence": "A scan of all v1.3.0 meshes for watertight cylinder components found exactly these sizes. Volume / ideal cylinder = 0.977-0.995.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/mechanism/out/placeholders_v13.txt (script scripts/placeholders.py); meshes = official v1.3.0 copy at .../waist48/official/indep/islamammar78_agibot_x2_ground_recovery/agibot_x2_urdf/X2_URDF-v1.3.0/meshes (md5 matches official meshes13)",
+              "verified": true
+            },
+            {
+              "claim": "torso_plus_link contains a symmetric pair of the same Ø56x60 small-motor placeholder at (x=0.0128, y=+/-0.038, z=+0.058 m relative to the waist U-joint centre), with both axes along x. Neither is coaxial with the pitch axis (y) or the roll axis (x through y=0). The v1.4.0 torso_link (-N) has the identical pair.",
+              "evidence": "Placeholder scan: torso_plus_link has two cylinders with D=56.0, L=60.0, axis x, at the coordinates above. The v1.4.0 torso_link and torso_lite_link show the same.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/mechanism/out/placeholders_v13.txt and placeholders_v14.txt",
+              "verified": true
+            },
+            {
+              "claim": "The waist cross (waist_pitch_link, 0.392 kg) holds only bearings: two along y at y=+/-0.0275 and one roll bearing along x at the front (x=+0.0355), plus caps. It has no motor and no lever. The waist_yaw_link carries a rear tower with two symmetric pivot bosses: bores along x at y=+/-0.026-0.027, z about 8 mm above the cross centre, spanning x=-0.045 to -0.015. These look like rod-end mounts for two rods coming down from the torso motors, which makes a 2-RSS parallel drive across the U-joint.",
+              "evidence": "Component and bore analysis, plus rendered sections (x-plane sections show the bosses at x=-0.045 to -0.015 behind the motor rear faces at x=-0.017). The geometry is measured. Reading the bosses as rod-end pivots is inference, because the cranks and rods are not in the meshes.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/mechanism/out/sections_x_v13.png, out/rear_v13.png; scripts/comps.py, render_rear.py, sections_x.py; earlier holes.py output",
+              "verified": false
+            },
+            {
+              "claim": "The joint ranges fit a stroke-limited 2-rod linkage in which pitch is the stronger axis. Pitch is +/-0.314 rad with a pivot about 0.04-0.05 m behind the U-joint; roll is +/-0.488 rad with a pivot 0.027 m to the side. Both give a rod stroke of about 13-15 mm. The implied k_roll/k_pitch is about 0.55-0.65, so the URDF's 48 for roll is probably optimistic.",
+              "evidence": "Computed from the measured pivot positions and the URDF joint limits. The crank radius is unknown.",
+              "source": "inference from the mesh geometry above and x2_ultra.urdf limits",
+              "verified": false
+            },
+            {
+              "claim": "Vendor motor sheet relayed by GR00T-X2: waist_pitch and waist_roll are each PF52, 24 Nm (armature 3.13e-3), the same motor as ankle roll, shoulder yaw, elbow and wrist yaw. Waist yaw is PF90, 120 Nm.",
+              "evidence": "gear_sonic/config/robot_plant/x2_ultra_vendor_20260823.yaml, armature and effort blocks.",
+              "source": "meetsitaram/GR00T-WholeBodyControl-X2 @29066c7; local /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/waist48/sonic/repo/gear_sonic/config/robot_plant/x2_ultra_vendor_20260823.yaml",
+              "verified": true
+            },
+            {
+              "claim": "The AimDK FASM fault table lists exactly 3 waist motor codes (0x0061-0x0063, 'waist yaw/pitch/roll', zh: 腰部偏摆/俯仰/翻滚). So exactly two motors serve pitch and roll, which rules out two motors per axis. However, the wrist's two motors are named 'arm pitch motors 1/2' (左臂俯仰电机1/2), while the waist motors are named by joint. That naming is mild evidence against a parallel waist, or just inconsistent naming. G1 also names its parallel waist motors WaistRoll/WaistPitch as aliases of WaistA/WaistB.",
+              "evidence": "FASM 'Joint Segment Values' table, en and zh-cn.",
+              "source": "https://x2-aimdk.agibot.com/en/latest/Interface/FASM/diag_codes.html ; https://x2-aimdk.agibot.com/zh-cn/latest/Interface/FASM/diag_codes.html",
+              "verified": true
+            },
+            {
+              "claim": "Counter-evidence: launch coverage in March 2025 said the 28-DoF X2 prototype used no parallel structure (没有使用任何一个并联结构) and that every DoF is independently driven. The commercial X2 Ultra is a different configuration (30 active DoF, 3-DoF waist), so it is unverified whether this applies to its waist.",
+              "evidence": "每日经济新闻 2025-03-11; 差评 via pedaily and Tencent Cloud, 2025-03-12; ai-bot.cn product page.",
+              "source": "https://www.nbd.com.cn/articles/2025-03-11/3784033.html ; https://news.pedaily.cn/202503/547056.shtml ; https://cloud.tencent.com/developer/news/2296094 ; https://ai-bot.cn/products-x2/",
+              "verified": true
+            },
+            {
+              "claim": "The X2 ankle has one motor per axis and is not a 2-motor parallel drive. ankle_pitch_link is essentially a Ø~64-69 mm motor housing coaxial with the roll axis (the roll motor). The shank holds an Ø82 mm ring with its axis along y, about 11 cm above the ankle, which is likely the pitch motor driving through a single linkage. The URDF gives each joint its single-motor peak (36 PF70 / 24 PF52). AgiBot's URDF otherwise uses motor peak with an assumed ratio of 1.",
+              "evidence": "Component analysis of the ankle meshes and a circle fit in the shank (r=0.041 m, centre x=-0.01, z=-0.114 in the knee frame). The coaxial roll motor is measured. The shank ring being the pitch motor is inference.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/mechanism/out/ankle_v13.png; scripts/ankle.py, shank_ring.py, comps.py",
+              "verified": false
+            },
+            {
+              "claim": "G1 comparison: unitree_sdk2 defines WaistRoll=WaistA=13 and WaistPitch=WaistB=14 (like AnkleA/B), with Mode PR 'Series Control for Pitch/Roll' versus AB 'Parallel Control for A/B Joints'. So the G1 waist roll/pitch is a 2-motor parallel drive. The repo models it as serial joints with doubled single-motor parameters: effort 50 = 2x25, kp 28.5 = 2*STIFFNESS_5020, kd 2*DAMPING_5020, armature 0.00722 = 2x0.00361. The G1 URDF waist roll/pitch effort is 50 with range +/-0.52.",
+              "evidence": "Fetched the SDK example enum; read config_values/robot.py lines 212-265 and 495-516, and g1_29dof.urdf.",
+              "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_sdk2/main/example/g1/low_level/g1_ankle_swing_example.cpp ; /home/cai/holosoma/src/holosoma/holosoma/config_values/robot.py ; /home/cai/holosoma/src/holosoma/holosoma/data/robots/g1/g1_29dof.urdf",
+              "verified": true
+            },
+            {
+              "claim": "GR00T-X2's real robot appears to be X2 Ultra -N hardware, not the flagship. Its EtherCAT boot-log motor types are -N parts: ankle pitch PFP-74-56 peak 60, ankle roll and waist PFP-59-60 peak 36, wrist PFP-41-50 peak 6, and its PC2 model is 'x2_31dof'. Its claims ('48 -> falls forward', 'waist the robot holds at 24 N m', saturation at about 6 deg) therefore concern -N plus their deploy stack. They assumed one motor per joint, and no log is published.",
+              "evidence": "Comments at x2_ultra.py:325-380, walking_recovery.yaml, and TRAINING_NOTES.md:119-127, compared with the -N changelog values.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/waist48/sonic/repo/gear_sonic/envs/manager_env/robots/x2_ultra.py ; .../docs/x2/TRAINING_NOTES.md",
+              "verified": false
+            },
+            {
+              "claim": "Joint-space torque if the waist is parallel: tau_pitch = k_p(tau_A + tau_B) and tau_roll = k_r(tau_A - tau_B), with |tau_A|, |tau_B| <= 24 Nm peak. The feasible region is a diamond: |tau_p|/k_p + |tau_r|/k_r <= 48. AgiBot's 48 implies k_p = 1 nominally. In pure pitch, the waist48 pilot's ceiling of 39-42 Nm (mean about 34 Nm over a 2 s stoop) means each motor carries about 17-21 Nm, i.e. 70-87% of its peak, for 1-2 s, twice per 6.5 s clip. Continuous rating is unknown.",
+              "evidence": "Derived from the mechanism model, the README peak values, and the pilot numbers in validation/results/x2_largebox_reference_fix/README.md.",
+              "source": "inference; /home/cai/holosoma/validation/results/x2_largebox_reference_fix/README.md",
+              "verified": false
+            },
+            {
+              "claim": "No public AgiBot document (spec page, joint-control/HAL page, joint-limit page) states the waist mechanism or a per-joint torque. The official spec gives only 'peak joint torque 120 N·m'. HAL commands are in joint space (waist_yaw/pitch/roll), so any motor-to-joint mapping is internal.",
+              "evidence": "Fetched robot_specifications and joint_control pages; local AimDK files (robot_model.h, model_info_x2.xml with actuatorfrcrange -48 48 for waist pitch/roll).",
+              "source": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html ; https://x2-aimdk.agibot.com/en/latest/Interface/control_mod/joint_control.html ; /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/waist48/official/repos/aimdk_files/model_info_x2.xml",
+              "verified": true
+            }
+          ],
+          "open_questions": [
+            "Crank radius / lever ratios k_p and k_r. The cranks and rods are not in the published meshes, so the true pure-pitch peak (AgiBot says 48; geometry allows roughly 40-60) and the roll/pitch ratio need AgiBot's confirmation or a teardown. The direct question to AgiBot: are waist pitch/roll driven by two PF52 motors through a parallel linkage, and what joint-space peak and continuous torque does the PDU/motion controller allow?",
+            "Does the real X2 firmware, HAL or MC clamp waist joint torque below the mechanical capacity (for example at 24 Nm)? GR00T-X2 saw at most about 23 Nm, on what appears to be -N hardware. A cheap hardware test: a slow, supported forward lean with low kp, reading /aima/hal/joint/waist/state effort; also check the joint limits in the URDF/config on the robot PC.",
+            "Which hardware is the target: flagship 'X2 Ultra' (v1.3.0, 24 Nm motors, 48 per AgiBot) or 'X2 Ultra -N' (v1.4.0, 36 Nm motors in the same two-motor layout, which AgiBot lists as 36 although two motors would give up to 72)?",
+            "Thermal margin: the PF52 continuous rating is unknown. waist48 needs about 17-21 Nm per motor for 1-2 s, twice per 6.5 s clip. The AimDK FASM has waist-specific first-level over-temperature handling (restricts high-load motion).",
+            "Reconcile the counter-evidence: the March-2025 prototype claim of 'no parallel structure', and the FASM naming of the waist motors by joint while the wrist motors are 'pitch motors 1/2'.",
+            "If 48 is adopted to match the G1 convention: also double the waist pitch/roll armature (about 0.0063 at unit ratio, as G1 does with 2x the 5020 value). Optionally replace the box limit with the coupled diamond limit |tau_p| + (k_p/k_r)|tau_r| <= 48. Note that G1's own config also uses a box (50/50), which overstates the combined region in the same way.",
+            "The v1.3.0 waist velocity of 13.088 rad/s (the PF70 value, not PF52's 15.077) is unexplained and does not fit a unit-ratio 2xPF52 linkage."
+          ]
+        }
+      },
+      {
+        "key": "motor",
+        "report": {
+          "key_answer": "결론: 모터 스펙으로는 48 N·m 모터가 없다. 48은 플래그십 X2 Ultra(-N이 아닌 모델)의 waist pitch/roll '구동 구성(驱动配置)' 값일 뿐이다. 단일 모터의 피크는 24 N·m(PF52, AgiBot도 '峰值扭矩 24'라고 씀)이고, -N 모델은 36 N·m(PFP-59-60) 모터에 허리 구성도 36이다. 따라서 실제 X2 허리에서 ~40 N·m를 2초씩 내는 것은 아래 조건이 모두 맞을 때만 가능하다. 가능성은 중간 이하로 본다(플래그십 기준 대략 30~50%, -N은 스펙상 불가).\n\n갖춰야 할 조건:\n(1) 로봇 명판이 'X2 Ultra'(URDF v1.3.0)여야 한다. -N이면 상한이 36이다.\n(2) 허리 pitch를 PF52 두 개가 병렬/차동으로 나눠 맡는 구조여야 한다(48 = 2×24). 이건 미검증이다. 메시에서 본 Ø56 원통 두 개와 '구동 구성'이라는 표현은 이 가설에 맞는다. 반대로 URDF 속도값(13.088)이 24 N·m급(15.077)이 아니라 36 N·m급과 같다는 점, 그리고 출시 당시(28자유도 버전) '병렬 구조 없음' 보도는 이 가설과 어긋난다.\n(3) MC/관절 펌웨어가 24 N·m를 넘는 명령을 실제로 통과시켜야 한다. GR00T-X2의 실기 스택은 사실상 24에서 포화됐다고 기록했고, 실측 토크도 ≤~23이다.\n(4) 차동 구조라면 실제 제약은 |τp|+|τr| ≤ 48(다이아몬드)이다. 그런데 이번 waist48 정책은 stoop 중 롤 토크가 p50 7, p90 18 N·m라서, stoop 스텝의 35%에서 한 모터가 24를 넘는다(stoop당 0.5~0.8 s). 시뮬레이션은 pitch·roll 각각 ±48인 박스로 잡아서 차동 구조보다 낙관적이다.\n(5) 간헐적으로만 써야 한다. 일반적인 열 가정(연속 토크 = 피크/3, 2-노드 모델)에서는 에피소드 1회는 콜드 상태에서 θmax 0.28로 문제없다. 하지만 에피소드를 쉬지 않고 연속 반복하면 약 1.5~2분(스윕 범위 28 s~4 min) 안에 권선 한계에 닿는다. 에피소드 사이에 10 s를 쉬면 약 7~9분, 30 s를 쉬면 30분 이상 버티거나 한계에 닿지 않는다.\n\n질문에 대한 답:\n- (a) 24 N·m 피크 모터 1개: 불가능하다. 24 초과가 1.7~1.9 s 이어지고, 평균 34 N·m는 피크의 1.4배다.\n- (b) 2×24 구조: 순수 pitch만 보면 모터당 p50 18 / p90 23으로 피크 안에 들어간다. 롤까지 더하면 경계선이고, 반복 사용 시 열이 문제다.\n- (c) -N 36 구성: 36 초과 구간 1.0~1.2 s가 잘려서 지금 정책은 그대로 못 옮긴다. 모터 1개 직렬 구조라면 stoop 평균이 피크의 94%이고, 쉬지 않고 반복하면 1분 안에 열 한계에 닿는다.\n\nG1과 비교: 같은 동작에서 G1 teacher는 허리 pitch를 stoop 평균 21.5 N·m(p99 ~30, 상한 50)로 쓴다. 모터당(5020 두 개, 피크 각 25)으로는 피크의 55% 수준이다. waist48은 모터당 피크의 88~94%로, 하드웨어를 G1보다 훨씬 세게 쓴다.\n\n제안: G1에 맞추는 것이 목표라면 G1과 같은 기울기 45~52°를 목표로 잡는 게 낫다. 이 자세의 정적 부하는 ~31 N·m로, 2×24의 약 65%다. 이 경우 피크 초과는 1.5~5%로 줄고, 에피소드 사이 30 s 휴식이면 열적으로 지속 가능하다. 48 같은 40 N·m 정책보다 훨씬 방어 가능하다. 48을 쓴다면 다이아몬드 제약을 시뮬레이션에 넣고, 실기에서는 고정대에 묶은 채 토크 램프 시험(30/36/40 N·m 유지, 코일 온도와 감쇄 기록)을 먼저 해야 한다.\n\n스크래치 결과 파일: /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/motor/duty.txt, /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/motor/thermal.txt, /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/motor/g1_duty.txt, /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/motor/scaled.txt. 스크립트는 같은 폴더의 duty.py, thermal.py, thermal_core.py, g1_torque.py, g1_duty.py, scaled.py다.",
+          "findings": [
+            {
+              "claim": "AgiBot 공식 자료: 플래그십 waist pitch/roll 48 N·m는 '구동 구성(驱动配置)' 값이고, -N에서는 36으로 '조정'됐다. 반면 24 N·m 모터군(ankle roll, shoulder yaw, elbow, wrist yaw)은 '峰值扭矩'(피크) 24→36으로 명시돼 있다.",
+              "evidence": "X2_URDF-v1.4.0/README_CN.md 47행 '峰值扭矩从 24 N·m 升级为 36 N·m', 53행 '腰部 pitch/roll 驱动配置由 48 N·m 调整为 36 N·m'. v1.3.0 URDF의 waist effort는 48, v1.4.0은 36이다.",
+              "source": "https://github.com/AgibotTech/agibot_x2_urdf (commit 60c5de5). 로컬 사본: scratchpad/waist48/official/agibot_x2_urdf",
+              "verified": true
+            },
+            {
+              "claim": "URDF 속도 지문: v1.3.0 waist pitch/roll 속도 13.088은 36 N·m급(PF70: ankle pitch, shoulder pitch/roll) 관절과 같고, 24 N·m급(15.077)과 다르다. v1.4.0 waist(36 N·m, 14.6608)는 -N의 36 N·m급 관절과 효력·속도가 정확히 같다. 해석: -N 허리는 축당 36 N·m 모터 하나 분량(직렬 구조이거나 상한 설정)이다. 플래그십의 48은 2×PF52(효력은 맞지만 속도가 다름)로도, 1×PF70(36 공칭/45 실제 < 48)로도 깔끔하게 설명되지 않는다.",
+              "evidence": "공식 URDF 세 개에서 joint limit을 파싱했다(v1.3.0 x2_ultra.urdf, v1.4.0 X2-Ultra.urdf, X2-EDU.urdf).",
+              "source": "AgibotTech/agibot_x2_urdf v1.3.0, v1.4.0",
+              "verified": true
+            },
+            {
+              "claim": "GR00T-X2 벤더 시트: PF52 24 N·m(감속비 19.43, 로터 관성 8.3e-6), PF70 '36 nominal / 45 ACTUAL'(감속비 20), PF90 120 N·m(감속비 21.9). waist pitch/roll은 PF52로 매핑돼 있다. 24가 정격인지 피크인지는 그쪽 노트에서도 'UNRESOLVED'다. PF70의 공칭/실제 비율(1.25)을 보면 AgiBot 카탈로그 수치는 보수적인 피크급 값으로 보인다.",
+              "evidence": "gear_sonic/config/robot_plant/x2_ultra.yaml 주석, gear_sonic/envs/manager_env/robots/x2_ultra.py docstring(waist_pr_effort)",
+              "source": "https://github.com/meetsitaram/GR00T-WholeBodyControl-X2 @29066c7. 로컬: scratchpad/waist48/sonic/repo",
+              "verified": true
+            },
+            {
+              "claim": "GR00T-X2 EtherCAT 부팅 로그 메모: waist pitch/roll과 ankle roll은 motor_type 6 = PFP-59-60(피크 36), ankle pitch는 PFP-74-56(피크 60), hip/knee는 PFP-96-57(120), wrist는 PFP-41-50(6)이다. 이 값들은 -N 변경 목록(60/36/6)과 일치하므로 그 로봇은 -N 하드웨어일 가능성이 있다(신뢰도 낮음~중간, 31자유도+OmniHand). pitch와 roll이 있는 허리는 직렬이든 병렬이든 모터가 2개이므로, 부팅 로그의 'motor_type 6 두 개'로는 구조를 판별할 수 없다.",
+              "evidence": "x2_ultra.py 325-331행, 369-378행. deploy configs walking_recovery.yaml 27-42행, 162-169행",
+              "source": "GR00T-WholeBodyControl-X2 @29066c7",
+              "verified": true
+            },
+            {
+              "claim": "AgiBot PowerFlow R52(Φ52×71.6 mm, 0.45 kg)는 피크 19 N·m, 정격 6 N·m, 무부하 130 rpm이다(다른 페이지 판본은 25/8). R86-2는 80/20, R86-3는 200/60. 피크:정격 비율은 약 3~4다. 추정: PF52는 PowerFlow 52 계열이고, 24 N·m 피크 유닛의 연속 토크는 약 6~10 N·m다.",
+              "evidence": "WebFetch로 확인한 X1 제품 페이지의 PowerFlow 표. 'PF52 = PowerFlow 52' 매핑은 이름과 지름에서 나온 추론이다.",
+              "source": "https://agibot.com/products/X1",
+              "verified": false
+            },
+            {
+              "claim": "X2 모터의 피크 지속시간, 열 시정수, I²t 파라미터는 공개 자료에 없다. 다만 펌웨어 보호 기능은 있다. 코일·드라이버 과열 1/2단계, 'motor overload', 'phase current continuous overcurrent', 그리고 'Waist first-level over-temperature'(고부하 동작 제한, 현재 동작 중단 가능)가 진단 코드에 있다.",
+              "evidence": "aimdk 문서 Interface_FASM_diag_codes / Interface_FASM_fault(로컬 사본 grep)",
+              "source": "https://x2-aimdk.agibot.com/en/latest/ (FASM 진단 코드 페이지)",
+              "verified": true
+            },
+            {
+              "claim": "waist48 pilot duty를 feat_W48로 다시 계산했다(후반 40% full run 256개). 허리 pitch는 stoop 구간 |τ| p50 36 / p90 46, stoop 평균 34(p10~p90 28.6~39.8)이고, 고원 구간(f20-79, f240-299)에서 평균 37~41 N·m가 stoop당 약 1.2 s 이어진다. 부하는 clip 시작 전 pre-roll f-40부터 오르기 시작한다. roll은 |τ| p50 7~8, p90 18, RMS 11이다. 롤 토크의 부호 평균은 작아서 좌우로 흔들리는 성분이다(100 ms 평활 후 RMS가 약 20% 줄어 일부는 채터).",
+              "evidence": "duty.py → duty.txt, 프레임별 프로파일",
+              "source": "scratchpad/w48hw/motor/duty.txt",
+              "verified": true
+            },
+            {
+              "claim": "(a) 24 N·m 피크 모터 1개로는 불가능하다. 24 초과가 stoop당 1.7~1.9 s이고, stoop 평균 34 N·m는 피크의 1.4배다. 열 문제가 아니라 전류·토크 한계 자체를 넘는다.",
+              "evidence": "duty.txt, README 결과 표",
+              "source": "scratchpad/w48hw/motor/duty.txt",
+              "verified": true
+            },
+            {
+              "claim": "(b) 2×24 차동 구조(레버비 1, 균등 분담 가정): 롤을 무시한 순수 pitch 분담은 모터당 p50 18.2 / p90 23.0 / ≤24로 피크 안에 들어간다. 그러나 동시에 걸리는 롤 토크를 넣으면 최악 모터 (|τp|+|τr|)/2가 stoop 스텝의 35%에서 24를 넘는다(stoop당 0.5~0.8 s, 최장 연속 0.2~0.4 s). 최악 모터의 stoop 평균은 21.2 N·m로 피크의 88%다. 시뮬레이션의 독립적인 ±48 박스는 차동 구조의 실제 제약 |τp|+|τr| ≤ 48보다 낙관적이다.",
+              "evidence": "duty.txt: hypothesis B 블록과 per-stoop burst 통계(20 ms, 100 ms 평활)",
+              "source": "scratchpad/w48hw/motor/duty.txt",
+              "verified": true
+            },
+            {
+              "claim": "열 모델(정규화 2-노드. 가정: 연속 토크 = 피크/3, 스윕 /2.5~/4. 권선 열저항 비중 α 0.25(0.15~0.35), τ_w 30 s(15~60), τ_h 900 s(600~1800), 주변 25°C. 40°C면 여유가 약 16% 줄어듦). 결과: 에피소드 1회는 콜드 상태 θmax가 2×24에서 0.28, 1×36에서 0.34, 2×36(상한 36)에서 0.12로 모두 문제없다. 에피소드를 쉬지 않고 반복하면 2×24는 약 1.4~2분(스윕 28 s~4.2 min), 1×36은 약 40~50 s(18 s~2 min) 만에 권선 한계에 닿는다. 에피소드당 10 s를 쉬면 2×24는 약 7~9분(1~17 min), 30 s를 쉬면 30~40분 이상 또는 한계에 닿지 않는다. 2×36(상한 36)은 반복해도 9~34분 이상 걸리고, 10 s를 쉬면 한계에 닿지 않는다.",
+              "evidence": "thermal.py, scaled.py. 모델 파라미터는 일반적인 가정이고 AgiBot 데이터가 아니다.",
+              "source": "scratchpad/w48hw/motor/thermal.txt, scaled.txt",
+              "verified": false
+            },
+            {
+              "claim": "(c) -N 36 구성: 관절 요구 토크가 stoop당 1.0~1.2 s 동안 36을 넘어 잘린다. 따라서 waist48 정책은 그대로 옮길 수 없다. 36-피크 모터 1개 직렬 구조라면 stoop 평균 34 N·m는 피크의 94%다. 2×36에 관절 상한 36인 구조라면 열은 여유롭지만(모터당 상대 부하가 G1 수준) 토크는 36에서 막힌다.",
+              "evidence": "duty.txt P>36 통계, thermal.txt",
+              "source": "scratchpad/w48hw/motor/",
+              "verified": true
+            },
+            {
+              "claim": "G1 비교(G1 데이터셋 action과 critic obs에서 commanded torque를 다시 계산, 후반 full run 95개, kp 28.5, kd 1.81, action_scale 1): G1 허리 pitch는 stoop 평균 |τ| 21.5 N·m(p99 ~30, PD 포락선으로 묶임)로 상한 50의 43%다. 모터당(5020 ×2, 피크 각 25 가정)으로는 stoop 평균 13.8 N·m로 피크의 55%이고, p99 21.5, 25 초과는 약 0%다. 쉬지 않고 반복할 때 모터당 RMS는 9.3 N·m이고, 피크/3 가정에서 17분 동안 열 한계에 닿지 않는다. 10 s 휴식이면 θss 0.70이다. 정리하면 waist48은 모터당 피크의 88~94%를 쓰고, G1은 55%를 쓴다.",
+              "evidence": "g1_torque.py → g1_raw.npz, g1_duty.py → g1_duty.txt. G1 config: effort 50 = 2×25, armature 2×5020",
+              "source": "scratchpad/w48hw/motor/g1_duty.txt; src/holosoma/holosoma/config_values/robot.py (g1_29dof)",
+              "verified": true
+            },
+            {
+              "claim": "G1에 맞춘 대안: X2가 G1 teacher와 같은 기울기 45~52°를 하려면 정적 부하가 약 31 N·m다(README의 load/lean 표). pilot의 pitch 토크를 ×0.8로 줄여 보면, 2×24에서 피크 초과가 5%(롤까지 G1 수준이면 1.5%)로 떨어진다. 이때 쉬지 않고 반복하면 θss 2.0~2.3, 10 s 휴식이면 약 13~22분 버티고, 30 s 휴식이면 지속 가능하다. 1×36은 초과 6%이고 10 s 휴식에서 약 7분 버틴다.",
+              "evidence": "scaled.py → scaled.txt. ×0.8은 31/38~41 비율로 잡은 근사다.",
+              "source": "scratchpad/w48hw/motor/scaled.txt",
+              "verified": false
+            },
+            {
+              "claim": "실기 측 증거(GR00T-X2): 벤더 MC의 허리 kp는 40 N·m/rad로 이 레포의 kp 40과 같다. 허리가 매 기울기마다 ~24 N·m를 유지하는 설정에 대해 'watch actuator heat on long sessions'라는 경고가 있다. 또 'waist-saturation incident: hardware waist_pr is 24 Nm' 이후 목표 편차 0.45 rad 클램프를 의무화했다. 기록된 실기 허리 토크는 ≤~23 N·m다. 즉 그쪽 실기 스택(-N으로 추정)에서는 24가 사실상의 상한으로 다뤄졌다.",
+              "evidence": "gear_sonic_deploy/configs/real_deploy_tuning/trained_gains_s0_inc_waistmc.yaml 1-30행; frozen_core_sonic_codec.py 483-487행; docs/x2/TRAINING_NOTES.md 118-125행",
+              "source": "GR00T-WholeBodyControl-X2 @29066c7",
+              "verified": true
+            },
+            {
+              "claim": "반대 증거: 2025-03 출시(28자유도, 33.8 kg 버전) 보도에 X2는 병렬 구조를 쓰지 않고 모든 자유도를 독립 구동한다고 나온다. 다만 그 버전에는 waist pitch/roll이 없었을 가능성이 커서(28 = 다리 12 + 팔 14 + 허리 yaw 1 + 머리 1로 추정) Ultra의 허리 구조를 판정하는 근거로는 약하다.",
+              "evidence": "'并没有采用并联结构', '每一个都可以独立驱动' (差评XPIN 2025-03-12). ThePaper 2025-03-11 '没有使用任何平行连接的结构'",
+              "source": "https://cloud.tencent.com/developer/news/2296094 ; https://www.thepaper.cn/newsDetail_forward_30363047",
+              "verified": true
+            }
+          ],
+          "open_questions": [
+            "사용자 로봇의 명판이 'X2 Ultra'(v1.3.0, 48)인지 'X2 Ultra -N'(v1.4.0, 36)인지? -N이면 40 N·m는 스펙상 불가능하다.",
+            "플래그십 허리 pitch/roll이 PF52 두 개를 병렬/차동으로 공유하는 구조인가(48 = 2×24), 아니면 축당 모터 하나인 직렬 구조인가? 메시(Ø56 원통 두 개), URDF 속도 지문, 출시 보도가 서로 엇갈린다. mechanism 쪽 결과로 판정이 필요하다.",
+            "AgiBot MC나 관절 제어(torque/PD 모드)가 허리에 24, 36, 48 중 어떤 토크 클램프를 거는가? GR00T 실기 로그는 ≤23이다. 고정대에 묶고 토크 램프 시험(30/36/40 N·m 유지, JointState effort·코일 온도·FASM 코드 기록)으로 확인해야 한다.",
+            "PF52 / PFP-59-60의 연속 토크, 피크 허용 시간, I²t 및 코일 과열 임계값은? AgiBot에 문의해야 한다. 현재 열 분석은 일반적인 가정(연속 = 피크/3, τ_w 30 s, τ_h 15 min)에 기반한다.",
+            "48을 쓸 경우 시뮬레이션에 차동 다이아몬드 제약(|τp|+|τr| ≤ 48, 모터당 ≤ 24)과 2모터 armature(PF52의 2배, G1의 2×5020과 같은 방식)를 넣어야 하는가? 현재 pilot은 stoop 스텝의 35%에서 이 제약을 위반한다.",
+            "G1 매칭이 목표라면, 원래 깊이(86~94°)의 waist48 대신 G1 teacher 수준 기울기(45~52°, 정적 ~31 N·m)를 목표로 하는 레퍼런스와 상한이 하드웨어 관점에서 더 방어 가능하지 않은가?"
+          ]
+        }
+      },
+      {
+        "key": "envdiff",
+        "report": {
+          "key_answer": "BOTTOM LINE. Apart from hardware, the X2 episode-data preset already matches the G1 largebox collection. One thing really differs: the waist-pitch PD envelope. The waist effort limit is not the difference.\n\n(1) Config diff. I parsed both presets with tyro and diffed the flattened configs: 69 keys differ.\n- They are all robot hardware fields (effort, kp/kd, ranges, armature, friction, velocity, init height, elbow default), or body-name lists (G1 hand link wrist_yaw_link vs X2 wrist_roll_link), or iterations / active envs / dataset path.\n- The G1 run also set iterations, active envs and dataset path on the CLI. Its dataset has next_global_step 0..10000 and about 252.5 rows/step, so it ran 10000 iterations with 256 envs. No log of that run exists.\n- Identical in both: reward terms, weights and sigmas; the undesired_contacts rule (-0.5, hand link exempt); strict termination (anchor 0.5 m, projected-gravity 0.8, wrist/ankle 0.25 m); randomisation; command (2 s prepend/append, init noise); observations; FastSAC hyperparameters; 200 Hz / decimation 4 / 12 s; self-collisions ON.\n\n(2) Correction: G1 does NOT train with self-collisions off.\n- robot.py:545 is only the default of the base g1_29dof asset.\n- Every G1 WBT preset, including g1_29dof_wbt_fast_sac_episode_data (also at the dataset's date, commit 39a303d), sets enable_self_collisions=True.\n- IsaacSim passes this flag to ArticulationRootPropertiesCfg.\n- Logged G1 runs show `true`.\n- So the README thighsx note \"G1 trains with self-collisions off\" is wrong.\n\n(3) Waist pitch: G1 vs X2.\n- **G1.** G1's FastSAC target bound is its joint range (±0.52). With kp 28.5, its static waist-pitch ceiling is 29.6 Nm at the stop and 28.2 Nm at the soft limit. Its 50 Nm effort never binds. In G1 dataset holds:\n  - the target is on the -0.52 bound in 25% of rows;\n  - waist q p95 is 0.467, which equals the soft limit;\n  - |tau| p50 is 24.7 Nm and p95 is 30 Nm.\n- **X2 load.** In the same reference frames, X2's static waist-pitch load is 1.29-1.30x G1's (deep stoops: p10-p90 1.275-1.305; upper body 20.1 vs 14.9 kg). The G1-equivalent X2 ceiling is therefore 38.2 Nm at the stop / 36.9 Nm at the soft limit.\n- **Bound.** With kp 40 fixed and the ±0.314 range, the target bound is the only free knob: b = 1.29 x 29.64 / 40 - 0.314 = 0.64 (0.63 if matched at the soft limit). At b = 0.64 both robots reach their soft-limit band at about the same trunk lean (G1 about 63°, X2 about 66°).\n- **waist48 was stronger than G1.** Its b = 0.886 gives a 48 Nm ceiling, 1.25x G1's relative strength. This fits what it did: 52-63° lean vs G1 45-52°, and 28% vs 8% full runs.\n- **Torque needed.** A G1-matched X2 needs a waist-pitch peak of about 37-38 Nm (42 Nm with kp x1.1), not 48. That sits between the 36 Nm value (X2 Ultra -N spec, GR00T boot log) and the 48 Nm value (flagship). With effort 48, the effort limit is headroom, as G1's 50 is, but smaller: 48/38.2 = 1.26 vs G1's 50/29.6 = 1.69.\n\n(4) Proposed pilot (draft): /tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/x2_wbt_largebox_g1matched_pilot.sh\n- Reference: feetcom/orig_fixed.\n- Waist pitch/roll effort 48.\n- action_bound_override waist_pitch ±0.64 (BOUND_MODE=g1; computed at launch from the repo G1/X2 configs and LOAD_RATIO=1.29).\n- No hand-floor penalty: G1 has none, so undesired_contacts stays at the default.\n- Strict termination, self-collisions on, randomisation unchanged.\n- 10000 iterations, 256 active envs, seed 1.\n- Run modes: DRY_RUN=1 prints the command, PARSE_ONLY=1 runs a tyro parse only. BOUND=, BOUND_MODE=effort and HAND_W=-3.0 are variants; BOUND_MODE=effort HAND_W=-3.0 reproduces the waist48 pilot.\n- Verified: the tyro parse succeeds. A flattened full-config diff against the X2 preset changes exactly 5 keys (iterations, dataset path, motion file, effort list, bound override). Against the G1 preset, only body names, motion file, dataset path and active envs differ (the preset says 64; the G1 data was collected with 256, as in the pilot).\n- Dataset tag: g1matched_fc_e48_b0.64. Offline runs on it must pass the same effort list and bound override.\n\n(5) Remaining differences that cannot be made G1-like:\n- waist range ±0.314 vs ±0.52;\n- ankle pitch 36 vs 50 Nm on a 26% heavier robot (X2 ankle-pitch |tau| p95 85-90% of its limit in the waist48 stoops; hip pitch 78-82% vs G1 57-61%);\n- wrist pitch/roll 2.2 Nm (an estimate in the config) vs 5 Nm, saturated in 62-68% vs 18-20% of stoop rows;\n- waist kd 5 vs 1.8;\n- X2 measured joint friction;\n- X2's extra collision bodies (wrist_pitch_link, hip_yaw_link);\n- the fixed X2 reference keeps the heels down and the root back, while the G1 reference keeps the source's 2-3 cm heel lift.",
+          "findings": [
+            {
+              "claim": "Outside hardware fields and body-name lists, the X2 and G1 episode-data presets are identical (rewards, weights, sigmas, termination thresholds, randomisation, command, observations, FastSAC hyperparameters, simulator settings).",
+              "evidence": "tyro.cli parse of both experiments (simulator:isaacsim logger:disabled), flattened to 570 keys each, gives 69 differing keys. They are robot.* hardware/name lists; motion_file and wrist/body names; the undesired_contacts regex (only the hand link name differs); iterations (G1 10000 vs X2 20000); active envs (G1 preset 64 vs 256); dataset path; training.name. Reward weights: action_rate -1, limits_dof_pos -100 at soft 0.9, global ref pos 1.0 sigma 0.3, ori 0.5 sigma 0.4, rel body pos 2.0 sigma 0.3, rel ori 1.0 sigma 0.4, lin vel 1.0 sigma 1.0, ang vel 1.0 sigma 3.14, undesired_contacts -0.5 threshold 1 N. Termination: anchor 0.5, ori 0.8, wrist/ankle 0.25. Randomisation: kp/kd 0.9-1.1, static friction 0.3-1.6 / dynamic 0.3-1.2, torso CoM x±2.5 / y,z±5 cm, pushes every 1-3 s, dof-pos bias ±0.025; no mass randomisation. Command: 2 s prepend/append, start-at-0 0.2.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/diff_presets.txt (dump_cfg.py, g1.json, x2.json); src/holosoma/holosoma/config_values/wbt/{g1,x2}/experiment.py",
+              "verified": true
+            },
+            {
+              "claim": "The G1 largebox dataset was collected with 10000 iterations and 256 recorded envs, not the preset's 64 envs. No log of that run exists in logs/WholeBodyTracking. Its G1 config files have not changed since the collection date.",
+              "evidence": "In the h5, next_global_step runs 0..10000, N = 2,525,605, about 252.5 rows/step, motion_time_step max 523, obs 154 / critic 286 (the same as the X2 pilots). The only G1 episode_data logs are for kick/kick2. git: the G1 reward/termination/command/randomization/observation configs used by the episode-data preset were last touched on or before 2026-07-16 (076b874 changed only the *_offline_collect variants); the dataset mtime is 2026-07-16 17:58. The G1 clip has been unchanged since 2025-11-14 and the G1 URDF since 2025-12-04. The run's seed is unknown (preset default 42).",
+              "source": "offline_data/g1_29dof_wbt_fastsac_episode1m_env256_dataset.h5; git log/show 076b874, 39a303d",
+              "verified": true
+            },
+            {
+              "claim": "G1 does NOT run with self-collisions OFF. robot.py:545 is overridden to True by every G1 WBT preset, and IsaacSim applies the flag. The README thighsx note 'G1 trains with self-collisions off' is wrong.",
+              "evidence": "g1/experiment.py:373 (episode_data) sets asset=replace(..., enable_self_collisions=True); the same holds at commit 39a303d (2026-07-16). isaacsim.py:216 sets enabled_self_collisions=robot_asset_cfg.enable_self_collisions. Logged G1 runs (kick2 episode data 2026-10-06, G1 BC 2026-09-11) have enable_self_collisions: true. The two robots have comparable collision primitives (G1: hip_roll/knee cylinders, hand cylinder on wrist_yaw_link; X2 also has hip_yaw_link and wrist_pitch_link).",
+              "source": "src/holosoma/holosoma/config_values/wbt/g1/experiment.py:373; src/holosoma/holosoma/simulator/isaacsim/isaacsim.py:216; logs/WholeBodyTracking/20261006_083240-g1_29dof_wbt_lafan_kick2_fast_sac_episode_data_seed1-locomotion/holosoma_config.yaml:509",
+              "verified": true
+            },
+            {
+              "claim": "G1 is limited by its PD envelope, not its effort limit. FastSAC bound = joint range ±0.52, so the static waist-pitch ceiling is 29.6 Nm at the stop (28.2 Nm at the soft limit) against the 50 Nm effort. The teacher holds with its target on the bound and its waist at the soft limit.",
+              "evidence": "Waist-pitch actions in the G1 dataset span exactly -0.520 to 0.516. Hold rows (clip frames 15-74 and 240-299, late 40%, n = 206k): target within 3% of -0.52 in 25.5% of rows; q p50 0.418, p95 0.467 (soft limit 0.468); commanded |tau| p50 24.7 Nm, p95 30.0 Nm; 93% of the envelope at the row's q. X2 waist48 holds: q p50 0.127 (off its stop); target on the -0.886 bound in 58% of rows; |tau| p50 39.4 Nm, at least 5% of rows at the 48 Nm clip. X2 cap22fc: |tau| p50 15 Nm.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/hold_waist_stats.txt (critic obs in alphabetical term order: dof_pos-default 35:64, dof_vel 64:93; nominal kp/kd)",
+              "verified": true
+            },
+            {
+              "claim": "X2's static waist-pitch load is 1.29-1.30x G1's in the same retargeted frames. The G1-equivalent X2 waist-pitch ceiling is therefore about 38 Nm, which with kp 40 fixed means a PD target bound of 0.64 rad, not 0.886.",
+              "evidence": "MuJoCo inverse dynamics (training MJCFs, contacts off, via compare_g1_reference.analyse). Deep-stoop per-frame ratio X2 orig_fixed / G1: p10/p50/p90 1.275/1.292/1.304 (stoop 1) and 1.281/1.300/1.305 (stoop 2). Max loads 41.4 vs 32.0 Nm. Ratio by lean bin 1.24-1.36. Masses: G1 33.3 kg total, 14.9 kg above the waist pitch; X2 42.0 / 20.1 kg; upper-body CoM 0.15 m above the axis in both. Bound b = 1.29 x 28.5 x 1.04 / 40 - 0.314 = 0.64: 38.2 Nm at the stop, 36.9 Nm at the soft limit, 34.3-42.0 Nm with kp x0.9-1.1 (G1: 26.7-32.6). The soft-limit band is reached at about 63.5° lean on G1 (28.2 Nm) and about 65.8° on X2 (36.9 Nm). With b = 0.886 the X2 waist never needs its stop (46.7 Nm at the soft limit > 41.4 Nm max load).",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/load_ratio.txt (load_ratio.py)",
+              "verified": true
+            },
+            {
+              "claim": "Inference: a G1-matched X2 teacher (b = 0.64) would hold the stoop at about 32 Nm typical and about 38 Nm peak of waist-pitch torque, and lean about as far as G1 (45-55°). The waist48 setting (b = 0.886) is relatively 25% stronger than G1, which fits its deeper lean (52-63°) and higher full-run rate (28% vs 8%).",
+              "evidence": "G1 hold |tau| p50 24.7 / p95 30.0 Nm, scaled by 1.29, gives about 32 / 39 Nm, capped by the 38.2-42 Nm envelope. 48 / 41.2 Nm = 1.17 vs G1 29.6 / 32.0 = 0.925, i.e. 1.25x. waist48 results are from the README table.",
+              "source": "hold_waist_stats.txt, load_ratio.txt; validation/results/x2_largebox_reference_fix/README.md (Deeper-stoop pilots, Results)",
+              "verified": false
+            },
+            {
+              "claim": "The G1-matched pilot override set parses with tyro and changes only the intended keys.",
+              "evidence": "PARSE_ONLY=1 output: waist_pitch/roll effort 48.0; action_bound_override {'waist_pitch_joint': (-0.64, 0.64)}; undesired_contacts -0.5 with wrist_roll_link exempt (G1 default); thresholds 0.5/0.8/0.25; self-collisions True; motion_file feetcom/orig_fixed; iterations 10000; active envs 256. Full flattened diff against the X2 preset: exactly 5 keys (iterations, dataset path, motion file, bound override, effort list). Against the G1 preset, outside robot.*: active envs (G1 preset 64; G1 data was collected with 256), dataset path, motion file, hand/body name lists. DRY_RUN=1 prints a shell-quoted command. The variant BOUND_MODE=effort HAND_W=-3.0 parses to the waist48 configuration (0.886, -3.0, no wrist exemption). The repo is unmodified (git status matches the session snapshot).",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/parse_only.txt, x2_g1matched.json, x2_wbt_largebox_g1matched_pilot.sh",
+              "verified": true
+            },
+            {
+              "claim": "Besides the waist, these differences are hardware-inherent and stay unmatched. X2 joints closer to their limits in the stoops: ankle pitch, hip pitch, wrist pitch/roll.",
+              "evidence": "Stoop holds and rises, late 40%, commanded |tau| against effort. X2 waist48: wrist roll/pitch (2.2 Nm) at >=95% of effort in 62-68% of rows (G1 wrists, 5 Nm: 18-20%); ankle pitch (36 Nm) p95 85-90%; hip pitch (118 Nm) p95 78-82% (G1 hip pitch, 88 Nm: 57-61%; G1 ankles not among the top joints). Ankle pitch effort per kg: G1 1.50 vs X2 0.86 Nm/kg. Waist kd: X2 5.0 vs G1 1.81 (user-fixed). X2 has measured Coulomb/viscous joint friction (waist 0.33 / 0.12); G1 has 0. The X2 wrist pitch/roll 2.2 Nm and their armature are marked 'estimated' in robot.py. IdealPDActuator ignores the cfg velocity_limit; velocity_limit_sim comes from the URDF.",
+              "source": "/tmp/claude-1000/-home-cai-holosoma/524fae50-0638-4dc8-81f4-c44c7b4cab88/scratchpad/w48hw/envdiff/joint_saturation.txt; src/holosoma/holosoma/config_values/robot.py (_X2_MOTOR_PARAMS); IsaacLab actuator_base.py",
+              "verified": true
+            },
+            {
+              "claim": "These differences are free choices. They could be changed, but were deliberately kept as G1 has them, or left alone for deploy reasons.",
+              "evidence": "Termination thresholds and reward sigmas are absolute metres, the same as G1. X2 is about 15% shorter (standing pelvis 67.5 vs 79.2 cm), so a size-scaled wrist threshold would be about 0.21 m; it is kept at 0.25 m, as for the other X2 motions. Default elbow pose: G1 0.6 rad flexion vs X2 0.3 rad flexion (x2_lab deploy contract); this only affects the 2 s prepend/append and the action centre. Seed: G1 run unknown (preset 42), pilot uses 1. Reference: the X2 orig_fixed clip has the heels down, the root moved back 9-10 cm and the hands at least 2.3 cm above the floor; the G1 clip keeps the 2-3 cm heel lift and the hands 1.6-3 cm above the floor. randomize_link_body_names and terminate_after_contacts_on differ but are unused in WBT (no mass randomisation; WBT manager has no contact termination).",
+              "source": "diff_presets.txt; README.md 'Foot contact in the reference'; managers/randomization/terms/locomotion.py:741-830; envs/wbt/wbt_manager.py",
+              "verified": true
+            },
+            {
+              "claim": "Inference: dropping the hand-floor penalty is G1-matched, but with the deep reference the X2 teacher could again choose a hands-on-floor tripod.",
+              "evidence": "G1 has no hand penalty: wrist_yaw_link is exempt and the weight is -0.5. The 24 Nm X2 baseline settled into a tripod because its waist could not hold the pose; with a G1-equivalent envelope the incentive should match G1's, and G1 never put its hands on the floor. Fallback: HAND_W=-3.0, which is then no longer G1-like.",
+              "source": "README.md 'Hand contact: in the reference or learned?'; pilot script",
+              "verified": false
+            }
+          ],
+          "open_questions": [
+            "Can the real X2 Ultra waist pitch deliver about 32 Nm typical and 38 Nm peak, held for about 1-2 s twice per 6.5 s clip? This is the G1-matched demand. The 36 Nm (-N spec / GR00T boot-log) figure would be marginal at the peaks; 48 Nm (flagship URDF) would be enough; 24 Nm (PF52) would not.",
+            "With kp 40 fixed, does the real X2 control stack (AimDK / x2_deploy) accept a waist-pitch position target beyond the joint limit (-0.64 vs -0.314 rad)? If it clamps targets to the range, the real waist is capped at kp*(0.314+q), about 25 Nm, whatever the motor can do, and only a feedforward torque or a higher kp would recover a G1-equivalent waist.",
+            "What CLI did the G1 largebox collection actually use? No log survives; the data implies 10000 iterations and 256 envs. Was it the default seed 42?",
+            "Should the G1-matched pilot set BOUND from the stop (0.64) or the soft-limit (0.63) normalisation? The difference is about 0.6 Nm.",
+            "Should the X2 wrist pitch/roll effort (2.2 Nm, marked estimated) be checked against the AgiBot sheet? Those wrists saturate in 62-68% of stoop rows vs 18-20% for G1.",
+            "Will the G1-matched X2 teacher really settle near G1's 45-55° lean without hands on the floor? Only a collection run can show this (no GPU run was made here)."
+          ]
+        }
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Investigate"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Judge"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "investigate:mechanism",
+      "phaseIndex": 1,
+      "phaseTitle": "Investigate",
+      "agentId": "a3e37a37da4bf01e8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796775323970,
+      "queuedAt": 1796775323760,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Most likely answer (about 70% confidence): the X2 Ultra fla…",
+      "promptPreview": "CONTEXT\nRepo /home/cai/holosoma (whole-body tracking, FastSAC teachers in IsaacSim, offline RL datasets). The user's research compares G1 and X2 on the same motions. The user's decision now: G1 is the fixed baseline (its original largebox reference and data stay); X2 must be matched to G1 as closely as possible - G1-like motion in a G1-like environment - NOT the other way round. The user asks to r…",
+      "promptFramed": true,
+      "lastProgressAt": 1796776140915,
+      "tokens": 213325,
+      "toolCalls": 79,
+      "durationMs": 816944,
+      "resultPreview": "{\"key_answer\":\"Most likely answer (about 70% confidence): the X2 Ultra flagship (URDF v1.3.0) does not have one motor per axis. Its waist pitch and roll are driven together by TWO motors of the 24 Nm class through a parallel 2-rod linkage. This is the same architecture as the G1 waist (Unitree's WaistA/WaistB motors, with a parallel \\\"AB\\\" control mode).\\n\\nWhat this means for torque:\\n- AgiBot's …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "investigate:motor",
+      "phaseIndex": 1,
+      "phaseTitle": "Investigate",
+      "agentId": "a7503b1b8ac4a8fa1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796775323971,
+      "queuedAt": 1796775323760,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "결론: 모터 스펙으로는 48 N·m 모터가 없다. 48은 플래그십 X2 …",
+      "promptPreview": "CONTEXT\nRepo /home/cai/holosoma (whole-body tracking, FastSAC teachers in IsaacSim, offline RL datasets). The user's research compares G1 and X2 on the same motions. The user's decision now: G1 is the fixed baseline (its original largebox reference and data stay); X2 must be matched to G1 as closely as possible - G1-like motion in a G1-like environment - NOT the other way round. The user asks to r…",
+      "promptFramed": true,
+      "lastProgressAt": 1796776112551,
+      "tokens": 257375,
+      "toolCalls": 79,
+      "durationMs": 787943,
+      "resultPreview": "{\"key_answer\":\"결론: 모터 스펙으로는 48 N·m 모터가 없다. 48은 플래그십 X2 Ultra(-N이 아닌 모델)의 waist pitch/roll '구동 구성(驱动配置)' 값일 뿐이다. 단일 모터의 피크는 24 N·m(PF52, AgiBot도 '峰值扭矩 24'라고 씀)이고, -N 모델은 36 N·m(PFP-59-60) 모터에 허리 구성도 36이다. 따라서 실제 X2 허리에서 ~40 N·m를 2초씩 내는 것은 아래 조건이 모두 맞을 때만 가능하다. 가능성은 중간 이하로 본다(플래그십 기준 대략 30~50%, -N은 스펙상 불가).\\n\\n갖춰야 할 조건:\\n(1) 로봇 명판이 'X2 Ultra'(URDF v1.3.0)여야 한다. -N이면 상한이 36이다.\\n(2) 허리 pitch를 PF52 두 개…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "investigate:envdiff",
+      "phaseIndex": 1,
+      "phaseTitle": "Investigate",
+      "agentId": "a292d642ec1a05e33",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796775323971,
+      "queuedAt": 1796775323760,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "BOTTOM LINE. Apart from hardware, the X2 episode-data prese…",
+      "promptPreview": "CONTEXT\nRepo /home/cai/holosoma (whole-body tracking, FastSAC teachers in IsaacSim, offline RL datasets). The user's research compares G1 and X2 on the same motions. The user's decision now: G1 is the fixed baseline (its original largebox reference and data stay); X2 must be matched to G1 as closely as possible - G1-like motion in a G1-like environment - NOT the other way round. The user asks to r…",
+      "promptFramed": true,
+      "lastProgressAt": 1796776063300,
+      "tokens": 238466,
+      "toolCalls": 74,
+      "durationMs": 738689,
+      "resultPreview": "{\"key_answer\":\"BOTTOM LINE. Apart from hardware, the X2 episode-data preset already matches the G1 largebox collection. One thing really differs: the waist-pitch PD envelope. The waist effort limit is not the difference.\\n\\n(1) Config diff. I parsed both presets with tyro and diffed the flattened configs: 69 keys differ.\\n- They are all robot hardware fields (effort, kp/kd, ranges, armature, frict…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "judge",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "abf31f26cfd919899",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796776140947,
+      "queuedAt": 1796776140921,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "plausible",
+      "promptPreview": "CONTEXT\nRepo /home/cai/holosoma (whole-body tracking, FastSAC teachers in IsaacSim, offline RL datasets). The user's research compares G1 and X2 on the same motions. The user's decision now: G1 is the fixed baseline (its original largebox reference and data stay); X2 must be matched to G1 as closely as possible - G1-like motion in a G1-like environment - NOT the other way round. The user asks to r…",
+      "promptFramed": true,
+      "lastProgressAt": 1796776545001,
+      "tokens": 146187,
+      "toolCalls": 38,
+      "durationMs": 404053,
+      "resultPreview": "{\"verdict_48nm\":\"plausible\",\"confidence\":\"중간, 약 60%. 근거별로 나누면 다음과 같아요. (1) 플래그십 허리 pitch/roll이 24 N·m급 모터 2개가 병렬 링크로 구동하는 구조일 가능성: 약 80%(메시와 README 문구는 직접 확인, 구조 해석은 추론). (2) 플래그십 펌웨어/HAL이 관절 토크를 48까지 실제로 통과시킬 가능성: 약 60%(AgiBot 공식 파일 3곳이 ±48, 다만 GR00T-X2는 로그 없이 '24에서 포화'라고 보고). (3) 40~48 N·m를 약 2초씩 반복해도 피크·열 여유가 있을 가능성: 약 50~60%(모터당 피크의 83~100%라 경계). G1 매칭 수준(평소 약 32, 최대 약 38 N·m, 모터당 피크의 67~80%)으…"
+    }
+  ],
+  "totalTokens": 855353,
+  "totalToolCalls": 270
+}

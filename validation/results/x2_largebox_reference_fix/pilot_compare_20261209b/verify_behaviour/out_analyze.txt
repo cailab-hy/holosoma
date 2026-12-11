@@ -1,0 +1,257 @@
+== validation (GM, late 40 %, in-clip rows: 629170)
+  hand-floor distance: analytic capsule lowest point (stage A, from the critic obs) vs mj_geomDistance on the bias-fitted MJCF state: |diff| p50 77.101 p99 406.219 mm
+  floor: foot lowest point cm p1/50/99 -0.02/-0.00/0.10
+  bias fit: FK body-pos residual after the fit p50 0.007 p99 0.019 mm (before 18.2); |b| p50 0.71 deg
+  reward rebuild (6 tracking terms + action rate + joint limits; body velocities = COM velocities of the post-step state): residual = dataset reward - rebuild on 625572 non-terminal rows: share within 1e-3 of -0.01 k (k = undesired-contact bodies x 0.5 x dt) 99.29%; |r + 0.01 k| p50/p99 1.7e-05/1.9e-04; k distribution -3: 0.0%, -2: 0.1%, -1: 0.4%, 0: 95.4%, 1: 1.3%, 2: 2.5%, 3: 0.2%, 4: 0.1%, 5: 0.0%, 6: 0.0%, 7: 0.0%
+     (with body-origin velocities instead: quantised share 85.1% -> IsaacSim uses COM velocities)
+
+== (1) GM per 5-frame bin over the two stoops (late 40 %, settled rows: >= 30 steps since reset); ref = reference clip
+  bins   n    | lean p10/50/90  ref | hands<5mm any/both L R | hand low z cm p50 (ref) | waist q deg p50 | a_wp at bound % | cmd Nm p50 | |cmd|>24 % | static p50 | ID p50 | hand Fz NNLS p50/p90 N | CoM-feet hull cm p50 | CoM ahead of toes %
+    0-  4  6247 |  41/ 47/ 54   49 |   0/  0   0   0 |  29.8 (31.2) |   8.0 |    2 |  -19.8 |   36 |  -29.9 |  -18.8 | 0/0 |   4.9 |    1
+    5-  9  6402 |  47/ 54/ 62   62 |   0/  0   0   0 |  25.2 (23.6) |   6.9 |    0 |  -21.4 |   40 |  -34.0 |  -21.3 | 0/0 |   4.0 |    3
+   10- 14  6536 |  56/ 65/ 74   73 |   4/  1   3   2 |  16.9 (15.5) |   8.9 |    3 |  -28.2 |   68 |  -39.2 |  -28.4 | 0/0 |   2.8 |    6
+   15- 19  6668 |  66/ 77/ 83   80 |  36/ 25  30  31 |   3.7 ( 9.1) |  10.8 |    5 |  -29.2 |   70 |  -42.9 |  -39.3 | 0/290 |   1.4 |   12
+   20- 24  6796 |  76/ 82/ 86   85 |  86/ 75  79  82 |  -0.0 ( 4.6) |  11.8 |    4 |  -26.2 |   58 |  -43.8 |  -55.1 | 132/259 |   0.9 |   11
+   25- 29  6920 |  80/ 83/ 87   86 |  97/ 85  89  93 |  -0.0 ( 2.8) |  11.9 |    3 |  -26.2 |   60 |  -44.0 |  -46.3 | 94/188 |   1.3 |    8
+   30- 34  7108 |  80/ 84/ 87   87 |  97/ 81  87  91 |  -0.0 ( 2.9) |  11.8 |    2 |  -26.6 |   62 |  -44.0 |  -43.7 | 82/175 |   1.5 |    6
+   35- 39  7290 |  81/ 84/ 87   86 |  97/ 77  89  85 |  -0.0 ( 2.8) |  11.8 |    1 |  -25.8 |   58 |  -44.0 |  -43.2 | 83/171 |   1.5 |    4
+   40- 44  7450 |  80/ 84/ 88   86 |  99/ 81  94  86 |  -0.0 ( 2.8) |  12.0 |    1 |  -25.5 |   57 |  -44.0 |  -44.0 | 87/176 |   1.5 |    4
+   45- 49  7582 |  81/ 84/ 88   86 |  99/ 85  96  88 |  -0.0 ( 2.9) |  12.0 |    1 |  -25.6 |   57 |  -44.3 |  -45.7 | 94/179 |   1.7 |    3
+   50- 54  7695 |  80/ 84/ 87   88 |  99/ 85  94  90 |  -0.0 ( 2.9) |  11.5 |    2 |  -26.0 |   59 |  -44.7 |  -47.1 | 92/179 |   2.2 |    2
+   55- 59  7828 |  80/ 83/ 87   89 |  99/ 54  57  96 |   0.0 ( 5.4) |  10.3 |    7 |  -27.2 |   67 |  -45.6 |  -59.8 | 118/188 |   3.0 |    1
+   60- 64  7980 |  76/ 81/ 86   89 |  98/  1   2  98 |   0.0 (11.4) |   8.9 |   18 |  -27.2 |   68 |  -44.9 |  -64.2 | 116/202 |   3.9 |    1
+   65- 69  8107 |  69/ 74/ 79   84 |  25/  0   0  25 |   2.4 (19.9) |   8.5 |   26 |  -31.4 |   87 |  -39.4 |  -34.6 | 0/42 |   4.7 |    1
+   70- 74  8183 |  60/ 66/ 72   77 |   0/  0   0   0 |  19.1 (30.1) |  11.0 |   28 |  -32.6 |   90 |  -36.6 |  -33.9 | 0/0 |   4.8 |    1
+   75- 79  8257 |  51/ 58/ 66   67 |   0/  0   0   0 |  30.0 (39.7) |  11.0 |   19 |  -29.6 |   77 |  -34.1 |  -29.9 | 0/0 |   4.4 |    1
+   80- 84  8353 |  42/ 50/ 59   55 |   0/  0   0   0 |  30.0 (48.0) |  10.3 |   15 |  -28.2 |   69 |  -30.5 |  -28.1 | 0/0 |   4.0 |    2
+   85- 89  8489 |  34/ 41/ 52   43 |   0/  0   0   0 |  30.0 (54.0) |   9.1 |    9 |  -24.1 |   50 |  -26.4 |  -23.7 | 0/0 |   3.1 |    4
+   90- 94  8632 |  27/ 33/ 45   33 |   0/  0   0   0 |  30.0 (57.6) |   6.9 |    6 |  -18.3 |   31 |  -22.9 |  -17.9 | 0/0 |   2.1 |    6
+   95- 99  8763 |  22/ 28/ 39   27 |   0/  0   0   0 |  30.0 (59.1) |   4.6 |    3 |  -17.0 |   26 |  -20.3 |  -17.1 | 0/0 |   4.1 |    1
+  100-104  8833 |  17/ 23/ 32   24 |   0/  0   0   0 |  30.0 (58.9) |   4.2 |    2 |  -12.4 |   17 |  -17.7 |  -12.6 | 0/0 |   5.4 |    0
+  210-214  8836 |  15/ 21/ 27   27 |   0/  0   0   0 |  30.0 (53.3) |   5.3 |    0 |  -16.2 |   23 |  -16.2 |  -14.8 | 0/0 |   3.5 |    1
+  215-219  8800 |  22/ 28/ 33   35 |   0/  0   0   0 |  30.0 (50.2) |   4.1 |    1 |  -19.2 |   30 |  -20.6 |  -18.8 | 0/0 |   7.0 |    0
+  220-224  8880 |  28/ 34/ 41   44 |   0/  0   0   0 |  30.0 (46.2) |   3.7 |    2 |  -22.7 |   46 |  -24.2 |  -23.0 | 0/0 |   7.3 |    0
+  225-229  8961 |  36/ 43/ 51   54 |   0/  0   0   0 |  30.0 (40.8) |   6.2 |    3 |  -27.0 |   63 |  -29.7 |  -26.7 | 0/0 |   7.1 |    0
+  230-234  8985 |  45/ 53/ 61   64 |   0/  0   0   0 |  30.0 (33.8) |   8.2 |    2 |  -26.6 |   61 |  -35.3 |  -26.0 | 0/0 |   6.4 |    1
+  235-239  9045 |  54/ 63/ 74   73 |   1/  0   0   1 |  25.8 (25.4) |   8.8 |    2 |  -27.0 |   64 |  -39.8 |  -26.8 | 0/0 |   5.1 |    3
+  240-244  9091 |  64/ 75/ 88   82 |  15/  9  12  12 |  12.7 (16.5) |  10.0 |    4 |  -28.6 |   69 |  -43.3 |  -31.4 | 0/165 |   3.4 |    8
+  245-249  9157 |  75/ 87/ 93   87 |  60/ 49  56  53 |   0.0 ( 9.4) |  11.7 |    5 |  -28.0 |   64 |  -44.5 |  -51.6 | 88/285 |   2.0 |   10
+  250-254  9200 |  85/ 90/ 94   91 |  92/ 84  87  88 |  -0.0 ( 4.4) |  12.3 |    3 |  -25.8 |   57 |  -44.4 |  -50.0 | 106/216 |   1.6 |    8
+  255-259  9267 |  87/ 91/ 95   94 |  98/ 89  90  96 |  -0.0 ( 2.5) |  12.1 |    2 |  -25.7 |   57 |  -43.9 |  -46.0 | 87/179 |   1.6 |    6
+  260-264  9416 |  87/ 91/ 94   94 |  98/ 86  89  95 |  -0.0 ( 2.6) |  11.9 |    2 |  -26.4 |   61 |  -43.6 |  -43.8 | 76/163 |   1.7 |    4
+  265-269  9560 |  86/ 90/ 94   93 |  98/ 85  91  92 |  -0.0 ( 2.4) |  11.9 |    1 |  -26.2 |   60 |  -43.5 |  -43.7 | 76/162 |   1.8 |    3
+  270-274  9710 |  86/ 90/ 93   93 |  98/ 86  94  91 |  -0.0 ( 2.6) |  11.7 |    1 |  -25.5 |   57 |  -43.6 |  -43.9 | 80/168 |   2.1 |    2
+  275-279  9883 |  85/ 89/ 93   92 |  98/ 87  94  91 |  -0.0 ( 2.7) |  11.5 |    2 |  -26.7 |   63 |  -43.8 |  -45.7 | 80/167 |   2.5 |    1
+  280-284  9993 |  84/ 87/ 91   90 |  98/ 82  91  89 |  -0.0 ( 2.7) |  10.7 |    4 |  -26.5 |   63 |  -44.3 |  -47.1 | 80/159 |   3.2 |    1
+  285-289 10128 |  81/ 85/ 89   89 |  98/ 42  45  96 |   0.0 ( 5.1) |   9.2 |   11 |  -26.9 |   65 |  -44.4 |  -59.2 | 115/186 |   4.0 |    1
+  290-294 10268 |  74/ 79/ 84   85 |  82/  0   1  82 |   0.0 (10.0) |   8.3 |   19 |  -29.5 |   78 |  -41.0 |  -43.2 | 34/135 |   4.8 |    0
+  295-299 10362 |  65/ 71/ 77   79 |   5/  0   0   5 |   6.1 (18.0) |  10.4 |   23 |  -32.5 |   90 |  -34.6 |  -33.6 | 0/0 |   5.5 |    1
+  300-304 10479 |  55/ 61/ 69   69 |   0/  0   0   0 |  22.2 (25.8) |  11.1 |   19 |  -30.2 |   79 |  -30.1 |  -30.0 | 0/0 |   5.6 |    1
+  305-309 10586 |  46/ 53/ 62   56 |   0/  0   0   0 |  30.0 (33.0) |  10.2 |   17 |  -27.9 |   67 |  -27.0 |  -27.3 | 0/0 |   5.6 |    1
+  310-314 10668 |  38/ 45/ 57   43 |   0/  0   0   0 |  30.0 (39.2) |   7.6 |   11 |  -22.8 |   46 |  -23.5 |  -22.3 | 0/0 |   6.8 |    0
+  315-319 10785 |  31/ 38/ 51   35 |   0/  0   0   0 |  30.0 (43.0) |   6.4 |    7 |  -19.9 |   37 |  -19.5 |  -20.1 | 0/0 |   7.7 |    0
+  320-324 10903 |  24/ 31/ 44   30 |   0/  0   0   0 |  30.0 (44.9) |   5.7 |    4 |  -14.1 |   24 |  -15.7 |  -14.9 | 0/0 |   7.6 |    0
+
+== GM by segment (settled rows)
+-- desc1 frames 0-29: n 39569
+   lean p10/50/90 47.4/71.0/84.5 deg (ref p50 76.8, range 43-87); lean - ref(f) p10/50/90 -12.2/-4.0/2.2
+   hands < 5 mm from the floor any/both/L/R 38.4/32.2/34.6/35.9%; hand low z cm p10/50/90 -0.0/9.6/29.9 (ref 12.0); penetration (< 0) any 23%, depth p1 -0.03 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-ownthigh 0.2, hand-ownshin 1.2, hand-otherleg 0.5, forearm-leg 3.3, upperarm-leg 2.1
+   pelvis z cm p50 49.8 (ref 48.4); CoM - feet hull margin cm p10/50/90 -1.6/2.5/6.6 (ref 4.2), with planted hands 0.9/6.0/18.4; CoM ahead of the toe line 7.0% (by p50 -5.3 cm)
+   tracking error (post-step): hands cm p50 10.1, elbows 7.3, shoulders 3.8, pelvis 3.2, feet 5.9; torso pos 10.8 cm, torso ori 9.5 deg
+-- hold1 frames 30-59: n 44953
+   lean p10/50/90 80.4/83.7/87.4 deg (ref p50 86.5, range 86-89); lean - ref(f) p10/50/90 -7.1/-3.1/0.8
+   hands < 5 mm from the floor any/both/L/R 98.4/77.0/86.1/89.3%; hand low z cm p10/50/90 -0.0/-0.0/0.0 (ref 2.9); penetration (< 0) any 54%, depth p1 -0.01 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-otherleg 1.5, forearm-leg 4.1, upperarm-leg 3.5, trunk-leg 0.1
+   pelvis z cm p50 47.5 (ref 43.5); CoM - feet hull margin cm p10/50/90 -0.7/1.9/4.4 (ref 4.3), with planted hands 9.6/15.9/18.2; CoM ahead of the toe line 3.4% (by p50 -5.4 cm)
+   tracking error (post-step): hands cm p50 8.9, elbows 6.8, shoulders 4.0, pelvis 4.9, feet 6.2; torso pos 11.1 cm, torso ori 9.0 deg
+-- rise1 frames 60-104: n 75597
+   lean p10/50/90 24.0/50.3/78.3 deg (ref p50 54.5, range 23-90); lean - ref(f) p10/50/90 -12.9/-4.9/5.9
+   hands < 5 mm from the floor any/both/L/R 13.1/0.2/0.2/13.1%; hand low z cm p10/50/90 0.0/30.0/30.0 (ref 48.1); penetration (< 0) any 3%, depth p1 -0.00 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-ownthigh 5.6, hand-ownshin 6.4, hand-hip 0.1, hand-otherleg 0.4, forearm-leg 11.8, upperarm-leg 0.6, arm-arm 0.2
+   pelvis z cm p50 59.2 (ref 62.3); CoM - feet hull margin cm p10/50/90 0.7/4.2/7.0 (ref 4.8), with planted hands 0.9/4.7/9.3; CoM ahead of the toe line 1.7% (by p50 -7.5 cm)
+   tracking error (post-step): hands cm p50 10.6, elbows 6.5, shoulders 4.2, pelvis 4.4, feet 6.7; torso pos 11.7 cm, torso ori 10.8 deg
+-- carry frames 105-209: n 187043
+   lean p10/50/90 5.7/11.4/18.3 deg (ref p50 13.8, range 11-23); lean - ref(f) p10/50/90 -8.5/-2.8/3.5
+   hands < 5 mm from the floor any/both/L/R 0.0/0.0/0.0/0.0%; hand low z cm p10/50/90 30.0/30.0/30.0 (ref 61.2); penetration (< 0) any 0%, depth p1 30.00 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-ownthigh 0.1, hand-hip 0.1, forearm-leg 1.7, arm-arm 0.5, leg-leg 0.1
+   pelvis z cm p50 62.5 (ref 62.3); CoM - feet hull margin cm p10/50/90 -0.5/4.7/7.6 (ref 3.5), with planted hands -0.5/4.7/7.6; CoM ahead of the toe line 1.2% (by p50 -16.8 cm)
+   tracking error (post-step): hands cm p50 7.6, elbows 6.7, shoulders 3.6, pelvis 3.4, feet 10.7; torso pos 17.8 cm, torso ori 9.1 deg
+-- desc2 frames 210-254: n 80955
+   lean p10/50/90 23.9/53.1/89.9 deg (ref p50 64.0, range 24-93); lean - ref(f) p10/50/90 -15.7/-7.0/1.8
+   hands < 5 mm from the floor any/both/L/R 19.0/16.1/17.6/17.4%; hand low z cm p10/50/90 -0.0/30.0/30.0 (ref 33.9); penetration (< 0) any 12%, depth p1 -0.01 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-ownthigh 0.4, hand-ownshin 0.3, hand-otherleg 0.2, forearm-leg 1.0, upperarm-leg 0.3, trunk-leg 0.1
+   pelvis z cm p50 56.3 (ref 59.8); CoM - feet hull margin cm p10/50/90 -0.6/5.1/8.5 (ref 5.3), with planted hands 1.6/6.7/16.1; CoM ahead of the toe line 3.4% (by p50 -9.6 cm)
+   tracking error (post-step): hands cm p50 9.4, elbows 7.0, shoulders 4.0, pelvis 2.9, feet 9.1; torso pos 20.5 cm, torso ori 11.2 deg
+-- hold2 frames 255-284: n 57829
+   lean p10/50/90 85.6/89.6/93.5 deg (ref p50 93.3, range 90-94); lean - ref(f) p10/50/90 -6.8/-3.3/0.5
+   hands < 5 mm from the floor any/both/L/R 98.3/85.8/91.7/92.4%; hand low z cm p10/50/90 -0.0/-0.0/0.0 (ref 2.6); penetration (< 0) any 61%, depth p1 -0.01 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.1, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-otherleg 2.2, forearm-leg 3.1, upperarm-leg 3.2, trunk-leg 0.5
+   pelvis z cm p50 51.3 (ref 49.2); CoM - feet hull margin cm p10/50/90 -1.0/2.2/5.3 (ref 4.2), with planted hands 10.3/15.6/18.1; CoM ahead of the toe line 3.0% (by p50 -6.8 cm)
+   tracking error (post-step): hands cm p50 7.2, elbows 5.4, shoulders 2.8, pelvis 3.2, feet 7.4; torso pos 19.1 cm, torso ori 7.6 deg
+-- rise2 frames 285-324: n 84179
+   lean p10/50/90 32.4/58.3/83.5 deg (ref p50 62.6, range 29-90); lean - ref(f) p10/50/90 -10.3/-3.3/8.2
+   hands < 5 mm from the floor any/both/L/R 22.5/5.2/5.5/22.2%; hand low z cm p10/50/90 0.0/28.3/30.0 (ref 29.6); penetration (< 0) any 9%, depth p1 -0.01 cm
+   other geoms < 5 mm from the floor (% rows): forearm 0.0, upperarm 0.0, knee_shin 0.0, thigh_hip 0.0, pelvis 0.0, torso 0.0, head 0.0
+   self contacts < 5 mm (% rows): hand-ownthigh 2.3, hand-ownshin 3.1, hand-hip 1.2, hand-otherleg 2.4, forearm-leg 7.5, upperarm-leg 0.7
+   pelvis z cm p50 53.3 (ref 59.0); CoM - feet hull margin cm p10/50/90 2.6/6.1/8.6 (ref 4.0), with planted hands 3.7/7.0/10.1; CoM ahead of the toe line 0.5% (by p50 -9.6 cm)
+   tracking error (post-step): hands cm p50 11.0, elbows 7.6, shoulders 5.6, pelvis 5.6, feet 6.9; torso pos 18.9 cm, torso ori 11.8 deg
+
+== (1b) GM per stoop, whole-stoop episodes (late 40 %; reset >= 30 steps before the stoop starts)
+-- stoop1 frames 0-104 (2.10 s): 1237 stoops started settled; completed 91.7%, terminated inside 8.6% (term frames p10/50/90 14/76/99)
+   reference: hands within 5 cm of the floor frames 22-56 (35 frames = 0.70 s); ref lean back below 60 deg at frame 80; ref peak lean 90
+   completed stoops: hand contact (<5 mm) any 0.82/0.94/1.02 s, both 0.47/0.68/0.80 s, longest continuous any 0.66/0.94/1.02 s; stoops with no contact 0.0%
+   first contact frame p10/50/90 15/19/23, last contact (lift-off) frame 64/65/66 (ref near-floor ends 56), lean at lift-off 73/77/80 deg; contact share in the rise frames 60-104 11/13/16%; hands still down in the last 5 frames of the rise 0.0%
+   lean back below 60 deg at frame p10/50/90 73/76/81 (ref 80; lag p50 -4 frames); never below 60 in the stoop 0.0%; peak lean p10/50/90 83.8/86.3/89.6 (ref 90)
+-- stoop2 frames 210-324 (2.30 s): 1759 stoops started settled; completed 82.4%, terminated inside 17.7% (term frames p10/50/90 214/247/313)
+   reference: hands within 5 cm of the floor frames 252-287 (36 frames = 0.72 s); ref lean back below 60 deg at frame 306; ref peak lean 94
+   completed stoops: hand contact (<5 mm) any 0.84/0.96/1.06 s, both 0.52/0.72/0.86 s, longest continuous any 0.72/0.94/1.06 s; stoops with no contact 0.0%
+   first contact frame p10/50/90 242/246/252, last contact (lift-off) frame 292/293/295 (ref near-floor ends 287), lean at lift-off 74/77/81 deg; contact share in the rise frames 285-324 20/22/28%; hands still down in the last 5 frames of the rise 0.0%
+   lean back below 60 deg at frame p10/50/90 300/303/309 (ref 306; lag p50 -3 frames); never below 60 in the stoop 0.6%; peak lean p10/50/90 89.8/92.8/96.1 (ref 94)
+
+== (2) GM waist pitch and hand load (settled rows, ID valid), kp 40 / kd 5, effort 48, target bound +-0.64 rad
+-- hold1: n 44953, hand contact 98%, waist q deg p10/50/90 8.6/11.6/14.3 (stop 18.0), at stop (q >= 0.305) 0.3%
+   target (default + b + a) deg p10/50/90 -35.1/-28.3/-6.5; action on the -0.64 bound 2.4%
+   commanded Nm p10/50/90 -34.8/-26.2/-11.7; |cmd| > 24: 60.2%, > 36: 6.6%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 15.6%; at 48: 0.0%
+   demand without contact: static p10/50/90 -46.1/-44.4/-42.9, interval ID -69.7/-46.9/-26.8 Nm
+   [contact, off stop] n 44118: ID - cmd p10/50/90 -43.9/-22.0/-5.1, static - cmd -32.4/-18.3/-9.5
+   [no contact, off stop] n 707: ID - cmd -26.6/-1.7/4.7, static - cmd -44.8/-22.1/-9.1
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 30/95/180 N (L 37 / R 46), LSQ 20/91/178 N, waist-only (ID - cmd)/lever 16/68/140 N (lever p50 -32.7 cm); share of body weight (412 N) p50 23%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.09/5.63 -> LSQ 1.51/2.25 -> NNLS 1.54/2.28; no-contact rows res0 2.61/5.38
+   wrist p/r commanded at the 2.2 Nm clip 46% of joint-rows; elbow |cmd| p50/p95 2.3/7.3 (24); shoulder pitch 5.0/15.0 (36)
+-- rise1: n 75597, hand contact 13%, waist q deg p10/50/90 2.1/8.6/13.4 (stop 18.0), at stop (q >= 0.305) 0.4%
+   target (default + b + a) deg p10/50/90 -36.4/-32.3/-8.2; action on the -0.64 bound 13.7%
+   commanded Nm p10/50/90 -36.3/-25.8/-6.7; |cmd| > 24: 56.6%, > 36: 10.9%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 25.8%; at 48: 0.1%
+   demand without contact: static p10/50/90 -42.6/-30.3/-18.3, interval ID -48.6/-26.9/-6.0 Nm
+   [contact, off stop] n 9864: ID - cmd p10/50/90 -62.5/-28.6/1.7, static - cmd -26.6/-16.6/-7.7
+   [no contact, off stop] n 65438: ID - cmd -8.4/-0.7/6.3, static - cmd -16.6/-4.2/5.1
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 15/93/195 N (L 0 / R 92), LSQ 11/92/195 N, waist-only (ID - cmd)/lever -6/93/209 N (lever p50 -30.1 cm); share of body weight (412 N) p50 22%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.40/5.93 -> LSQ 2.10/2.93 -> NNLS 2.10/2.95; no-contact rows res0 2.60/3.32
+   wrist p/r commanded at the 2.2 Nm clip 36% of joint-rows; elbow |cmd| p50/p95 2.3/6.9 (24); shoulder pitch 5.2/17.4 (36)
+-- hold2: n 57829, hand contact 98%, waist q deg p10/50/90 8.7/11.6/14.4 (stop 18.0), at stop (q >= 0.305) 0.3%
+   target (default + b + a) deg p10/50/90 -35.0/-28.3/-6.8; action on the -0.64 bound 2.0%
+   commanded Nm p10/50/90 -34.9/-26.2/-11.7; |cmd| > 24: 60.1%, > 36: 7.2%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 15.9%; at 48: 0.0%
+   demand without contact: static p10/50/90 -45.3/-43.8/-42.1, interval ID -63.8/-45.0/-26.7 Nm
+   [contact, off stop] n 56647: ID - cmd p10/50/90 -38.1/-19.7/-5.2, static - cmd -32.0/-17.6/-8.5
+   [no contact, off stop] n 983: ID - cmd -20.6/-1.9/3.8, static - cmd -45.9/-20.6/-7.8
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 27/81/167 N (L 33 / R 38), LSQ 14/77/165 N, waist-only (ID - cmd)/lever 16/61/122 N (lever p50 -32.4 cm); share of body weight (412 N) p50 20%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.02/5.51 -> LSQ 1.42/2.18 -> NNLS 1.45/2.22; no-contact rows res0 2.56/4.88
+   wrist p/r commanded at the 2.2 Nm clip 49% of joint-rows; elbow |cmd| p50/p95 2.6/7.3 (24); shoulder pitch 4.9/14.5 (36)
+-- rise2: n 81990, hand contact 23%, waist q deg p10/50/90 2.9/8.9/13.9 (stop 18.0), at stop (q >= 0.305) 1.4%
+   target (default + b + a) deg p10/50/90 -36.5/-33.0/-12.6; action on the -0.64 bound 14.0%
+   commanded Nm p10/50/90 -37.0/-27.0/-9.3; |cmd| > 24: 61.4%, > 36: 12.8%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 28.4%; at 48: 0.1%
+   demand without contact: static p10/50/90 -43.7/-28.8/-17.2, interval ID -58.1/-29.3/-9.3 Nm
+   [contact, off stop] n 18909: ID - cmd p10/50/90 -50.6/-26.6/-1.2, static - cmd -26.1/-15.1/-5.0
+   [no contact, off stop] n 61965: ID - cmd -8.1/-0.4/7.0, static - cmd -13.7/-0.9/8.9
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 15/83/173 N (L 0 / R 77), LSQ 2/80/170 N, waist-only (ID - cmd)/lever 5/92/184 N (lever p50 -28.3 cm); share of body weight (412 N) p50 20%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.32/6.21 -> LSQ 1.99/3.63 -> NNLS 2.01/3.68; no-contact rows res0 2.59/3.17
+   wrist p/r commanded at the 2.2 Nm clip 38% of joint-rows; elbow |cmd| p50/p95 2.3/8.8 (24); shoulder pitch 6.6/21.8 (36)
+-- desc1: n 39569, hand contact 38%, waist q deg p10/50/90 5.0/10.1/13.7 (stop 18.0), at stop (q >= 0.305) 0.2%
+   target (default + b + a) deg p10/50/90 -35.1/-27.4/-0.4; action on the -0.64 bound 2.9%
+   commanded Nm p10/50/90 -35.8/-25.5/-6.4; |cmd| > 24: 55.4%, > 36: 9.4%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 22.8%; at 48: 0.0%
+   demand without contact: static p10/50/90 -44.9/-41.4/-30.2, interval ID -77.7/-31.9/-10.6 Nm
+   [contact, off stop] n 15110: ID - cmd p10/50/90 -76.2/-29.7/-8.2, static - cmd -38.1/-18.0/-8.0
+   [no contact, off stop] n 24375: ID - cmd -8.6/-0.2/6.3, static - cmd -27.9/-11.5/-1.2
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 39/128/266 N (L 59 / R 69), LSQ 30/127/265 N, waist-only (ID - cmd)/lever 26/94/253 N (lever p50 -31.9 cm); share of body weight (412 N) p50 31%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.62/8.47 -> LSQ 1.47/3.25 -> NNLS 1.49/3.27; no-contact rows res0 2.54/3.18
+   wrist p/r commanded at the 2.2 Nm clip 42% of joint-rows; elbow |cmd| p50/p95 2.2/6.5 (24); shoulder pitch 5.2/15.6 (36)
+-- desc2: n 80955, hand contact 19%, waist q deg p10/50/90 0.9/8.2/13.1 (stop 18.0), at stop (q >= 0.305) 0.1%
+   target (default + b + a) deg p10/50/90 -35.1/-28.4/-3.8; action on the -0.64 bound 2.5%
+   commanded Nm p10/50/90 -35.6/-24.8/-6.6; |cmd| > 24: 53.1%, > 36: 9.1%, >= 0.97 x PD ceiling 40(0.64 + q_obs): 26.6%; at 48: 0.0%
+   demand without contact: static p10/50/90 -45.1/-35.4/-18.0, interval ID -62.6/-27.4/-8.1 Nm
+   [contact, off stop] n 15307: ID - cmd p10/50/90 -102.5/-33.9/-11.2, static - cmd -41.4/-19.0/-8.1
+   [no contact, off stop] n 65563: ID - cmd -7.5/-0.1/6.4, static - cmd -22.2/-7.0/6.2
+   implied hand-floor force (contact rows, off stop): NNLS Fz sum p10/50/90 45/134/290 N (L 61 / R 71), LSQ 36/133/288 N, waist-only (ID - cmd)/lever 34/100/297 N (lever p50 -34.2 cm); share of body weight (412 N) p50 33%
+   fit (weighted RMS, 17 upper-body dofs): no force 4.92/10.10 -> LSQ 1.47/4.47 -> NNLS 1.48/4.50; no-contact rows res0 2.55/3.07
+   wrist p/r commanded at the 2.2 Nm clip 38% of joint-rows; elbow |cmd| p50/p95 2.1/6.5 (24); shoulder pitch 4.7/13.9 (36)
+  waist-pitch load share in the holds (contact rows, off stop): hands' moment = static demand - commanded
+   hold1: hands carry p10/50/90 22/41/73% of the static waist moment; motor 27/59/78%
+   hold2: hands carry p10/50/90 20/40/73% of the static waist moment; motor 27/60/80%
+
+== hand force per completed stoop (rows of whole stoops present in the raw set)
+  stoop1: 1134 stoops; hand-force impulse p10/50/90 85/106/131 N s, per-stoop p90 force 127/153/183 N, time with a hand down 0.82/0.94/1.02 s
+  stoop2: 1450 stoops; hand-force impulse p10/50/90 78/99/123 N s, per-stoop p90 force 109/135/164 N, time with a hand down 0.84/0.96/1.06 s
+
+== (3) reward per step by strategy (rebuilt terms, weighted: dt x w x r; 'undes' = dataset reward - rebuild = -0.01 x bodies with undesired contact); holds = frames 30-59, 255-284, settled, non-terminal rows
+  set                                           n  lean  handz |   gpos   gori   bpos   bori    lin    ang |  track   arate   limit   undes |  total   data | undes>0 % | err: torso cm / deg, hands cm, body cm, body-ori deg
+  X2 GM holds, hands down                  101036  87.1   -0.0 | 0.0141 0.0083 0.0384 0.0113 0.0177 0.0123 | 0.1020 -0.0268 -0.0019 -0.0003 | 0.0730 0.0730 |   2.1 | 14.7 /  8.1,  8.0,  5.2, 14.3
+  X2 GM holds, no hand down                  1694  82.1    1.3 | 0.0135 0.0073 0.0379 0.0109 0.0149 0.0104 | 0.0950 -0.0280 -0.0015 -0.0006 | 0.0649 0.0649 |   3.0 | 15.8 / 11.9,  9.0,  5.9, 15.0
+  X2 GM rises, hands down                   28803  81.8    0.0 | 0.0137 0.0054 0.0369 0.0082 0.0124 0.0077 | 0.0844 -0.0303 -0.0028 -0.0018 | 0.0495 0.0495 |   9.0 | 15.2 / 18.6, 12.6,  7.4, 18.5
+  X2 GM rises, no hand down                128561  49.2   30.0 | 0.0142 0.0074 0.0375 0.0101 0.0085 0.0059 | 0.0835 -0.0268 -0.0021 -0.0018 | 0.0528 0.0528 |  10.9 | 14.5 / 10.2, 10.4,  6.4, 16.5
+  X2 W48 holds (same ref, hand penalty)     99164  58.0   13.1 | 0.0136 0.0014 0.0347 0.0090 0.0170 0.0118 | 0.0874 -0.0258 -0.0028 -0.0014 | 0.0574 0.0574 |   6.1 | 15.8 / 34.9, 16.4,  9.7, 17.9
+  X2 W48 rises                             151168  55.1   30.0 | 0.0135 0.0065 0.0374 0.0105 0.0107 0.0073 | 0.0860 -0.0262 -0.0020 -0.0012 | 0.0565 0.0565 |   5.2 | 15.9 / 13.3,  9.9,  6.4, 16.1
+  G1 late holds (shallow)                   83519  50.5   22.9 | 0.0135 0.0007 0.0295 0.0051 0.0172 0.0101 | 0.0759 -0.0261 -0.0034 -0.0249 | 0.0215 0.0215 |  82.0 | 16.1 / 43.7, 21.8, 14.7, 24.3
+  G1 late rises                            117399  45.5   30.0 | 0.0141 0.0053 0.0369 0.0108 0.0117 0.0067 | 0.0854 -0.0271 -0.0005 -0.0028 | 0.0549 0.0549 |  17.8 | 14.4 / 16.2,  8.8,  6.2, 15.9
+  G1 it 3000-5919 holds, lean >= 75          8275  81.0   18.5 | 0.0097 0.0070 0.0283 0.0043 0.0128 0.0057 | 0.0678 -0.0326 -0.0020 -0.0066 | 0.0266 0.0266 |  27.6 | 25.1 / 12.8, 20.2, 17.5, 25.2
+  G1 it 3000-5919 holds, lean < 60            765  57.1   23.8 | 0.0137 0.0013 0.0284 0.0058 0.0165 0.0093 | 0.0749 -0.0224 -0.0014 -0.0104 | 0.0407 0.0407 |  47.7 | 16.0 / 33.3, 22.9, 15.3, 24.1
+  (max per step: tracking 0.02 x 6.5 = 0.130)
+
+  GM holds: undesired-contact count k (residual) vs geometry: share of rows with k >= 1 2.1%; among k >= 1 rows: forearm-floor < 5 mm 1%, knee/shin-floor 0%, any self contact 86%; among k = 0 rows: forearm-floor 0%, self contact 6%
+
+== reward landscape in the holds by trunk lean (settled non-terminal rows): per-step tracking reward (weighted sum), body-pos term, hand error, undesired, hazard (bad tracking per 100 steps over all hold rows of the bin)
+  X2 GM
+    lean  65- 75: n    111 ( 0.1%) track 0.0878 (bpos 0.0370, gori 0.0050, bori 0.0086) arate -0.0281 undes -0.0012 | hands cm: z p50   2.8, err p50  10.9 | pelvis z  46.2 | CoM-feet margin p50   5.5 cm, ahead of toes  0.0% | hazard  1.77
+    lean  75- 85: n  34513 (33.6%) track 0.1024 (bpos 0.0382, gori 0.0080, bori 0.0105) arate -0.0273 undes -0.0003 | hands cm: z p50  -0.0, err p50   8.9 | pelvis z  47.2 | CoM-feet margin p50   2.2 cm, ahead of toes  1.9% | hazard  0.03
+    lean  85- 95: n  65331 (63.6%) track 0.1018 (bpos 0.0385, gori 0.0085, bori 0.0117) arate -0.0267 undes -0.0003 | hands cm: z p50  -0.0, err p50   7.4 | pelvis z  50.9 | CoM-feet margin p50   2.0 cm, ahead of toes  3.6% | hazard  0.03
+    lean  95-130: n   2774 ( 2.7%) track 0.0976 (bpos 0.0380, gori 0.0075, bori 0.0108) arate -0.0237 undes -0.0019 | hands cm: z p50  -0.0, err p50   7.8 | pelvis z  53.2 | CoM-feet margin p50   0.1 cm, ahead of toes  9.2% | hazard  0.68
+  X2 W48
+    lean  30- 45: n   4697 ( 4.7%) track 0.0828 (bpos 0.0336, gori 0.0002, bori 0.0058) arate -0.0264 undes -0.0007 | hands cm: z p50  14.2, err p50  17.8 | pelvis z  37.2 | CoM-feet margin p50   8.0 cm, ahead of toes  0.0% | hazard  0.30
+    lean  45- 55: n  31931 (32.2%) track 0.0860 (bpos 0.0340, gori 0.0005, bori 0.0078) arate -0.0259 undes -0.0010 | hands cm: z p50  14.4, err p50  17.5 | pelvis z  40.4 | CoM-feet margin p50   8.1 cm, ahead of toes  0.0% | hazard  0.11
+    lean  55- 65: n  41232 (41.5%) track 0.0873 (bpos 0.0346, gori 0.0013, bori 0.0093) arate -0.0255 undes -0.0016 | hands cm: z p50  13.6, err p50  16.3 | pelvis z  44.9 | CoM-feet margin p50   7.8 cm, ahead of toes  0.1% | hazard  0.10
+    lean  65- 75: n  18797 (18.9%) track 0.0910 (bpos 0.0361, gori 0.0030, bori 0.0110) arate -0.0257 undes -0.0022 | hands cm: z p50  10.0, err p50  13.4 | pelvis z  46.5 | CoM-feet margin p50   7.5 cm, ahead of toes  0.4% | hazard  0.18
+    lean  75- 85: n   2219 ( 2.2%) track 0.0919 (bpos 0.0369, gori 0.0054, bori 0.0108) arate -0.0264 undes -0.0003 | hands cm: z p50   6.2, err p50  13.1 | pelvis z  47.8 | CoM-feet margin p50   6.5 cm, ahead of toes  2.2% | hazard  0.85
+    lean  85- 95: n    266 ( 0.3%) track 0.0840 (bpos 0.0360, gori 0.0072, bori 0.0091) arate -0.0338 undes -0.0033 | hands cm: z p50   5.5, err p50  14.1 | pelvis z  53.1 | CoM-feet margin p50   0.7 cm, ahead of toes  4.9% | hazard  3.62
+    lean  95-130: n    147 ( 0.1%) track 0.0708 (bpos 0.0334, gori 0.0042, bori 0.0057) arate -0.0472 undes -0.0031 | hands cm: z p50   4.8, err p50  15.6 | pelvis z  59.2 | CoM-feet margin p50  -3.3 cm, ahead of toes  0.7% | hazard 13.53
+  G1 late
+    lean  30- 45: n   6389 ( 7.6%) track 0.0763 (bpos 0.0286, gori 0.0001, bori 0.0036) arate -0.0236 undes -0.0164 | hands cm: z p50  24.0, err p50  22.4 | pelvis z  51.4 | CoM-feet margin p50   6.9 cm, ahead of toes  0.0% | hazard  0.62
+    lean  45- 55: n  63433 (76.0%) track 0.0766 (bpos 0.0295, gori 0.0003, bori 0.0052) arate -0.0259 undes -0.0267 | hands cm: z p50  23.1, err p50  21.8 | pelvis z  53.6 | CoM-feet margin p50   4.9 cm, ahead of toes  0.6% | hazard  0.56
+    lean  55- 65: n   8622 (10.3%) track 0.0754 (bpos 0.0302, gori 0.0010, bori 0.0063) arate -0.0268 undes -0.0289 | hands cm: z p50  21.9, err p50  21.3 | pelvis z  56.4 | CoM-feet margin p50   0.8 cm, ahead of toes 24.9% | hazard  1.29
+    lean  65- 75: n   2621 ( 3.1%) track 0.0694 (bpos 0.0291, gori 0.0038, bori 0.0049) arate -0.0284 undes -0.0082 | hands cm: z p50  21.0, err p50  21.1 | pelvis z  60.8 | CoM-feet margin p50  -5.7 cm, ahead of toes 82.4% | hazard  3.78
+    lean  75- 85: n   1680 ( 2.0%) track 0.0666 (bpos 0.0287, gori 0.0065, bori 0.0033) arate -0.0323 undes -0.0039 | hands cm: z p50  19.1, err p50  19.8 | pelvis z  62.7 | CoM-feet margin p50  -9.9 cm, ahead of toes 95.1% | hazard  9.63
+    lean  85- 95: n    711 ( 0.9%) track 0.0650 (bpos 0.0288, gori 0.0079, bori 0.0022) arate -0.0364 undes -0.0049 | hands cm: z p50  16.2, err p50  19.0 | pelvis z  63.3 | CoM-feet margin p50 -12.9 cm, ahead of toes 98.7% | hazard 25.78
+  G1 it 3000-5919
+    lean  45- 55: n    204 ( 1.3%) track 0.0755 (bpos 0.0283, gori 0.0008, bori 0.0058) arate -0.0208 undes -0.0119 | hands cm: z p50  24.4, err p50  23.2 | pelvis z  56.5 | CoM-feet margin p50   2.2 cm, ahead of toes  3.4% | hazard  6.85
+    lean  55- 65: n   1842 (11.5%) track 0.0743 (bpos 0.0286, gori 0.0021, bori 0.0060) arate -0.0239 undes -0.0083 | hands cm: z p50  23.0, err p50  22.3 | pelvis z  59.3 | CoM-feet margin p50  -1.3 cm, ahead of toes 45.5% | hazard  2.90
+    lean  65- 75: n   5668 (35.4%) track 0.0727 (bpos 0.0286, gori 0.0044, bori 0.0058) arate -0.0267 undes -0.0060 | hands cm: z p50  21.2, err p50  21.1 | pelvis z  61.4 | CoM-feet margin p50  -5.5 cm, ahead of toes 85.7% | hazard  3.31
+    lean  75- 85: n   6286 (39.3%) track 0.0687 (bpos 0.0283, gori 0.0068, bori 0.0046) arate -0.0310 undes -0.0062 | hands cm: z p50  19.1, err p50  20.3 | pelvis z  62.8 | CoM-feet margin p50  -9.9 cm, ahead of toes 97.0% | hazard 11.76
+    lean  85- 95: n   1890 (11.8%) track 0.0650 (bpos 0.0283, gori 0.0080, bori 0.0033) arate -0.0371 undes -0.0077 | hands cm: z p50  16.5, err p50  19.9 | pelvis z  63.6 | CoM-feet margin p50 -13.0 cm, ahead of toes 99.1% | hazard 37.08
+
+== reach: straight-arm reach from the shoulder-roll origin vs its height (teacher holds, settled); slack > 0: a straight arm hanging down reaches the floor
+  straight reach from the shoulder-roll origin: X2 59.1 cm, G1 51.9 cm
+  X2 GM            lean  60- 75: n    112 shoulder z cm p50  59.8 slack p10/50/90 -4.6/-0.7/1.8 cm, hand low z p50   2.8 cm, pelvis z  46.0
+  X2 GM            lean  75- 90: n  75918 shoulder z cm p50  54.8 slack p10/50/90 2.9/4.4/5.8 cm, hand low z p50  -0.0 cm, pelvis z  48.9
+  X2 GM            lean  90-130: n  26700 shoulder z cm p50  53.6 slack p10/50/90 4.1/5.6/7.5 cm, hand low z p50  -0.0 cm, pelvis z  52.2
+  X2 W48           lean  30- 60: n  58028 shoulder z cm p50  66.6 slack p10/50/90 -10.9/-7.4/-4.0 cm, hand low z p50  14.3 cm, pelvis z  41.3
+  X2 W48           lean  60- 75: n  38629 shoulder z cm p50  65.2 slack p10/50/90 -9.2/-6.0/-2.1 cm, hand low z p50  11.5 cm, pelvis z  46.1
+  X2 W48           lean  75- 90: n   2403 shoulder z cm p50  60.1 slack p10/50/90 -4.0/-0.9/2.2 cm, hand low z p50   6.2 cm, pelvis z  48.0
+  X2 W48           lean  90-130: n    229 shoulder z cm p50  53.0 slack p10/50/90 2.1/6.1/10.0 cm, hand low z p50   5.1 cm, pelvis z  57.6
+  G1 late          lean  30- 60: n  76332 shoulder z cm p50  72.6 slack p10/50/90 -22.7/-20.7/-19.0 cm, hand low z p50  23.1 cm, pelvis z  53.6
+  G1 late          lean  60- 75: n   4733 shoulder z cm p50  71.9 slack p10/50/90 -22.1/-20.0/-17.7 cm, hand low z p50  21.3 cm, pelvis z  59.7
+  G1 late          lean  75- 90: n   2192 shoulder z cm p50  67.9 slack p10/50/90 -18.5/-16.0/-13.0 cm, hand low z p50  18.5 cm, pelvis z  62.8
+  G1 late          lean  90-130: n    262 shoulder z cm p50  62.2 slack p10/50/90 -12.3/-10.3/-7.7 cm, hand low z p50  14.3 cm, pelvis z  63.3
+  G1 it 3000-5919  lean  30- 60: n    765 shoulder z cm p50  74.3 slack p10/50/90 -23.5/-22.4/-21.2 cm, hand low z p50  23.8 cm, pelvis z  57.8
+  G1 it 3000-5919  lean  60- 75: n   6949 shoulder z cm p50  71.9 slack p10/50/90 -22.0/-20.1/-18.1 cm, hand low z p50  21.5 cm, pelvis z  61.1
+  G1 it 3000-5919  lean  75- 90: n   7724 shoulder z cm p50  68.2 slack p10/50/90 -18.5/-16.3/-13.5 cm, hand low z p50  18.7 cm, pelvis z  63.0
+  G1 it 3000-5919  lean  90-130: n    551 shoulder z cm p50  63.1 slack p10/50/90 -13.2/-11.3/-9.1 cm, hand low z p50  14.8 cm, pelvis z  63.9
+  X2 ref hold1: lean 87, shoulder z 50.6 cm (pitch origin), slack ~ 8.6 cm, hand low z 2.9 cm, pelvis z 43.5, CoM-feet margin 4.3 cm
+  X2 ref hold2: lean 93, shoulder z 51.4 cm (pitch origin), slack ~ 7.8 cm, hand low z 2.6 cm, pelvis z 49.2, CoM-feet margin 4.2 cm
+  G1 ref hold1: lean 88, shoulder z 48.7 cm (pitch origin), slack ~ 3.2 cm, hand low z 1.8 cm, pelvis z 45.9, CoM-feet margin 0.3 cm
+  G1 ref hold2: lean 96, shoulder z 50.9 cm (pitch origin), slack ~ 1.0 cm, hand low z 1.8 cm, pelvis z 51.6, CoM-feet margin -0.8 cm
+
+== bad-tracking terminations in the holds: which criterion is over its threshold at the terminal (final, pre-reset) state
+  X2 GM holds: n 52 terminal rows; over threshold: wrist pos > 0.25 m 10%, ankle 48%, anchor pos > 0.5 44%, projected gravity > 0.8 0%, none 0%; terminal lean p50 91, wrist err p50 14 cm
+     non-terminal settled rows of the same set: wrist err p50/p90/p99 10/14/17 cm, projected-gravity diff p99 0.19
+  X2 GM rises: n 277 terminal rows; over threshold: wrist pos > 0.25 m 28%, ankle 40%, anchor pos > 0.5 33%, projected gravity > 0.8 1%, none 0%; terminal lean p50 65, wrist err p50 17 cm
+     non-terminal settled rows of the same set: wrist err p50/p90/p99 12/17/21 cm, projected-gravity diff p99 0.31
+  G1 late holds: n 1248 terminal rows; over threshold: wrist pos > 0.25 m 48%, ankle 46%, anchor pos > 0.5 4%, projected gravity > 0.8 3%, none 0%; terminal lean p50 72, wrist err p50 24 cm
+     non-terminal settled rows of the same set: wrist err p50/p90/p99 22/24/25 cm, projected-gravity diff p99 0.78
+  G1 it 3000-5919 holds: n 3007 terminal rows; over threshold: wrist pos > 0.25 m 45%, ankle 60%, anchor pos > 0.5 1%, projected gravity > 0.8 0%, none 0%; terminal lean p50 87, wrist err p50 24 cm
+     non-terminal settled rows of the same set: wrist err p50/p90/p99 22/24/25 cm, projected-gravity diff p99 0.57
+  X2 W48 holds: n 198 terminal rows; over threshold: wrist pos > 0.25 m 36%, ankle 37%, anchor pos > 0.5 26%, projected gravity > 0.8 3%, none 0%; terminal lean p50 66, wrist err p50 22 cm
+     non-terminal settled rows of the same set: wrist err p50/p90/p99 18/21/23 cm, projected-gravity diff p99 0.71

@@ -1507,25 +1507,49 @@ k1_23dof = RobotConfig(
 # the URDF/MJCF (src/holosoma/holosoma/data/robots/x2, scripts/build_x2_assets.py)
 # and x2_lab's X2_POLICY_JOINT_NAMES.
 #
-# PD gains, default pose and effort limits follow x2_lab (AimDK gains), except the waist
-# pitch/roll effort limit (see _X2_WAIST_MOTORS). Armature and joint friction come from
-# x2_lab's system identification (x2_sysid_params.yaml, 2026-10-16); joint velocity limits
-# from the official AgiBot X2 Ultra URDF v1.3.0 (nameplate "X2 Ultra", not "X2 Ultra -N").
+# Default pose and effort limits follow x2_lab, except the waist pitch/roll effort limit (see
+# _X2_WAIST_MOTORS). Joint friction comes from x2_lab's system identification
+# (x2_sysid_params.yaml, 2026-10-16); joint velocity limits from the official AgiBot X2 Ultra
+# URDF v1.3.0 (nameplate "X2 Ultra", not "X2 Ultra -N").
+#
+# Armature is the joint-side value of the AgiBot motor sheet (2026-08-23: rotor inertia x gear
+# ratio^2, as recorded in meetsitaram/GR00T-WholeBodyControl-X2
+# gear_sonic/config/robot_plant/x2_ultra.yaml). The sysid above resolved one group only (hip yaw:
+# 0.023-0.029, the sheet gives 0.0291); wrist pitch/roll are on neither source and keep an
+# estimate. PD gains follow the rule of the G1 and K1 configs, kp = armature * w_n^2 and
+# kd = 2 * zeta * armature * w_n (w_n = 2*pi*10 rad/s, zeta = 2), except the joints noted at the
+# gains below.
+#
+# Until 2026-12-07 this config used x2_lab's AimDK gains (kp 40-200) and the sysid armature
+# (0.026 / 0.003); runs and datasets made before then are not comparable with the current ones.
 # ---------------------------------------------------------------------------
+_X2_ARMATURE_PF90 = 6.06e-5 * 21.90582**2  # 0.029080: hips, knees, waist yaw
+_X2_ARMATURE_PF70 = 2.21e-5 * 20.0**2  # 0.008840: ankle pitch, shoulder pitch / roll
+_X2_ARMATURE_PF52 = 8.3e-6 * 19.42856**2  # 0.003133: ankle roll, shoulder yaw, elbow, wrist yaw, waist pitch / roll
+
+_X2_NATURAL_FREQ = 10.0 * 2.0 * math.pi
+_X2_DAMPING_RATIO = 2.0
+_X2_STIFFNESS_PF90 = _X2_ARMATURE_PF90 * _X2_NATURAL_FREQ**2  # ~114.8
+_X2_STIFFNESS_PF70 = _X2_ARMATURE_PF70 * _X2_NATURAL_FREQ**2  # ~34.9
+_X2_STIFFNESS_PF52 = _X2_ARMATURE_PF52 * _X2_NATURAL_FREQ**2  # ~12.4
+_X2_DAMPING_PF90 = 2.0 * _X2_DAMPING_RATIO * _X2_ARMATURE_PF90 * _X2_NATURAL_FREQ  # ~7.31
+_X2_DAMPING_PF70 = 2.0 * _X2_DAMPING_RATIO * _X2_ARMATURE_PF70 * _X2_NATURAL_FREQ  # ~2.22
+_X2_DAMPING_PF52 = 2.0 * _X2_DAMPING_RATIO * _X2_ARMATURE_PF52 * _X2_NATURAL_FREQ  # ~0.79
+
 # Motor class: (effort [N m], velocity [rad/s], armature [kg m^2],
 #               Coulomb friction [N m], viscous friction [N m s/rad])
 _X2_MOTOR_PARAMS = {
-    "m118": (118.0, 11.936, 0.026, 0.95, 0.35),  # hips, knees, waist yaw (measured)
-    "m36": (36.0, 13.088, 0.003, 0.33, 0.12),  # ankle pitch, shoulder pitch/roll (measured)
-    "m24": (24.0, 15.077, 0.003, 0.33, 0.12),  # ankle roll, shoulder yaw, elbow, wrist yaw (measured)
-    "waist": (24.0, 13.088, 0.003, 0.33, 0.12),  # waist pitch/roll (not measured, see below)
+    "m118": (118.0, 11.936, _X2_ARMATURE_PF90, 0.95, 0.35),  # hips, knees, waist yaw (friction measured)
+    "m36": (36.0, 13.088, _X2_ARMATURE_PF70, 0.33, 0.12),  # ankle pitch, shoulder pitch/roll (friction measured)
+    "m24": (24.0, 15.077, _X2_ARMATURE_PF52, 0.33, 0.12),  # ankle roll, shoulder yaw, elbow, wrist yaw (measured)
+    "waist": (24.0, 13.088, _X2_ARMATURE_PF52, 0.33, 0.12),  # waist pitch/roll (friction not measured, see below)
     "m5": (2.2, 4.188, 0.001, 0.10, 0.02),  # wrist pitch/roll (estimated)
 }
 
 # Per-joint motor class in dof order.
 _X2_LEG_MOTORS = ["m118"] * 4 + ["m36", "m24"]  # hip_pitch, hip_roll, hip_yaw, knee, ankle_pitch, ankle_roll
-# Waist pitch/roll were not identified; they use the 24 Nm motor (AgiBot datasheet) and take
-# that group's measured dynamics. x2_lab and the official URDF v1.3.0 give 48 Nm for these
+# Waist pitch/roll friction was not identified; they use the 24 Nm motor (AgiBot datasheet) and
+# take that group's measured friction. x2_lab and the official URDF v1.3.0 give 48 Nm for these
 # two joints (x2_lab with armature 0.010); the velocity limit is the official one.
 _X2_WAIST_MOTORS = ["m118", "waist", "waist"]  # yaw, pitch, roll
 _X2_ARM_MOTORS = ["m36", "m36", "m24", "m24", "m24", "m5", "m5"]  # shoulder p/r/y, elbow, wrist y/p/r
@@ -1894,46 +1918,58 @@ x2_ultra_29dof = RobotConfig(
     contact_pairs_multiplier=16,
     control=RobotControlConfig(
         control_type="P",
-        # Keys are matched as substrings of the dof name (without "_joint").
+        # Keys are matched as substrings of the dof name (without "_joint"). Gains follow the
+        # armature rule (see the X2 header above) except three groups, which take the gains of the
+        # vendor motion controller (STAND_DEFAULT, as recorded in the same GR00T-WholeBodyControl-X2
+        # repository's gear_sonic_deploy/configs/real_deploy_tuning/expressive.yaml):
+        # - Waist pitch / roll, kp 40 / kd 5. The rule assumes the joint moves about its armature;
+        #   here it carries the upper body (about 1.3 / 1.8 kg m^2, 430 / 580 times the armature)
+        #   and the rule's 12.4 / 0.79 leaves a damping ratio of about 0.1 on that load.
+        # - Ankle roll, kp 30 / kd 2. FastSAC keeps the PD target inside the joint range, so the
+        #   joint can ask at most kp * range: 3.2 Nm with the rule's 12.4 over +-0.262 rad, 7.9 Nm
+        #   with 30 (the G1 config reaches 7.5 Nm the same way). Waist pitch has the same bound:
+        #   12.6 Nm at kp 40 over +-0.314 rad, against a 24 Nm motor.
+        # Wrist pitch / roll are on no motor sheet and keep x2_lab's gains.
         stiffness={
-            "hip_pitch": 120.0,
-            "hip_roll": 100.0,
-            "hip_yaw": 100.0,
-            "knee": 150.0,
-            "ankle_pitch": 40.0,
-            "ankle_roll": 40.0,
-            "waist_yaw": 100.0,
-            "waist_pitch": 200.0,
-            "waist_roll": 200.0,
-            "shoulder_pitch": 50.0,
-            "shoulder_roll": 50.0,
-            "shoulder_yaw": 50.0,
-            "elbow": 50.0,
-            "wrist_yaw": 20.0,
+            "hip_pitch": _X2_STIFFNESS_PF90,
+            "hip_roll": _X2_STIFFNESS_PF90,
+            "hip_yaw": _X2_STIFFNESS_PF90,
+            "knee": _X2_STIFFNESS_PF90,
+            "ankle_pitch": _X2_STIFFNESS_PF70,
+            "ankle_roll": 30.0,
+            "waist_yaw": _X2_STIFFNESS_PF90,
+            "waist_pitch": 40.0,
+            "waist_roll": 40.0,
+            "shoulder_pitch": _X2_STIFFNESS_PF70,
+            "shoulder_roll": _X2_STIFFNESS_PF70,
+            "shoulder_yaw": _X2_STIFFNESS_PF52,
+            "elbow": _X2_STIFFNESS_PF52,
+            "wrist_yaw": _X2_STIFFNESS_PF52,
             "wrist_pitch": 20.0,
             "wrist_roll": 20.0,
         },
         damping={
-            "hip_pitch": 5.0,
-            "hip_roll": 4.0,
-            "hip_yaw": 4.0,
-            "knee": 5.0,
-            "ankle_pitch": 2.0,
+            "hip_pitch": _X2_DAMPING_PF90,
+            "hip_roll": _X2_DAMPING_PF90,
+            "hip_yaw": _X2_DAMPING_PF90,
+            "knee": _X2_DAMPING_PF90,
+            "ankle_pitch": _X2_DAMPING_PF70,
             "ankle_roll": 2.0,
-            "waist_yaw": 4.0,
+            "waist_yaw": _X2_DAMPING_PF90,
             "waist_pitch": 5.0,
             "waist_roll": 5.0,
-            "shoulder_pitch": 3.0,
-            "shoulder_roll": 3.0,
-            "shoulder_yaw": 3.0,
-            "elbow": 3.0,
-            "wrist_yaw": 2.0,
+            "shoulder_pitch": _X2_DAMPING_PF70,
+            "shoulder_roll": _X2_DAMPING_PF70,
+            "shoulder_yaw": _X2_DAMPING_PF52,
+            "elbow": _X2_DAMPING_PF52,
+            "wrist_yaw": _X2_DAMPING_PF52,
             "wrist_pitch": 2.0,
             "wrist_roll": 2.0,
         },
         # Per-joint scale = 0.25 * effort_limit / kp, the formula of x2_lab's
-        # X2_TRACKING_ACTION_SCALE. Waist pitch/roll differ from x2_lab (24 Nm here, 48 Nm
-        # there: scale 0.03 instead of 0.06), so policies do not transfer unchanged.
+        # X2_TRACKING_ACTION_SCALE. Only the PPO presets use it; with these gains the scales are
+        # not x2_lab's, so PPO policies do not transfer to the x2_lab contract unchanged. The WBT
+        # FastSAC and offline presets override it to 1.0, the loco FastSAC preset to a uniform 0.25.
         action_scale=0.25,
         action_scales_by_effort_limit_over_p_gain=True,
         action_clip_value=100.0,

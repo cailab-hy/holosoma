@@ -1,0 +1,24 @@
+== HP (bound 0.64)
+   desc1  tgt@bound  33.3% | q>0.9stop   1.9% | q p50 +0.041 p90 +0.172 | tau p50 -26.9 p5 -41.4 | |tau|>=48  1.1% | ceil p50 27.2 | hazard/100 rows: tgt@bound  0.16 (n 15223) vs not  0.34
+   hold1  tgt@bound  37.7% | q>0.9stop  13.5% | q p50 +0.166 p90 +0.309 | tau p50 -31.4 p5 -43.7 | |tau|>=48  2.2% | ceil p50 32.2 | hazard/100 rows: tgt@bound  0.09 (n 17363) vs not  0.38
+   rise1  tgt@bound  13.5% | q>0.9stop  10.0% | q p50 +0.169 p90 +0.282 | tau p50 -25.6 p5 -41.4 | |tau|>=48  1.5% | ceil p50 32.3 | hazard/100 rows: tgt@bound  0.13 (n 9843) vs not  0.20
+   carry  tgt@bound   0.3% | q>0.9stop   0.5% | q p50 +0.123 p90 +0.206 | tau p50 -10.2 p5 -31.1 | |tau|>=48  0.1% | ceil p50 30.5 | hazard/100 rows: tgt@bound  0.85 (n 468) vs not  0.41
+   desc2  tgt@bound  22.3% | q>0.9stop   1.4% | q p50 +0.047 p90 +0.170 | tau p50 -25.1 p5 -41.2 | |tau|>=48  1.1% | ceil p50 27.5 | hazard/100 rows: tgt@bound  0.36 (n 16079) vs not  0.51
+   hold2  tgt@bound  40.0% | q>0.9stop  19.6% | q p50 +0.197 p90 +0.314 | tau p50 -32.5 p5 -45.4 | |tau|>=48  3.1% | ceil p50 33.4 | hazard/100 rows: tgt@bound  0.14 (n 19070) vs not  0.33
+   rise2  tgt@bound  14.0% | q>0.9stop   5.4% | q p50 +0.155 p90 +0.251 | tau p50 -25.5 p5 -41.0 | |tau|>=48  1.1% | ceil p50 31.8 | hazard/100 rows: tgt@bound  0.14 (n 9590) vs not  0.22
+== GM (bound 0.64)
+   desc1  tgt@bound   4.2% | q>0.9stop   1.2% | q p50 +0.177 p90 +0.240 | tau p50 -25.3 p5 -40.8 | |tau|>=48  0.6% | ceil p50 32.7 | hazard/100 rows: tgt@bound  0.10 (n 2030) vs not  0.06
+   hold1  tgt@bound   3.5% | q>0.9stop   1.7% | q p50 +0.202 p90 +0.250 | tau p50 -26.2 p5 -39.6 | |tau|>=48  0.4% | ceil p50 33.7 | hazard/100 rows: tgt@bound  0.00 (n 1663) vs not  0.03
+   rise1  tgt@bound  17.2% | q>0.9stop   1.4% | q p50 +0.149 p90 +0.234 | tau p50 -25.6 p5 -40.9 | |tau|>=48  0.7% | ceil p50 31.6 | hazard/100 rows: tgt@bound  0.27 (n 13169) vs not  0.10
+   carry  tgt@bound   0.3% | q>0.9stop   0.2% | q p50 +0.080 p90 +0.179 | tau p50  -8.8 p5 -30.3 | |tau|>=48  0.1% | ceil p50 28.8 | hazard/100 rows: tgt@bound  0.53 (n 571) vs not  0.33
+   desc2  tgt@bound   3.7% | q>0.9stop   0.7% | q p50 +0.144 p90 +0.229 | tau p50 -24.6 p5 -40.6 | |tau|>=48  0.7% | ceil p50 31.4 | hazard/100 rows: tgt@bound  0.15 (n 2729) vs not  0.23
+   hold2  tgt@bound   3.1% | q>0.9stop   1.9% | q p50 +0.204 p90 +0.252 | tau p50 -26.1 p5 -39.9 | |tau|>=48  0.4% | ceil p50 33.7 | hazard/100 rows: tgt@bound  0.12 (n 1729) vs not  0.06
+   rise2  tgt@bound  17.1% | q>0.9stop   2.9% | q p50 +0.154 p90 +0.241 | tau p50 -26.6 p5 -41.4 | |tau|>=48  0.9% | ceil p50 31.7 | hazard/100 rows: tgt@bound  0.26 (n 13715) vs not  0.18
+== W48 (bound 0.886)
+   desc1  tgt@bound  24.7% | q>0.9stop   0.5% | q p50 -0.014 p90 +0.123 | tau p50 -32.2 p5 -47.7 | |tau|>=48  4.7% | ceil p50 34.9 | hazard/100 rows: tgt@bound  0.12 (n 11379) vs not  0.14
+   hold1  tgt@bound  49.4% | q>0.9stop   4.2% | q p50 +0.083 p90 +0.242 | tau p50 -38.3 p5 -51.3 | |tau|>=48 10.5% | ceil p50 38.7 | hazard/100 rows: tgt@bound  0.10 (n 23322) vs not  0.24
+   rise1  tgt@bound  26.4% | q>0.9stop   5.0% | q p50 +0.143 p90 +0.256 | tau p50 -35.6 p5 -50.9 | |tau|>=48  9.4% | ceil p50 41.1 | hazard/100 rows: tgt@bound  0.14 (n 19929) vs not  0.16
+   carry  tgt@bound   0.1% | q>0.9stop   0.3% | q p50 +0.090 p90 +0.185 | tau p50 -10.3 p5 -33.9 | |tau|>=48  0.3% | ceil p50 39.0 | hazard/100 rows: tgt@bound  4.49 (n 156) vs not  0.43
+   desc2  tgt@bound  20.7% | q>0.9stop   0.6% | q p50 +0.014 p90 +0.144 | tau p50 -31.9 p5 -47.7 | |tau|>=48  4.7% | ceil p50 36.0 | hazard/100 rows: tgt@bound  0.25 (n 15042) vs not  0.46
+   hold2  tgt@bound  53.8% | q>0.9stop   6.8% | q p50 +0.157 p90 +0.268 | tau p50 -41.3 p5 -53.1 | |tau|>=48 16.0% | ceil p50 41.7 | hazard/100 rows: tgt@bound  0.09 (n 25725) vs not  0.29
+   rise2  tgt@bound  22.5% | q>0.9stop   4.2% | q p50 +0.171 p90 +0.256 | tau p50 -36.1 p5 -50.9 | |tau|>=48  9.7% | ceil p50 42.3 | hazard/100 rows: tgt@bound  0.16 (n 15370) vs not  0.25

@@ -282,6 +282,54 @@ def feet_phase(env, swing_height: float = 0.08, tracking_sigma: float = 0.25) ->
     return torch.exp(-total_error / tracking_sigma)
 
 
+def penalty_feet_landing_vel(env, band_height: float = 0.05, vel_deadzone: float = 0.2) -> torch.Tensor:
+    """Penalize downward foot speed close to the ground (soft landing).
+
+    cost = sum_f w(h_f) * max(-vz_f - vel_deadzone, 0)^2,  w(h) = clip(1 - h / band_height, 0, 1)
+
+    h is the terrain-relative height of the ``foot_height_name`` bodies (ray cast, the same height
+    ``feet_phase`` uses) and vz their world vertical velocity. The weight ramps from 0 at
+    ``band_height`` to 1 on the ground, so the term acts on the last few centimetres of every descent
+    and not on the swing. It reads only kinematics, so it does not depend on the physics step or on
+    contact sensing.
+
+    Args:
+        env: The environment instance
+        band_height: Height (m) below which the descent speed is penalized
+        vel_deadzone: Downward speed (m/s) that is not penalized
+
+    Returns:
+        Penalty tensor [num_envs] in (m/s)^2
+    """
+    h = env.terrain_manager.get_state("locomotion_terrain").feet_heights
+    vz = env.simulator._rigid_body_vel[:, env.feet_height_indices, 2]
+    w = torch.clamp(1.0 - h / band_height, min=0.0, max=1.0)
+    down = torch.clamp(-vz - vel_deadzone, min=0.0)
+    return torch.sum(w * torch.square(down), dim=1)
+
+
+def penalty_feet_contact_force(env, force_threshold: float = 600.0, max_excess: float = 1500.0) -> torch.Tensor:
+    """Penalize foot contact forces above a threshold (legged_gym ``feet_contact_forces``).
+
+    cost = sum_f clip(max_k |F_f,k| - force_threshold, 0, max_excess)
+
+    The max runs over the physics steps kept in ``simulator.contact_forces_history``. Set
+    ``simulator.config.contact_sensor_history_length`` to the control decimation so that every
+    physics step is seen: a rigid-contact touchdown spike lasts one or two physics steps. The peak
+    of such a spike scales with 1/physics_dt, so the threshold is tied to the simulation rate.
+
+    Args:
+        env: The environment instance
+        force_threshold: Force (N) per foot that is not penalized
+        max_excess: Cap (N) of the penalized excess per foot, so falls do not dominate
+
+    Returns:
+        Penalty tensor [num_envs] in N
+    """
+    f = torch.norm(env.simulator.contact_forces_history[:, :, env.feet_indices, :], dim=-1).amax(dim=1)
+    return torch.sum(torch.clamp(f - force_threshold, min=0.0, max=max_excess), dim=1)
+
+
 def pose(
     env,
     pose_weights: list[float],

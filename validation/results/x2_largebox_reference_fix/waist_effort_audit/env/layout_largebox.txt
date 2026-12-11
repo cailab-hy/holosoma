@@ -1,0 +1,10 @@
+x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5
+  1) max|obs.actions[t+1]-actions[t]| same-episode: 0.00e+00 over 184328 pairs
+  2) waist_pitch: corr(fd(q), mean(qd_t,qd_t+1)) = 0.8705, median |diff| = 0.530 rad/s, std(qd)=1.619
+  2) waist_roll: corr(fd(q), mean(qd_t,qd_t+1)) = 0.9277, median |diff| = 0.332 rad/s, std(qd)=1.336
+  2) left_knee: corr(fd(q), mean(qd_t,qd_t+1)) = 0.9276, median |diff| = 0.527 rad/s, std(qd)=2.485
+  2) left_hip_pitch: corr(fd(q), mean(qd_t,qd_t+1)) = 0.8913, median |diff| = 0.600 rad/s, std(qd)=2.156
+  3) motion_command[93:122] == motion joint_pos[mts-P]: best P=100 max abs err 0.00e+00 on 40615 rows; mts range 0..523
+  4) waist_pitch: |q_abs - q_ref| median 0.085 p90 0.266; |a| max 0.3119
+  4) waist_roll: |q_abs - q_ref| median 0.082 p90 0.253; |a| max 0.4857
+  action |a| max per waist joint (bound 0.314 / 0.488): pitch 0.3119 roll 0.4857

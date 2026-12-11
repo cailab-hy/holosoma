@@ -1,0 +1,48 @@
+== orig: waist-pitch static torque needed (qfrc_bias, + = forward/positive axis)
+   min -41.2 max -10.9 Nm; |g|>24: 187 frames; |g|>23.9 & wp>0.2826 ...
+   frames 0-104: max |g| 40.8 Nm at f58 (lean 89.3 deg, wp 0.3140, com margin contact -0.6 cm / flat -0.6 cm); max lean 89.5
+   frames 105-209: max |g| 18.5 Nm at f105 (lean 22.5 deg, wp 0.3140, com margin contact 4.1 cm / flat 4.5 cm); max lean 22.9
+   frames 210-324: max |g| 41.2 Nm at f252 (lean 91.4 deg, wp 0.3140, com margin contact -1.7 cm / flat -1.7 cm); max lean 93.9
+   f 30 wp 0.3140 g_wp  -40.2 g_wr    4.0 lean  86.6 com margin contact  -1.0 cm (pts 10) flat  -1.0 cm  minfootz 4.3 mm
+   f 40 wp 0.3140 g_wp  -40.5 g_wr    2.1 lean  85.9 com margin contact  -1.5 cm (pts 9) flat  -1.5 cm  minfootz 7.0 mm
+   f 45 wp 0.3140 g_wp  -40.6 g_wr    1.5 lean  85.8 com margin contact  -1.7 cm (pts 9) flat  -1.7 cm  minfootz 7.2 mm
+   f 50 wp 0.3140 g_wp  -40.5 g_wr    1.5 lean  87.1 com margin contact  -1.6 cm (pts 9) flat  -1.6 cm  minfootz 5.7 mm
+   f 55 wp 0.3140 g_wp  -40.7 g_wr    2.0 lean  88.6 com margin contact  -1.0 cm (pts 9) flat  -1.0 cm  minfootz 4.6 mm
+   f255 wp 0.3140 g_wp  -41.1 g_wr    2.3 lean  93.1 com margin contact  -2.0 cm (pts 28) flat  -2.0 cm  minfootz -0.9 mm
+   f265 wp 0.3140 g_wp  -40.8 g_wr    2.0 lean  93.5 com margin contact  -3.1 cm (pts 19) flat  -3.1 cm  minfootz 1.5 mm
+   f270 wp 0.3140 g_wp  -40.7 g_wr    1.2 lean  93.3 com margin contact  -3.8 cm (pts 11) flat  -3.8 cm  minfootz 2.4 mm
+   f275 wp 0.3140 g_wp  -40.5 g_wr    1.4 lean  93.0 com margin contact  -4.2 cm (pts 12) flat  -4.2 cm  minfootz 2.1 mm
+   f285 wp 0.3140 g_wp  -39.4 g_wr    2.2 lean  89.5 com margin contact  -4.0 cm (pts 11) flat  -4.0 cm  minfootz 5.7 mm
+   f290 wp 0.3140 g_wp  -37.8 g_wr    2.3 lean  86.8 com margin contact  -3.4 cm (pts 10) flat  -3.4 cm  minfootz 6.2 mm
+   waist roll static torque: max |g| 4.4 Nm
+   lean bin -> mean |g_wp|
+       0- 15 deg: n  78  |g| mean  12.1 max  13.5
+      15- 25 deg: n  34  |g| mean  16.5 max  19.5
+      25- 35 deg: n  22  |g| mean  20.2 max  24.9
+      35- 45 deg: n  17  |g| mean  25.8 max  30.0
+      45- 55 deg: n  17  |g| mean  30.5 max  34.1
+      55- 65 deg: n  17  |g| mean  34.3 max  37.2
+      65- 75 deg: n  17  |g| mean  37.1 max  39.4
+      75- 85 deg: n  31  |g| mean  39.0 max  40.6
+      85-100 deg: n  92  |g| mean  40.4 max  41.2
+== cap24: waist-pitch static torque needed (qfrc_bias, + = forward/positive axis)
+   min -22.9 max -10.9 Nm; |g|>24: 0 frames; |g|>23.9 & wp>0.2826 ...
+   frames 0-104: max |g| 22.9 Nm at f13 (lean 26.3 deg, wp 0.2826, com margin contact 8.8 cm / flat 8.8 cm); max lean 26.3
+   frames 105-209: max |g| 17.3 Nm at f105 (lean 20.3 deg, wp 0.2866, com margin contact 4.2 cm / flat 4.5 cm); max lean 20.4
+   frames 210-324: max |g| 22.8 Nm at f252 (lean 21.8 deg, wp 0.2826, com margin contact 8.8 cm / flat 8.8 cm); max lean 32.0
+   f 30 wp 0.2826 g_wp  -22.3 g_wr    2.1 lean  23.4 com margin contact  -6.4 cm (pts 10) flat   9.2 cm  minfootz 4.3 mm
+   f 40 wp 0.2826 g_wp  -21.9 g_wr    0.9 lean  21.6 com margin contact  -6.5 cm (pts 9) flat   9.0 cm  minfootz 7.0 mm
+   f 45 wp 0.2826 g_wp  -21.5 g_wr    0.7 lean  20.6 com margin contact  -6.6 cm (pts 9) flat   8.9 cm  minfootz 7.2 mm
+   f 50 wp 0.2826 g_wp  -21.2 g_wr    0.8 lean  20.4 com margin contact  -6.9 cm (pts 9) flat   8.6 cm  minfootz 5.7 mm
+   f 55 wp 0.2826 g_wp  -21.8 g_wr    1.0 lean  21.2 com margin contact  -7.4 cm (pts 9) flat   8.2 cm  minfootz 4.6 mm
+   f255 wp 0.2826 g_wp  -22.8 g_wr    1.3 lean  21.7 com margin contact   9.2 cm (pts 28) flat   9.2 cm  minfootz -0.9 mm
+   f265 wp 0.2826 g_wp  -22.7 g_wr    1.1 lean  21.6 com margin contact   4.7 cm (pts 19) flat   8.4 cm  minfootz 1.5 mm
+   f270 wp 0.2826 g_wp  -22.7 g_wr    0.8 lean  21.7 com margin contact  -4.2 cm (pts 11) flat   7.7 cm  minfootz 2.4 mm
+   f275 wp 0.2826 g_wp  -22.7 g_wr    0.9 lean  22.0 com margin contact   4.4 cm (pts 12) flat   7.2 cm  minfootz 2.1 mm
+   f285 wp 0.2826 g_wp  -22.8 g_wr    1.3 lean  23.9 com margin contact  -3.2 cm (pts 11) flat   6.6 cm  minfootz 5.7 mm
+   f290 wp 0.2826 g_wp  -22.5 g_wr    1.4 lean  25.8 com margin contact  -4.0 cm (pts 10) flat   6.4 cm  minfootz 6.2 mm
+   waist roll static torque: max |g| 3.7 Nm
+   lean bin -> mean |g_wp|
+       0- 15 deg: n  78  |g| mean  12.1 max  13.5
+      15- 25 deg: n 184  |g| mean  20.4 max  22.8
+      25- 35 deg: n  63  |g| mean  20.5 max  22.9

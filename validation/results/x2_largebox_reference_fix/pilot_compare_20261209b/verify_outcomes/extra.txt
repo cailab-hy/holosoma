@@ -1,0 +1,26 @@
+GM vs BASE: full 40.3 vs 0.0 z +28.10 | last 500 (9000-9399) 57.3 (43/75) vs 0.0 (0/203) z +11.73
+GM vs W48 : full 40.3 vs 30.0 z +4.24 | last 500 (9000-9399) 57.3 (43/75) vs 43.5 (37/85) z +1.74
+GM vs G1  : full 40.3 vs 8.6 z +16.23 | last 500 (9000-9399) 57.3 (43/75) vs 16.8 (16/95) z +5.51
+GM vs CAP : full 40.3 vs 57.3 z -6.30 | last 500 (9000-9399) 57.3 (43/75) vs 64.1 (41/64) z -0.81
+GM vs THX : full 40.3 vs 50.6 z -3.87 | last 500 (9000-9399) 57.3 (43/75) vs 59.3 (48/81) z -0.24
+
+share of start-0 episodes (B) that terminate (bad tracking) in each segment, % of start-0 episodes:
+GM   n   730 | pre  4.1 desc1  2.1 hold1  0.8 rise1  5.5 carry 28.8 desc2  8.6 hold2  1.0 rise2  3.3 app  4.9 | total bt 59.0
+BASE n  1726 | pre  3.7 desc1  2.5 hold1  3.0 rise1 90.7 carry  0.0 desc2  0.0 hold2  0.0 rise2  0.1 app  0.0 | total bt 100.0
+W48  n   814 | pre  3.3 desc1  3.9 hold1  4.7 rise1  4.4 carry 35.7 desc2  7.6 hold2  2.2 rise2  2.7 app  4.7 | total bt 69.3
+G1   n  1097 | pre  5.7 desc1 18.0 hold1 20.3 rise1  6.7 carry 22.5 desc2 10.4 hold2  3.3 rise2  1.5 app  3.0 | total bt 91.3
+CAP  n   648 | pre  1.1 desc1  1.2 hold1  0.9 rise1  3.9 carry 18.1 desc2  4.6 hold2  0.8 rise2  4.9 app  6.3 | total bt 41.8
+THX  n   660 | pre  2.0 desc1  0.6 hold1  1.1 rise1  4.4 carry 21.8 desc2  5.9 hold2  2.1 rise2  4.7 app  6.5 | total bt 49.1
+
+first start-0 full run at gs: {'GM': 4469, 'BASE': -1, 'W48': 4844, 'G1': 6219, 'CAP': 3089, 'THX': 2978}
+GM  : first decile with P(full|s0) >= 10%: d5; rise1 hazard by decile 18.01 8.04 7.30 5.61 0.93 0.22 0.18 0.17 0.05 0.07
+W48 : first decile with P(full|s0) >= 10%: d6; rise1 hazard by decile 19.80 8.94 4.41 2.28 1.21 0.51 0.27 0.12 0.10 0.10
+G1  : first decile with P(full|s0) >= 10%: d8; rise1 hazard by decile 8.17 2.59 0.68 0.57 0.58 0.60 0.44 0.22 0.16 0.07
+CAP : first decile with P(full|s0) >= 10%: d4; rise1 hazard by decile 17.97 3.69 0.85 0.21 0.14 0.11 0.06 0.07 0.03 0.05
+THX : first decile with P(full|s0) >= 10%: d4; rise1 hazard by decile 9.78 2.29 0.63 0.20 0.18 0.10 0.10 0.11 0.06 0.06
+BASE: first decile with P(full|s0) >= 10%: dNone; rise1 hazard by decile 18.92 10.75 8.29 9.60 8.79 8.09 7.82 7.51 6.78 6.46
+GM B start-0 full 294 strict (no bt on last row) 294
+W48 B start-0 full 244 strict (no bt on last row) 244
+CAP B start-0 full 371 strict (no bt on last row) 371
+THX B start-0 full 334 strict (no bt on last row) 334
+G1 B start-0 full 94 strict (no bt on last row) 94

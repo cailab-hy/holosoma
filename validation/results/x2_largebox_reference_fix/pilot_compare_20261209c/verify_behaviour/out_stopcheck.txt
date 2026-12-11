@@ -1,0 +1,13 @@
+HP stoop rows (frames 0-104, 210-324), settled, non-terminal, ID valid, no hand within 5 mm of the floor; waist pitch Nm (negative = back)
+   group                                         n      | static p10/50/90   | ID p10/50/90          | cmd p10/50/90       | static-cmd p10/50/90 | ID-cmd p10/50/90     | qd p50 / qd' p50 rad/s
+   resting (q, q' >= 0.305, |qd|, |qd'| < 0.05)   12000 | -39.5/-37.1/-33.3  | -147.9/-79.3/-40.7    | -38.2/-37.0/-33.8   | -4.3/-0.3/4.1        | -112.2/-42.5/-4.1    | 0.000 / 0.000
+   arriving (q < 0.305 -> q' >= 0.305)             6687 | -39.0/-35.9/-31.2  | -152.7/-78.8/-41.0    | -46.9/-43.0/-35.9   | -0.1/7.3/12.6        | -108.6/-37.4/0.6     | 2.154 / 0.001
+   at stop, moving (|qd| or |qd'| >= 0.05)         3007 | -39.2/-36.0/-31.2  | -144.6/-45.3/-30.4    | -44.8/-37.3/-34.8   | -3.1/2.1/9.7         | -103.9/-6.7/5.9      | 0.004 / -0.002
+   leaving (q >= 0.305 -> q' < 0.305)              6760 | -38.8/-35.7/-30.8  | -35.0/-27.9/-19.6     | -36.0/-32.8/-27.5   | -9.3/-3.0/3.2        | -0.9/4.8/10.6        | -0.000 / -1.767
+   off stop control (q, q' < 0.28)               328903 | -34.9/-28.0/-18.2  | -38.4/-26.4/-10.6     | -36.6/-26.6/-11.3   | -13.1/-1.5/7.9       | -6.7/-0.2/6.2        | -0.042 / 0.000
+   arriving rows: waist velocity before the step p10/50/90 -0.22/2.15/5.15 rad/s
+   rows at the stop (q >= 0.305): 21767; resting 55.1%
+   resting rows: static demand beyond the PD ceiling (static < ceiling) 32.5%; static - ceiling p10/50/90 -1.5/1.1/4.9 Nm; cmd - ceiling p50 0.9; action on the -0.64 bound 26.2%
+   off-stop rows (q < 0.28): static demand beyond the ceiling at q 37.9%
+   stoop1: 1135 completed stoops; stop entries per stoop p10/50/90 0/2/4 (0: 14%, >= 3: 32%); duration per entry p10/50/90 0.02/0.06/0.10 s, max 0.40 s; total 0.00/0.12/0.28 s
+   stoop2: 1219 completed stoops; stop entries per stoop p10/50/90 1/2/4 (0: 8%, >= 3: 28%); duration per entry p10/50/90 0.02/0.06/0.10 s, max 0.24 s; total 0.04/0.10/0.24 s

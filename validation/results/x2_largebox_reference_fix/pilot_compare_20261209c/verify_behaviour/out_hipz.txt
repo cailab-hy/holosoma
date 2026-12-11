@@ -1,0 +1,6 @@
+hip-roll origin height / leg length (p50 settled late-40% rows; refs mean): HP | X2 ref | G1 teacher | G1 ref
+   stand 100-104  HP 0.92 | Xref 0.92 | G1 0.90 | G1ref 0.88   (cm: HP 62, Xref 62, G1 62, G1ref 61)
+   hold1          HP 0.56 | Xref 0.66 | G1 0.61 | G1ref 0.59   (cm: HP 38, Xref 44, G1 42, G1ref 40)
+   rise1          HP 0.86 | Xref 0.90 | G1 0.84 | G1ref 0.85   (cm: HP 58, Xref 61, G1 58, G1ref 59)
+   hold2          HP 0.58 | Xref 0.73 | G1 0.63 | G1ref 0.67   (cm: HP 39, Xref 49, G1 44, G1ref 46)
+   rise2          HP 0.77 | Xref 0.86 | G1 0.80 | G1ref 0.81   (cm: HP 52, Xref 58, G1 55, G1ref 56)

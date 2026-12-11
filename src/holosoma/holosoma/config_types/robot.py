@@ -38,6 +38,16 @@ class RobotControlConfig:
     clip_actions: bool
     clip_torques: bool
     action_scales_by_effort_limit_over_p_gain: bool = False
+    action_bound_override: dict[str, tuple[float, float]] | None = None
+    """Opt-in PD-target range [rad] per dof name, (lower, upper), for the tanh-squashed agents (FastSAC and the
+    offline agents trained on its datasets). It replaces that dof's ``dof_pos_lower/upper_limit_list`` entry in
+    ``_compute_action_boundaries`` only (see :func:`action_target_limits`); those agents scale symmetrically about the
+    default pose, so the bound becomes default +- max(|lower - default|, |upper - default|). The physical joint range
+    (URDF/MJCF), the dof-limit penalty, reset clipping and terminations keep the joint limits. Pass the same value to
+    every run that trains on or evaluates a dataset collected with it. ``None`` (default) uses the joint limits.
+
+    Example (Python literal syntax): ``--robot.control.action-bound-override "{'waist_pitch_joint': (-0.886, 0.886)}"``.
+    """
 
 
 @dataclass(frozen=True)
@@ -153,3 +163,25 @@ class RobotConfig:
 
     soft_dof_pos_limit: float = 0.95
     termination_close_to_dof_pos_limit: float = 0.98
+
+
+def action_target_limits(robot_config: RobotConfig) -> tuple[list[float], list[float]]:
+    """(lower, upper) joint-target limits that ``_compute_action_boundaries`` scales the actions to.
+
+    The joint limits, except for the dofs named in ``robot_config.control.action_bound_override``. Without an override
+    the config's own lists are returned unchanged.
+    """
+    lower, upper = robot_config.dof_pos_lower_limit_list, robot_config.dof_pos_upper_limit_list
+    override = robot_config.control.action_bound_override
+    if override is None:
+        return lower, upper
+    unknown = sorted(set(override) - set(robot_config.dof_names))
+    if unknown:
+        raise ValueError(f"action_bound_override names unknown dofs: {unknown}")
+    lower, upper = list(lower), list(upper)
+    for name, (lo, hi) in override.items():
+        if not lo <= hi:
+            raise ValueError(f"action_bound_override[{name!r}] = ({lo}, {hi}): lower must not exceed upper")
+        i = robot_config.dof_names.index(name)
+        lower[i], upper[i] = float(lo), float(hi)
+    return lower, upper

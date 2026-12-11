@@ -1,0 +1,90 @@
+[rebuild HP] reward residual on 620023 non-terminal rows: share within 2e-3 of -0.06 k 99.25%; |r + 0.06 k| p50/p99 1.6e-05/1.9e-04; k: 0: 99.4%, 1: 0.1%, 2: 0.5%
+[rebuild GM] reward residual on 625572 non-terminal rows: share within 2e-3 of -0.01 k 99.46%; |r + 0.01 k| p50/p99 1.7e-05/1.9e-04; k: -2: 0.1%, -1: 0.4%, 0: 95.4%, 1: 1.3%, 2: 2.5%, 3: 0.2%, 4: 0.1%
+
+== (2) HP hands and contacts by segment (late 40 %, settled rows)
+   seg     n     | hands floor <5mm any/both <1cm any | hand low z cm p10/50/90 | other floor <5mm: forearm knee/shin | self <5mm: hand-thigh hand-shin hand-hip hand-otherleg forearm-leg arm-trunk trunk-leg | sim contact count k: k>=1 %  mean | k>=1 among rows w/o any geometric contact | hand-knee dz/L p50, dx/L p50
+   desc1   45252 |   0.0/  0.0   0.0 | 11.7/23.3/30.0 |  0.0  0.0 |  0.1  0.7  0.0  0.0  1.2  0.0  0.0 |   0.8  0.02 |   0.3 (n 44244) | -0.09  0.01
+   hold1   46934 |   0.2/  0.0   0.4 | 5.3/10.0/15.6 |  0.0  0.0 |  0.0  0.6  0.0  0.1  2.5  0.0  0.0 |   1.1  0.02 |   0.3 (n 45262) | -0.28  0.06
+   rise1   75170 |   0.0/  0.0   0.0 | 16.4/30.0/30.0 |  0.0  0.0 |  0.4  0.6  0.0  0.0  0.5  0.0  0.0 |   0.6  0.01 |   0.2 (n 74001) |  0.12  0.10
+   carry  187415 |   0.0/  0.0   0.0 | 30.0/30.0/30.0 |  0.0  0.0 |  0.0  0.0  0.0  0.0  0.2  0.0  0.0 |   0.1  0.00 |   0.0 (n 185939) |  0.44  0.14
+   desc2   77519 |   0.0/  0.0   0.0 | 17.2/30.0/30.0 |  0.0  0.0 |  0.2  0.6  0.0  0.0  0.8  0.0  0.0 |   0.6  0.01 |   0.2 (n 76060) |  0.14  0.09
+   hold2   51386 |   0.3/  0.0   0.7 | 4.3/8.4/12.9 |  0.0  0.0 |  0.0  0.3  0.0  0.1  1.4  0.0  0.0 |   0.6  0.01 |   0.2 (n 50176) | -0.31  0.03
+   rise2   73493 |   0.0/  0.0   0.0 | 13.0/28.6/30.0 |  0.0  0.0 |  0.1  0.2  0.0  0.0  0.1  0.0  0.0 |   0.2  0.00 |   0.1 (n 71195) | -0.00 -0.20
+   (contact geometry from the bias-fitted state + MJCF collision capsules; k from the reward residual = IsaacSim bodies with > 1 N)
+   stoop rows: k vs geometry: rows with hand <5 mm of the floor: k>=1 32.4% (n 290); rows with hand-leg/arm-leg self contact <5 mm and no floor contact: k>=1 24.4% (n 5557); rows with no geometric contact: k>=1 0.2% (n 360938), k = 0 99.8%
+   hold1+hold2: closest hand-to-leg self distance (only pairs within 5 mm are listed by the collision pass): rows with any hand within 5 mm of a thigh/shin/hip 0.5%; forearm/upper arm within 5 mm of a leg 1.9%
+   rise1+rise2: closest hand-to-leg self distance (only pairs within 5 mm are listed by the collision pass): rows with any hand within 5 mm of a thigh/shin/hip 0.6%; forearm/upper arm within 5 mm of a leg 0.3%
+   hand low point relative to the knee origin (heading frame, / leg length; + = above / ahead), p10/50/90:
+     hold1: HP dz -0.36/-0.28/-0.20, dx 0.01/0.06/0.12 | GM dz -0.48/-0.47/-0.45, dx 0.18/0.23/0.29
+     rise1: HP dz -0.20/0.12/0.31, dx 0.05/0.10/0.16 | GM dz -0.36/0.13/0.33, dx 0.04/0.13/0.27
+     hold2: HP dz -0.37/-0.31/-0.25, dx -0.04/0.03/0.08 | GM dz -0.50/-0.48/-0.46, dx 0.20/0.25/0.31
+     rise2: HP dz -0.24/-0.00/0.16, dx -0.28/-0.20/-0.07 | GM dz -0.47/-0.01/0.17, dx -0.28/-0.15/0.23
+
+== (3) HP waist pitch (bias-fitted q; stop 0.314 rad = 18.0 deg; soft limit 0.9 x 0.314 = 0.283)
+   seg     n     | q deg p10/50/90/99 | share q in [<0.20, 0.20-0.25, 0.25-0.283, 0.283-0.30, 0.30-0.305, 0.305-0.310, >=0.310] % | q>=0.283 % | q>=0.305 % | at stop: |qd| p50 rad/s, target deg p50 | soft-limit reward p50 when > 0.283 / mean over seg
+   desc1   45252 | -5.3/2.5/9.9/18.0 |  93.8   3.3   0.9   0.4   0.1   0.1   1.4 |   1.9 |   1.5 | 0.003, -35.0 | -0.0627 / -0.0012
+   hold1   46934 | 4.8/9.5/17.7/18.0 |  66.6  14.5   5.4   2.3   0.6   0.7   9.9 |  13.5 |  10.6 | 0.003, -35.1 | -0.0627 / -0.0075
+   rise1   75170 | 5.2/9.7/16.1/18.0 |  67.5  17.1   5.6   1.9   0.5   0.5   6.9 |   9.8 |   7.4 | 0.002, -34.9 | -0.0626 / -0.0048
+   carry  187415 | 0.9/7.1/11.8/15.3 |  88.3   9.6   1.6   0.3   0.0   0.0   0.1 |   0.5 |   0.1 | 0.032, -27.8 | -0.0034 / -0.0001
+   desc2   77519 | -5.4/2.9/9.8/17.9 |  94.1   3.3   1.0   0.3   0.1   0.1   1.0 |   1.6 |   1.1 | 0.003, -35.2 | -0.0627 / -0.0011
+   hold2   51386 | 6.2/11.2/18.0/18.0 |  52.2  19.5   9.1   3.8   1.0   0.9  13.5 |  19.3 |  14.4 | 0.003, -35.3 | -0.0627 / -0.0098
+   rise2   73493 | 3.9/8.8/14.3/18.0 |  74.6  15.5   4.8   1.5   0.4   0.3   3.0 |   5.1 |   3.3 | 0.003, -35.3 | -0.0367 / -0.0023
+   GM for comparison (all stoop segments): q>=0.283 1.6%, q>=0.305 0.5%; HP q>=0.283 8.0%, q>=0.305 5.9%
+   (obs-only q, no bias fit, for the first analysis' definition: share obs q >= 0.9 x 0.314 by segment: hold1 13.2, rise1 9.7, hold2 18.9, rise2 5.0)
+
+   load at the waist pitch (Nm, negative = holding the trunk back); rows: settled, non-terminal, ID valid
+   seg    group                 n     | static p10/50/90     | ID p10/50/90         | cmd p10/50/90        | ID - cmd p10/50/90   | static - cmd p50 | |cmd|>24 % >36 % >=0.97ceil % at48 %
+   desc1  all                   45137 | -31.8/-26.9/-22.6    | -38.8/-26.8/-13.2    | -37.1/-27.0/-14.5    | -6.8/0.1/6.6         |   -0.3 |  63.7  12.9  52.5  0.3
+   desc1  no hand, off stop     44479 | -31.5/-26.8/-22.6    | -38.4/-26.7/-13.1    | -36.9/-26.9/-14.4    | -6.6/0.1/6.6         |   -0.4 |  63.2  12.3  52.7  0.3
+   desc1  no hand, at stop        651 | -38.6/-35.7/-32.3    | -143.5/-53.3/-25.7   | -38.4/-36.4/-31.7    | -109.0/-15.5/8.2     |    0.5 |  99.5  57.0  43.2  0.0
+   desc1  hand on floor             7
+   hold1  all                   46811 | -38.8/-34.2/-30.1    | -48.3/-31.6/-21.0    | -39.0/-31.2/-22.3    | -11.8/-0.9/5.7       |   -2.8 |  85.2  24.1  47.4  0.4
+   hold1  no hand, off stop     41749 | -38.3/-33.5/-30.0    | -41.9/-30.9/-20.7    | -39.2/-30.5/-21.8    | -7.4/-0.7/5.5        |   -3.0 |  83.5  20.1  47.8  0.4
+   hold1  no hand, at stop       4952 | -40.1/-38.4/-36.2    | -137.1/-57.6/-26.0   | -38.3/-36.5/-31.1    | -100.7/-20.7/6.7     |   -2.2 |  99.1  57.2  42.9  0.0
+   hold1  hand on floor           110 | -39.0/-37.0/-33.8    | -124.8/-41.7/-27.2   | -43.6/-36.8/-29.3    | -83.5/-4.3/5.0       |   -0.5 | 100.0  56.4  70.9  0.9
+   rise1  all                   75021 | -36.5/-28.3/-18.1    | -41.6/-25.2/-7.1     | -37.2/-25.6/-7.4     | -8.8/-0.6/6.2        |   -2.7 |  55.5  13.7  23.3  0.3
+   rise1  no hand, off stop     69472 | -35.2/-27.5/-17.9    | -38.5/-24.3/-6.4     | -36.3/-24.6/-6.7     | -7.4/-0.4/6.1        |   -2.9 |  52.2  10.7  22.2  0.3
+   rise1  no hand, at stop       5549 | -39.6/-37.0/-32.4    | -141.2/-47.5/-23.6   | -38.2/-36.0/-29.3    | -104.4/-11.5/7.2     |   -1.4 |  97.7  50.7  37.0  0.2
+   rise1  hand on floor             0
+   desc2  all                   77199 | -32.9/-24.8/-17.2    | -38.4/-25.0/-9.6     | -36.7/-25.3/-10.7    | -6.7/0.2/6.6         |    0.0 |  55.5  11.8  43.8  0.3
+   desc2  no hand, off stop     76323 | -32.7/-24.7/-17.2    | -38.0/-24.8/-9.5     | -36.5/-25.2/-10.7    | -6.5/0.2/6.6         |    0.0 |  55.0  11.2  43.8  0.3
+   desc2  no hand, at stop        876 | -38.5/-35.9/-32.5    | -146.1/-60.4/-26.0   | -38.3/-36.6/-31.4    | -110.0/-22.8/7.4     |    0.4 |  99.5  59.2  46.6  0.1
+   desc2  hand on floor             0
+   hold2  all                   51254 | -37.0/-34.3/-31.8    | -58.1/-32.5/-20.2    | -40.4/-32.2/-21.7    | -19.8/-1.1/5.7       |   -2.0 |  85.1  29.6  46.2  0.6
+   hold2  no hand, off stop     43739 | -36.6/-34.1/-31.6    | -44.5/-31.6/-19.6    | -40.9/-31.2/-20.9    | -8.1/-0.8/5.6        |   -2.7 |  82.7  25.0  46.7  0.6
+   hold2  no hand, at stop       7343 | -38.3/-36.1/-33.8    | -143.1/-50.9/-25.6   | -38.3/-36.5/-30.7    | -106.7/-13.8/6.7     |   -0.0 |  99.0  56.9  43.0  0.1
+   hold2  hand on floor           172 | -38.1/-36.5/-34.0    | -143.0/-43.1/-26.7   | -44.6/-36.6/-27.6    | -103.2/-6.2/3.6      |   -0.2 |  97.1  55.2  57.0  1.7
+   rise2  all                   71455 | -31.3/-24.7/-15.4    | -38.2/-25.3/-8.1     | -36.8/-25.8/-8.4     | -7.4/-0.2/6.7        |    0.9 |  56.9  12.0  24.7  0.2
+   rise2  no hand, off stop     69058 | -31.0/-24.4/-15.3    | -37.5/-25.0/-7.8     | -36.2/-25.4/-8.1     | -7.1/-0.2/6.6        |    0.7 |  55.4  10.6  24.1  0.2
+   rise2  no hand, at stop       2396 | -34.6/-31.4/-27.0    | -101.8/-36.2/-22.1   | -38.4/-36.1/-30.1    | -64.4/-0.8/9.4       |    4.3 |  98.8  51.4  39.5  0.1
+   rise2  hand on floor             1
+   share of the contact-free demand carried by the stop (no hand, at stop rows): (ID - cmd) / ID p10/50/90; and by the motor:
+     hold1: n 4952, stop share -25/36/74%, stop torque p50 -20.7 Nm, rows where the stop carries > 3 Nm 65%, > 10 Nm 58%; action on the -0.64 bound 26%, target p50 -35.1 deg
+     rise1: n 5549, stop share -28/25/74%, stop torque p50 -11.5 Nm, rows where the stop carries > 3 Nm 59%, > 10 Nm 51%; action on the -0.64 bound 23%, target p50 -34.9 deg
+     hold2: n 7343, stop share -25/27/75%, stop torque p50 -13.8 Nm, rows where the stop carries > 3 Nm 60%, > 10 Nm 53%; action on the -0.64 bound 31%, target p50 -35.3 deg
+     rise2: n 2396, stop share -41/3/64%, stop torque p50 -0.8 Nm, rows where the stop carries > 3 Nm 45%, > 10 Nm 37%; action on the -0.64 bound 31%, target p50 -35.3 deg
+
+   share of steps with |commanded waist-pitch torque| > 24 / > 36 Nm / >= 0.97 x PD ceiling (settled rows, all rows incl. terminal)
+   desc1  HP  63.7 /  12.9 /  52.5 (cmd p50  -27.0, static p50  -26.9) | GM  55.4 /   9.4 /  22.8 (cmd p50  -25.5) | G1  43.5 /   0.0 /  31.1 (cmd p50  -23.3, static p50  -24.3, q>=0.9 stop  1.3%)
+   hold1  HP  85.1 /  24.1 /  47.3 (cmd p50  -31.2, static p50  -34.1) | GM  60.2 /   6.6 /  15.6 (cmd p50  -26.2) | G1  63.6 /   0.0 /  36.8 (cmd p50  -25.2, static p50  -26.6, q>=0.9 stop  3.9%)
+   rise1  HP  55.5 /  13.7 /  23.3 (cmd p50  -25.6, static p50  -28.3) | GM  56.6 /  10.9 /  25.8 (cmd p50  -25.8) | G1  30.0 /   0.0 /  21.7 (cmd p50  -20.3, static p50  -20.8, q>=0.9 stop  1.0%)
+   carry  HP  13.5 /   0.9 /   4.4 (cmd p50  -10.1, static p50  -10.5) | GM  12.1 /   0.9 /   5.6 (cmd p50   -8.8) | G1   1.0 /   0.0 /   6.7 (cmd p50   -7.8, static p50   -8.5, q>=0.9 stop  0.1%)
+   desc2  HP  55.5 /  11.8 /  43.8 (cmd p50  -25.3, static p50  -24.8) | GM  53.1 /   9.1 /  26.6 (cmd p50  -24.8) | G1  33.8 /   0.0 /  27.3 (cmd p50  -21.8, static p50  -21.7, q>=0.9 stop  0.9%)
+   hold2  HP  85.0 /  29.6 /  46.2 (cmd p50  -32.2, static p50  -34.3) | GM  60.1 /   7.2 /  15.9 (cmd p50  -26.2) | G1  72.6 /   0.0 /  46.8 (cmd p50  -26.0, static p50  -27.0, q>=0.9 stop  5.4%)
+   rise2  HP  55.8 /  11.7 /  24.1 (cmd p50  -25.6, static p50  -24.5) | GM  60.3 /  12.5 /  27.9 (cmd p50  -26.8) | G1  26.1 /   0.0 /  14.9 (cmd p50  -20.1, static p50  -18.6, q>=0.9 stop  1.2%)
+
+   per completed stoop (all frames of the stoop in the late-40 % rows, >= 30 steps since reset at its first frame, no termination inside): seconds p10/50/90 (and share of stoops with any)
+   HP stoop1: 1135 stoops (2.1 s) | |cmd|>24 1.10/1.40/1.74 s (100%), longest run 0.26/0.46/0.80 s | >36 0.14/0.32/0.56 s (100%) | q>=0.283 0.00/0.16/0.38 s (87%) | at stop q>=0.305 0.00/0.12/0.28 s (86%) | stop carrying > 3 Nm (no hand) 0.00/0.08/0.18 s (84%) | hand on floor 0.00/0.00/0.00 s (2%)
+   HP stoop2: 1219 stoops (2.3 s) | |cmd|>24 1.14/1.46/1.80 s (100%), longest run 0.30/0.48/0.82 s | >36 0.18/0.36/0.60 s (100%) | q>=0.283 0.06/0.14/0.34 s (93%) | at stop q>=0.305 0.04/0.10/0.24 s (92%) | stop carrying > 3 Nm (no hand) 0.02/0.06/0.14 s (90%) | hand on floor 0.00/0.00/0.00 s (3%)
+   GM stoop1: 1134 stoops (2.1 s) | |cmd|>24 0.88/1.20/1.54 s (100%), longest run 0.18/0.34/0.64 s | >36 0.08/0.18/0.32 s (100%) | q>=0.283 0.00/0.00/0.08 s (31%) | at stop q>=0.305 0.00/0.00/0.00 s (10%) | stop carrying > 3 Nm (no hand) 0.00/0.00/0.00 s (3%) | hand on floor 0.82/0.94/1.02 s (100%)
+   GM stoop2: 1450 stoops (2.3 s) | |cmd|>24 0.98/1.32/1.68 s (100%), longest run 0.18/0.34/0.64 s | >36 0.10/0.20/0.40 s (100%) | q>=0.283 0.00/0.00/0.12 s (40%) | at stop q>=0.305 0.00/0.00/0.04 s (17%) | stop carrying > 3 Nm (no hand) 0.00/0.00/0.00 s (7%) | hand on floor 0.84/0.96/1.06 s (100%)
+   G1 stoop1: 951 stoops (2.1 s) | |cmd|>24 0.54/0.92/1.32 s (100%), longest run 0.10/0.22/0.44 s | >36 0.00/0.00/0.00 s (0%) | q >= 0.9 x stop(0.52) 0.00/0.02/0.10 s (64%)
+   G1 stoop2: 681 stoops (2.3 s) | |cmd|>24 0.62/0.96/1.36 s (100%), longest run 0.14/0.26/0.52 s | >36 0.00/0.00/0.00 s (0%) | q >= 0.9 x stop(0.52) 0.00/0.04/0.12 s (71%)
+
+   per-step reward cost in the stoops (settled, non-terminal rows): waist soft-limit term (-2 x excess) vs undesired contacts (-0.06 k)
+   desc1  HP: soft-limit -0.0012, contacts -0.0010, tracking 0.0773, data reward 0.0467 | GM: soft-limit -0.0003, contacts -0.0004, tracking 0.0930, data 0.0624
+   hold1  HP: soft-limit -0.0075, contacts -0.0012, tracking 0.0852, data reward 0.0473 | GM: soft-limit -0.0004, contacts -0.0004, tracking 0.1027, data 0.0736
+   rise1  HP: soft-limit -0.0048, contacts -0.0007, tracking 0.0861, data reward 0.0521 | GM: soft-limit -0.0004, contacts -0.0023, tracking 0.0875, data 0.0567
+   desc2  HP: soft-limit -0.0011, contacts -0.0008, tracking 0.0727, data reward 0.0428 | GM: soft-limit -0.0002, contacts -0.0001, tracking 0.0830, data 0.0542
+   hold2  HP: soft-limit -0.0098, contacts -0.0007, tracking 0.0793, data reward 0.0397 | GM: soft-limit -0.0004, contacts -0.0003, tracking 0.1013, data 0.0722
+   rise2  HP: soft-limit -0.0023, contacts -0.0002, tracking 0.0788, data reward 0.0487 | GM: soft-limit -0.0011, contacts -0.0013, tracking 0.0801, data 0.0481

@@ -1,0 +1,19 @@
+== largebox orig: 325 frames, waist pitch in [0.306, 0.314], |qd| max 0.05 rad/s
+   ID waist-pitch torque: max |tau| 56.5 Nm, p95 52.1, frames |tau|>24: 173
+   frames over the E=24 PD envelope: 173 | over the E=48 envelope: 169 | fixed by E=48 alone: 4
+   frames on/above the soft limit 0.2826: 325; PD raw capacity (E unlimited) max 25.4 Nm, frames where it exceeds 24: 325
+   frames fixed by E=48: [217, 219, 224, 308]; need there 24.3-25.1 Nm, qd 0.00..0.00
+== largebox cap24: 325 frames, waist pitch in [0.283, 0.314], |qd| max 0.24 rad/s
+   ID waist-pitch torque: max |tau| 29.2 Nm, p95 25.5, frames |tau|>24: 49
+   frames over the E=24 PD envelope: 51 | over the E=48 envelope: 51 | fixed by E=48 alone: 0
+   frames on/above the soft limit 0.2826: 105; PD raw capacity (E unlimited) max 25.9 Nm, frames where it exceeds 24: 98
+== kick2 (fight1 5000-5241): 402 frames, waist pitch in [0.314, 0.314], |qd| max 0.00 rad/s
+   ID waist-pitch torque: max |tau| 34.2 Nm, p95 27.9, frames |tau|>24: 43
+   frames over the E=24 PD envelope: 68 | over the E=48 envelope: 64 | fixed by E=48 alone: 4
+   frames on/above the soft limit 0.2826: 402; PD raw capacity (E unlimited) max 25.1 Nm, frames where it exceeds 24: 377
+   frames fixed by E=48: [42, 151, 223, 384]; need there 24.1-24.8 Nm, qd 0.00..0.00
+== dance1: 400 frames, waist pitch in [0.109, 0.314], |qd| max 0.78 rad/s
+   ID waist-pitch torque: max |tau| 45.4 Nm, p95 41.2, frames |tau|>24: 192
+   frames over the E=24 PD envelope: 235 | over the E=48 envelope: 225 | fixed by E=48 alone: 10
+   frames on/above the soft limit 0.2826: 355; PD raw capacity (E unlimited) max 27.2 Nm, frames where it exceeds 24: 319
+   frames fixed by E=48: [48, 49, 50, 51, 52, 210, 211, 230, 244, 344]; need there 24.2-25.6 Nm, qd 0.00..0.35

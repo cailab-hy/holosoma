@@ -1,0 +1,22 @@
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/largebox_new.npz
+ waist pitch limits -0.314 .. 0.314 rad, effort 48 Nm, kp 40; hand bodies ['left_wrist_roll_link', 'right_wrist_roll_link']
+ segment | trunk lean p50 (p10~p90) deg | waist torque applied |p50| / p95 Nm | PD demand p95 / max Nm | waist pitch p50 rad | time within 0.01 rad of the stop | PD target p50 / max rad | lowest hand link p10 / min cm
+ stoop 1 hold 30-59     |  44 (39~62) | 31.4 / 35.7 | 35.7 /  78.6 | 0.163 |   4 % | -0.608 / -0.492 | 22.4 / 18.8
+ stoop 1 rise 60-104    |  41 (23~61) | 24.9 / 36.3 | 36.3 /  88.0 | 0.127 |   5 % | -0.543 / 0.101 | 34.3 / 24.3
+ carry 105-209          |  10 (6~16) |  9.6 / 20.5 | 20.5 /  29.9 | 0.086 |   0 % | -0.144 / 0.476 | 69.7 / 64.8
+ stoop 2 hold 255-284   |  61 (50~75) | 31.5 / 38.9 | 38.9 /  82.2 | 0.181 |  11 % | -0.610 / -0.457 | 20.9 / 18.5
+ stoop 2 rise 285-324   |  44 (27~58) | 23.5 / 34.5 | 34.5 /  88.3 | 0.119 |   1 % | -0.516 / 0.248 | 31.2 / 22.8
+ arrivals at the upper stop (within 0.005 rad): 144 in 64 envs; joint speed just before: p50 2.95, p90 5.74, max 8.39 rad/s
+ beyond the upper limit: 0.2 % of the clip, deepest 0.0 deg past it
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/largebox_old5_1209.npz
+ waist pitch limits -0.314 .. 0.314 rad, effort 48 Nm, kp 40; hand bodies ['left_wrist_roll_link', 'right_wrist_roll_link']
+ segment | trunk lean p50 (p10~p90) deg | waist torque applied |p50| / p95 Nm | PD demand p95 / max Nm | waist pitch p50 rad | time within 0.01 rad of the stop | PD target p50 / max rad | lowest hand link p10 / min cm
+ stoop 1 hold 30-59     |  47 (40~62) | 29.9 / 37.2 | 37.2 /  86.1 | 0.146 |   5 % | -0.608 / -0.424 | 21.4 / 17.8
+ stoop 1 rise 60-104    |  41 (19~58) | 24.0 / 35.9 | 35.9 /  97.0 | 0.133 |   4 % | -0.514 / 0.314 | 34.5 / 25.3
+ carry 105-209          |  10 (6~14) |  8.4 / 20.8 | 20.8 /  34.8 | 0.131 |   0 % | -0.071 / 0.545 | 69.3 / 62.9
+ stoop 2 hold 255-284   |  51 (46~57) | 30.7 / 40.6 | 40.6 /  82.4 | 0.166 |   9 % | -0.613 / -0.275 | 22.5 / 19.4
+ stoop 2 rise 285-324   |  43 (27~51) | 24.4 / 32.9 | 32.9 /  65.9 | 0.108 |   1 % | -0.522 / 0.287 | 32.8 / 26.5
+ arrivals at the upper stop (within 0.005 rad): 151 in 64 envs; joint speed just before: p50 3.16, p90 6.00, max 9.53 rad/s
+ beyond the upper limit: 0.2 % of the clip, deepest 0.0 deg past it

@@ -1,0 +1,10 @@
+HP teacher: hold1, frame 46; lean 52, pelvis z/L 0.55, hand z/L 0.13; knee 112, hip -117, waist 9.7 deg (stop 18.0); waist cmd -26 Nm, static -34, ID -27; hand-floor L 14.6 R 8.8 cm, sim contacts k 0; self <5mm: none
+   G1 teacher (late 40 %): frame 45; lean 49, pelvis z/L 0.76, hand z/L 0.32; knee 105, hip -87, waist 24.1 deg (stop 29.8)
+HP teacher: hold1 at the waist stop, frame 44; lean 68, pelvis z/L 0.59, hand z/L 0.10; knee 105, hip -126, waist 18.0 deg (stop 18.0); waist cmd -32 Nm, static -40, ID -26; hand-floor L 7.9 R 6.5 cm, sim contacts k -0; self <5mm: none
+   G1 teacher (late 40 %): frame 45; lean 49, pelvis z/L 0.76, hand z/L 0.32; knee 105, hip -87, waist 24.1 deg (stop 29.8)
+HP teacher: rise1, frame 71; lean 55, pelvis z/L 0.74, hand z/L 0.34; knee 80, hip -101, waist 10.5 deg (stop 18.0); waist cmd -29 Nm, static -36, ID -30; hand-floor L 27.6 R 23.1 cm, sim contacts k 0; self <5mm: none
+   G1 teacher (late 40 %): frame 69; lean 51, pelvis z/L 0.92, hand z/L 0.49; knee 76, hip -74, waist 23.2 deg (stop 29.8)
+HP teacher: hold2, frame 268; lean 56, pelvis z/L 0.56, hand z/L 0.11; knee 111, hip -120, waist 10.2 deg (stop 18.0); waist cmd -35 Nm, static -34, ID -30; hand-floor L 12.9 R 7.5 cm, sim contacts k 0; self <5mm: none
+   G1 teacher (late 40 %): frame 271; lean 51, pelvis z/L 0.78, hand z/L 0.32; knee 100, hip -87, waist 24.7 deg (stop 29.8)
+HP teacher: rise2, frame 297; lean 51, pelvis z/L 0.71, hand z/L 0.31; knee 90, hip -102, waist 9.4 deg (stop 18.0); waist cmd -38 Nm, static -27, ID -27; hand-floor L 29.0 R 21.2 cm, sim contacts k 0; self <5mm: none
+   G1 teacher (late 40 %): frame 297; lean 52, pelvis z/L 0.92, hand z/L 0.48; knee 77, hip -75, waist 23.0 deg (stop 29.8)

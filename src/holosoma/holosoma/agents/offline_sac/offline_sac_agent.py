@@ -56,6 +56,7 @@ from holosoma.agents.modules.logging_utils import LoggingHelper
 from holosoma.agents.offline_sac.offline_sac import Actor, CNNActor, CNNCritic, Critic
 from holosoma.agents.offline_sac.offline_sac_utils import EmpiricalNormalization, save_params
 from holosoma.config_types.algo import OfflineSACConfig
+from holosoma.config_types.robot import action_target_limits
 from holosoma.data.hdf5_offline_dataset import (
     GPUTransitionCache,
     HDF5BlockReader,
@@ -144,8 +145,10 @@ class OfflineSACEnv:
     def _compute_action_boundaries(self) -> torch.Tensor:
         robot_config = self._env.robot_config
 
-        dof_pos_lower_limits = torch.tensor(robot_config.dof_pos_lower_limit_list, device=self._env.device)
-        dof_pos_upper_limits = torch.tensor(robot_config.dof_pos_upper_limit_list, device=self._env.device)
+        # Joint limits, or the opt-in robot.control.action_bound_override for the dofs it names.
+        lower_limit_list, upper_limit_list = action_target_limits(robot_config)
+        dof_pos_lower_limits = torch.tensor(lower_limit_list, device=self._env.device)
+        dof_pos_upper_limits = torch.tensor(upper_limit_list, device=self._env.device)
 
         default_joint_angles = torch.zeros(len(robot_config.dof_names), device=self._env.device)
         for i, joint_name in enumerate(robot_config.dof_names):

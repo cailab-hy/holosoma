@@ -1,0 +1,64 @@
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/kick2_posture_k070p.npz
+ reference /home/cai/holosoma/validation/results/x2_reference_rules/kick2_candidates/k070p/fight1_subject3_frames_5000_5241_mj.npz
+ complete envs 63 / 64, clip frames 166..206
+ left foot unloaded, longest stretch   policy 0.06 s (p10~p90 0.00~0.12), frames 188~191; envs with >= 0.10 s: 21 % | reference sole above 5 mm: frames 167~195 (0.26 s)
+ left sole height in that stretch      policy 0.3 cm (p10~p90 0.0~1.2) | reference 1.8 cm
+ left contact point, frame 176 -> 203     policy 15.8 cm (p10~p90 12.8~20.7) | reference 27.9 cm
+ right contact point path while loaded policy 0.5 cm (p10~p90 0.0~2.1) | reference 12.5 cm
+ frame 176 (A): left foot from the right foot (forward, left) cm   policy (-23.3, +32.5) | reference (-18.6, +30.0) | policy - reference (-4.7, +2.6), distance median 6.4 cm (p90 9.5)
+ frame 203 (B): left foot from the right foot (forward, left) cm   policy (-9.2, +25.8) | reference (+10.7, +14.3) | policy - reference (-19.9, +11.4), distance median 22.9 cm (p90 25.2)
+   frame | left unloaded % | right unloaded % | left sole height cm policy / ref | left point speed m/s policy / ref | right point speed m/s policy / ref
+     166 |  13 |  37 | -0.0 /  0.4 | 0.43 / 0.23 | 0.27 / 0.08
+     168 |   0 |   5 | -0.0 /  1.2 | 0.25 / 0.34 | 0.00 / 0.00
+     170 |   0 |   0 | -0.0 /  0.1 | 0.06 / 0.36 | 0.00 / 0.00
+     172 |   0 |   0 | -0.0 /  0.4 | 0.01 / 0.42 | 0.00 / 0.00
+     174 |   0 |   0 | -0.0 /  1.6 | 0.00 / 0.18 | 0.00 / 0.00
+     176 |   0 |   0 | -0.0 /  0.5 | 0.00 / 0.02 | 0.00 / 0.00
+     178 |   0 |   3 | -0.0 /  0.1 | 0.00 / 0.20 | 0.00 / 0.00
+     180 |   0 |   2 | -0.0 /  0.0 | 0.01 / 0.32 | 0.00 / 0.00
+     182 |   0 |   0 | -0.0 /  0.6 | 0.06 / 0.24 | 0.01 / 0.00
+     184 |   0 |   0 | -0.0 /  0.2 | 0.04 / 0.06 | 0.00 / 0.00
+     186 |   6 |   0 |  0.0 /  0.0 | 0.06 / 0.54 | 0.00 / 0.00
+     188 |  49 |   0 |  0.0 /  0.0 | 0.36 / 0.88 | 0.00 / 0.00
+     190 |  52 |   0 |  0.0 /  0.5 | 1.07 / 1.76 | 0.00 / 0.03
+     192 |  27 |   0 |  0.0 /  1.1 | 1.28 / 2.01 | 0.00 / 0.11
+     194 |  13 |   0 | -0.0 /  1.0 | 0.55 / 1.62 | 0.00 / 0.42
+     196 |   2 |   0 | -0.0 /  0.3 | 0.34 / 0.79 | 0.00 / 1.22
+     198 |   2 |   2 | -0.0 /  0.0 | 0.11 / 0.14 | 0.00 / 0.94
+     200 |   0 |   0 | -0.0 / -0.0 | 0.00 / 0.01 | 0.00 / 0.16
+     202 |   0 |   0 | -0.0 /  0.0 | 0.00 / 0.00 | 0.00 / 0.21
+     204 |   0 |  21 | -0.0 /  0.0 | 0.00 / 0.00 | 0.16 / 1.92
+     206 |   0 | 100 | -0.0 /  0.0 | 0.00 / 0.00 | 0.97 / 2.23
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/kick2_step_k070s.npz
+ reference /home/cai/holosoma/validation/results/x2_reference_rules/kick2_candidates/k070s/fight1_subject3_frames_5000_5241_mj.npz
+ complete envs 62 / 64, clip frames 166..206
+ left foot unloaded, longest stretch   policy 0.08 s (p10~p90 0.02~0.12), frames 184~187; envs with >= 0.10 s: 26 % | reference sole above 5 mm: frames 181~194 (0.28 s)
+ left sole height in that stretch      policy 0.5 cm (p10~p90 0.0~1.7) | reference 5.3 cm
+ left contact point, frame 176 -> 203     policy 17.8 cm (p10~p90 12.6~24.3) | reference 27.1 cm
+ right contact point path while loaded policy 0.8 cm (p10~p90 0.2~2.1) | reference 0.3 cm
+ frame 176 (A): left foot from the right foot (forward, left) cm   policy (-27.9, +27.5) | reference (-22.3, +29.7) | policy - reference (-5.6, -2.2), distance median 6.8 cm (p90 9.6)
+ frame 203 (B): left foot from the right foot (forward, left) cm   policy (-10.5, +26.3) | reference (+2.0, +17.9) | policy - reference (-12.5, +8.4), distance median 15.3 cm (p90 18.8)
+   frame | left unloaded % | right unloaded % | left sole height cm policy / ref | left point speed m/s policy / ref | right point speed m/s policy / ref
+     166 |   0 |  11 | -0.0 /  0.0 | 0.37 / 0.35 | 0.01 / 0.11
+     168 |   0 |   6 | -0.0 /  0.1 | 0.08 / 0.40 | 0.01 / 0.00
+     170 |   0 |  18 | -0.0 /  0.0 | 0.00 / 0.10 | 0.05 / 0.00
+     172 |   0 |  44 | -0.0 /  0.0 | 0.00 / 0.00 | 0.28 / 0.00
+     174 |   0 |  23 | -0.0 /  0.0 | 0.00 / 0.00 | 0.44 / 0.00
+     176 |   0 |   6 | -0.0 /  0.0 | 0.00 / 0.00 | 0.09 / 0.00
+     178 |   0 |   3 | -0.0 /  0.0 | 0.00 / 0.00 | 0.00 / 0.00
+     180 |   5 |   2 | -0.0 /  0.0 | 0.01 / 0.23 | 0.00 / 0.00
+     182 |  37 |   2 |  0.0 /  1.9 | 0.20 / 1.12 | 0.00 / 0.00
+     184 |  55 |   0 |  0.0 /  4.3 | 0.82 / 1.15 | 0.00 / 0.00
+     186 |  31 |   0 |  0.0 /  5.3 | 1.09 / 1.65 | 0.00 / 0.00
+     188 |   3 |   0 |  0.0 /  5.0 | 0.34 / 1.53 | 0.00 / 0.00
+     190 |   3 |   0 | -0.0 /  3.6 | 0.03 / 0.90 | 0.00 / 0.00
+     192 |  16 |   0 |  0.0 /  1.9 | 0.04 / 0.24 | 0.00 / 0.00
+     194 |  45 |   2 |  0.0 /  0.5 | 0.25 / 0.01 | 0.00 / 0.00
+     196 |  47 |   0 |  0.0 / -0.0 | 0.68 / 0.00 | 0.00 / 0.00
+     198 |   6 |   0 | -0.0 / -0.0 | 0.64 / 0.00 | 0.00 / 0.00
+     200 |   0 |   0 | -0.0 / -0.0 | 0.02 / 0.00 | 0.00 / 0.03
+     202 |   0 |   3 | -0.0 / -0.0 | 0.00 / 0.00 | 0.05 / 0.01
+     204 |   0 |  34 | -0.0 /  0.0 | 0.00 / 0.00 | 0.20 / 1.33
+     206 |   0 | 100 | -0.0 /  0.0 | 0.00 / 0.00 | 0.61 / 2.30

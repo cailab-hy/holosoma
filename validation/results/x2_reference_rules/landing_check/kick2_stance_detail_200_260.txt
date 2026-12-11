@@ -1,0 +1,123 @@
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/kick2_new_k070.npz
+ complete envs 62 / 64, clip frames 200..260
+ stance foot moved   policy  19.6 cm (p10~p90 14.4~26.2) | reference 23.7 cm
+ stance foot path    policy  23.1 cm (p10~p90 17.6~28.7) | reference 47.4 cm
+ stance foot turned  policy  28.6 deg (p10~p90 21.8~36.9) | reference 66.8 deg
+ pelvis travel       policy  33.5 cm (p10~p90 25.4~39.8) | reference 22.0 cm
+ longest stance-foot unloading: median 0.06 s, p90 0.08 s; envs with any unloading >= 0.04 s: 89 %
+ envs with any flight frame (both feet < 20 N): 97 %
+   frame | stance foot unloaded % | both feet unloaded % | stance point from its F0 place cm
+     200 |   0 |   0 |   0.0
+     202 |   0 |   0 |   0.0
+     204 |   0 |   0 |   0.0
+     206 |   0 |   0 |   0.0
+     208 |   0 |   0 |   0.0
+     210 |   0 |   0 |   0.0
+     212 |   6 |   6 |   0.1
+     214 |  84 |  84 |   1.6
+     216 |  53 |  53 |   9.8
+     218 |   2 |   2 |  16.5
+     220 |   0 |   0 |  16.9
+     222 |   0 |   0 |  16.9
+     224 |   0 |   0 |  16.9
+     226 |  10 |  10 |  17.0
+     228 |   0 |   0 |  17.8
+     230 |   0 |   0 |  17.8
+     232 |   0 |   0 |  17.7
+     234 |   0 |   0 |  17.7
+     236 |   0 |   0 |  18.0
+     238 |   2 |   2 |  18.0
+     240 |  10 |   2 |  18.2
+     242 |   3 |   2 |  18.5
+     244 |   0 |   0 |  18.4
+     246 |   0 |   0 |  18.5
+     248 |   0 |   0 |  18.8
+     250 |   0 |   0 |  18.8
+     252 |   0 |   0 |  18.8
+     254 |   0 |   0 |  18.9
+     256 |   0 |   0 |  19.4
+     258 |   2 |   0 |  19.2
+     260 |   2 |   0 |  19.4
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/kick2_posture_k070p.npz
+ complete envs 63 / 64, clip frames 200..260
+ stance foot moved   policy  12.5 cm (p10~p90 7.0~20.4) | reference 0.0 cm
+ stance foot path    policy  13.2 cm (p10~p90 7.8~21.3) | reference 0.0 cm
+ stance foot turned  policy  10.2 deg (p10~p90 6.2~18.8) | reference 0.0 deg
+ pelvis travel       policy  18.8 cm (p10~p90 13.5~26.5) | reference 12.5 cm
+ longest stance-foot unloading: median 0.00 s, p90 0.04 s; envs with any unloading >= 0.04 s: 17 %
+ envs with any flight frame (both feet < 20 N): 25 %
+   frame | stance foot unloaded % | both feet unloaded % | stance point from its F0 place cm
+     200 |   0 |   0 |   0.0
+     202 |   0 |   0 |   0.0
+     204 |   0 |   0 |   0.0
+     206 |   0 |   0 |   0.0
+     208 |   0 |   0 |   0.0
+     210 |   0 |   0 |   0.0
+     212 |   0 |   0 |   0.0
+     214 |   0 |   0 |   0.1
+     216 |   3 |   3 |   0.1
+     218 |  21 |  21 |   0.7
+     220 |   0 |   0 |   3.5
+     222 |   0 |   0 |   5.1
+     224 |   0 |   0 |   5.2
+     226 |   0 |   0 |   5.2
+     228 |   0 |   0 |   5.2
+     230 |   0 |   0 |   5.2
+     232 |   0 |   0 |   5.2
+     234 |   0 |   0 |   5.3
+     236 |   0 |   0 |   5.4
+     238 |   0 |   0 |   5.4
+     240 |   0 |   0 |   5.4
+     242 |   5 |   0 |   5.3
+     244 |   2 |   0 |   7.6
+     246 |   3 |   0 |  10.5
+     248 |   0 |   0 |  12.3
+     250 |   0 |   0 |  12.4
+     252 |   0 |   0 |  12.4
+     254 |   0 |   0 |  12.4
+     256 |   0 |   0 |  12.4
+     258 |   0 |   0 |  12.4
+     260 |   0 |   0 |  12.5
+
+=== validation/results/x2_reference_rules/landing_check/rollouts/kick2_step_k070s.npz
+ complete envs 62 / 64, clip frames 200..260
+ stance foot moved   policy   7.7 cm (p10~p90 2.8~16.8) | reference 0.0 cm
+ stance foot path    policy   9.2 cm (p10~p90 3.8~19.5) | reference 0.0 cm
+ stance foot turned  policy   8.9 deg (p10~p90 5.2~15.2) | reference 0.0 deg
+ pelvis travel       policy  16.9 cm (p10~p90 11.0~23.6) | reference 12.3 cm
+ longest stance-foot unloading: median 0.04 s, p90 0.06 s; envs with any unloading >= 0.04 s: 55 %
+ envs with any flight frame (both feet < 20 N): 56 %
+   frame | stance foot unloaded % | both feet unloaded % | stance point from its F0 place cm
+     200 |   0 |   0 |   0.0
+     202 |   0 |   0 |   0.0
+     204 |   0 |   0 |   0.0
+     206 |   0 |   0 |   0.0
+     208 |   0 |   0 |   0.0
+     210 |   0 |   0 |   0.0
+     212 |   0 |   0 |   0.0
+     214 |   2 |   2 |   0.0
+     216 |  23 |  23 |   0.2
+     218 |  29 |  29 |   1.7
+     220 |   0 |   0 |   4.4
+     222 |   0 |   0 |   4.4
+     224 |   0 |   0 |   4.4
+     226 |   0 |   0 |   4.4
+     228 |   0 |   0 |   4.4
+     230 |   0 |   0 |   4.4
+     232 |   0 |   0 |   4.4
+     234 |   0 |   0 |   4.4
+     236 |   0 |   0 |   4.4
+     238 |   0 |   0 |   4.4
+     240 |   0 |   0 |   4.4
+     242 |   3 |   3 |   4.2
+     244 |  18 |   0 |   4.2
+     246 |  18 |   0 |   5.8
+     248 |   2 |   0 |   7.4
+     250 |   0 |   0 |   7.6
+     252 |   0 |   0 |   7.6
+     254 |   0 |   0 |   7.6
+     256 |   0 |   0 |   7.6
+     258 |   2 |   0 |   7.6
+     260 |   0 |   0 |   7.6

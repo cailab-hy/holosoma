@@ -147,10 +147,18 @@ def train(tyro_config: ExperimentConfig, training_context: TrainingContext | Non
         If None, creates and manages sim app automatically.
     """
 
+    sim_free = tyro_config.training.sim_free
+    if sim_free and tyro_config.training.offline_eval:
+        raise ValueError("training.sim_free trains without the simulator: set --training.offline-eval False")
+
     if training_context is not None:
         # Use the context's pre-initialized sim app
         simulation_app = training_context.simulation_app
         auto_close = False  # Context will handle closing
+    elif sim_free:
+        # The environment is served from a captured spec (holosoma/utils/offline_env_spec.py): no simulator.
+        simulation_app = None
+        auto_close = True
     else:
         # Default behavior - create and manage sim app ourselves
         simulation_app = init_sim_imports(tyro_config)
@@ -258,10 +266,16 @@ def train(tyro_config: ExperimentConfig, training_context: TrainingContext | Non
                 f"environments (total across all GPUs: {original_num_envs})"
             )
 
-        env_target = tyro_config.env_class
+        if sim_free:
+            from holosoma.utils.offline_env_spec import env_spec_path, load_spec_env
 
-        tyro_env_config = get_tyro_env_config(tyro_config)
-        env = get_class(env_target)(tyro_env_config, device=device)
+            env = load_spec_env(tyro_config, device)
+            logger.info(f"training.sim_free: environment values from {env_spec_path(tyro_config)}, no simulator")
+        else:
+            env_target = tyro_config.env_class
+
+            tyro_env_config = get_tyro_env_config(tyro_config)
+            env = get_class(env_target)(tyro_env_config, device=device)
 
         # For manager system, pre-process config AFTER env creation
         # (need managers to compute dims)

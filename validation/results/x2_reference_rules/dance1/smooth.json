@@ -1,0 +1,347 @@
+{
+ "before": "src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz",
+ "after": "validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz",
+ "fps": 50.0,
+ "glitch": {
+  "before": [],
+  "after": [],
+  "new": []
+ },
+ "reversal": {
+  "before": [],
+  "after": [],
+  "new": []
+ },
+ "joints": [
+  {
+   "joint": "left_hip_pitch_joint",
+   "acc_before": 51.58495157957077,
+   "acc_after": 56.593348078222974,
+   "acc_after_frame": 363,
+   "ratio": 1.0970902626694659,
+   "over_frames": [
+    363
+   ],
+   "vel_before": 2.895452082157135,
+   "vel_after": 2.7579896865489926
+  },
+  {
+   "joint": "left_hip_roll_joint",
+   "acc_before": 29.051750898361206,
+   "acc_after": 44.40512567344063,
+   "acc_after_frame": 165,
+   "ratio": 1.5284836300845983,
+   "over_frames": [
+    32,
+    58,
+    155,
+    157,
+    158,
+    160,
+    165,
+    167,
+    168,
+    170,
+    175,
+    190,
+    240
+   ],
+   "vel_before": 0.8283413946628571,
+   "vel_after": 1.0189428672490632
+  },
+  {
+   "joint": "left_hip_yaw_joint",
+   "acc_before": 45.108795166015625,
+   "acc_after": 45.10876350484278,
+   "acc_after_frame": 341,
+   "ratio": 0.999999298115307,
+   "over_frames": [],
+   "vel_before": 1.9771724939346313,
+   "vel_after": 2.5461492717510676
+  },
+  {
+   "joint": "left_knee_joint",
+   "acc_before": 85.62907576560974,
+   "acc_after": 91.31108066722987,
+   "acc_after_frame": 340,
+   "ratio": 1.066356022774009,
+   "over_frames": [
+    165,
+    240,
+    340
+   ],
+   "vel_before": 3.751590847969055,
+   "vel_after": 4.92904191383936
+  },
+  {
+   "joint": "left_ankle_pitch_joint",
+   "acc_before": 249.96542371809483,
+   "acc_after": 118.52369298033987,
+   "acc_after_frame": 345,
+   "ratio": 0.4741603507291798,
+   "over_frames": [],
+   "vel_before": 5.172821693122387,
+   "vel_after": 1.7864045858225042
+  },
+  {
+   "joint": "left_ankle_roll_joint",
+   "acc_before": 91.91527962684631,
+   "acc_after": 37.35000338198957,
+   "acc_after_frame": 12,
+   "ratio": 0.40635249692566355,
+   "over_frames": [],
+   "vel_before": 3.087427467107773,
+   "vel_after": 1.799842868977175
+  },
+  {
+   "joint": "right_hip_pitch_joint",
+   "acc_before": 52.76113748550415,
+   "acc_after": 53.32198613833765,
+   "acc_after_frame": 43,
+   "ratio": 1.0106299575703346,
+   "over_frames": [
+    43
+   ],
+   "vel_before": 3.367145359516144,
+   "vel_after": 3.9870746414754965
+  },
+  {
+   "joint": "right_hip_roll_joint",
+   "acc_before": 25.420186575502157,
+   "acc_after": 30.0230645639084,
+   "acc_after_frame": 190,
+   "ratio": 1.1810717625826597,
+   "over_frames": [
+    155,
+    190
+   ],
+   "vel_before": 0.9752515703439713,
+   "vel_after": 0.9807586050421098
+  },
+  {
+   "joint": "right_hip_yaw_joint",
+   "acc_before": 27.562836185097694,
+   "acc_after": 50.85409260672136,
+   "acc_after_frame": 342,
+   "ratio": 1.8450239396704926,
+   "over_frames": [
+    32,
+    43,
+    85,
+    270,
+    341,
+    342,
+    347,
+    363
+   ],
+   "vel_before": 1.6922347247600555,
+   "vel_after": 1.875865565092466
+  },
+  {
+   "joint": "right_knee_joint",
+   "acc_before": 69.89672780036926,
+   "acc_after": 106.03307490124337,
+   "acc_after_frame": 44,
+   "ratio": 1.5169962634600356,
+   "over_frames": [
+    43,
+    44,
+    47,
+    48,
+    332
+   ],
+   "vel_before": 3.5368353128433228,
+   "vel_after": 4.906513692928149
+  },
+  {
+   "joint": "right_ankle_pitch_joint",
+   "acc_before": 109.5665991306305,
+   "acc_after": 55.664398404971365,
+   "acc_after_frame": 332,
+   "ratio": 0.5080416737093905,
+   "over_frames": [],
+   "vel_before": 2.326667308807373,
+   "vel_after": 2.23225791028209
+  },
+  {
+   "joint": "right_ankle_roll_joint",
+   "acc_before": 63.715334981679916,
+   "acc_after": 63.74650523430583,
+   "acc_after_frame": 53,
+   "ratio": 1.0004892111551305,
+   "over_frames": [],
+   "vel_before": 2.2516880184412003,
+   "vel_after": 3.629087050752343
+  },
+  {
+   "joint": "waist_yaw_joint",
+   "acc_before": 27.509871870279312,
+   "acc_after": 27.509871870279312,
+   "acc_after_frame": 32,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 1.15425914991647,
+   "vel_after": 1.15425914991647
+  },
+  {
+   "joint": "waist_pitch_joint",
+   "acc_before": 30.294805765151978,
+   "acc_after": 30.294805765151978,
+   "acc_after_frame": 210,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 0.9324163198471069,
+   "vel_after": 0.9324163198471069
+  },
+  {
+   "joint": "waist_roll_joint",
+   "acc_before": 80.99198341369629,
+   "acc_after": 80.99198341369629,
+   "acc_after_frame": 345,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 1.9827879965305328,
+   "vel_after": 1.9827879965305328
+  },
+  {
+   "joint": "left_shoulder_pitch_joint",
+   "acc_before": 119.16279792785645,
+   "acc_after": 119.15628726131055,
+   "acc_after_frame": 275,
+   "ratio": 0.9999453632622001,
+   "over_frames": [],
+   "vel_before": 8.093667030334473,
+   "vel_after": 8.33086380841141
+  },
+  {
+   "joint": "left_shoulder_roll_joint",
+   "acc_before": 80.79871535301208,
+   "acc_after": 80.693995983101,
+   "acc_after_frame": 270,
+   "ratio": 0.9987039475881075,
+   "over_frames": [],
+   "vel_before": 3.122386336326599,
+   "vel_after": 3.1243810101691416
+  },
+  {
+   "joint": "left_shoulder_yaw_joint",
+   "acc_before": 123.04017785936594,
+   "acc_after": 123.04017785936594,
+   "acc_after_frame": 325,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 3.612026572227478,
+   "vel_after": 3.612026572227478
+  },
+  {
+   "joint": "left_elbow_joint",
+   "acc_before": 70.71077823638916,
+   "acc_after": 70.71077823638916,
+   "acc_after_frame": 330,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 4.680025577545166,
+   "vel_after": 4.680025577545166
+  },
+  {
+   "joint": "left_wrist_yaw_joint",
+   "acc_before": 16.243290156126022,
+   "acc_after": 16.243290156126022,
+   "acc_after_frame": 365,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 0.5857974290847778,
+   "vel_after": 0.5857974290847778
+  },
+  {
+   "joint": "left_wrist_pitch_joint",
+   "acc_before": 0.0,
+   "acc_after": 0.0,
+   "acc_after_frame": 1,
+   "ratio": 0.0,
+   "over_frames": [],
+   "vel_before": 0.0,
+   "vel_after": 0.0
+  },
+  {
+   "joint": "left_wrist_roll_joint",
+   "acc_before": 0.00011175870895385742,
+   "acc_after": 0.00011175870895385742,
+   "acc_after_frame": 382,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 1.4901161193847656e-06,
+   "vel_after": 1.4901161193847656e-06
+  },
+  {
+   "joint": "right_shoulder_pitch_joint",
+   "acc_before": 169.22712326049805,
+   "acc_after": 168.92257539631694,
+   "acc_after_frame": 342,
+   "ratio": 0.9982003602122793,
+   "over_frames": [],
+   "vel_before": 11.494511365890503,
+   "vel_after": 11.469597546296484
+  },
+  {
+   "joint": "right_shoulder_roll_joint",
+   "acc_before": 109.86343026161194,
+   "acc_after": 109.62535462114926,
+   "acc_after_frame": 342,
+   "ratio": 0.9978329855540122,
+   "over_frames": [],
+   "vel_before": 5.319586396217346,
+   "vel_after": 5.295691558685961
+  },
+  {
+   "joint": "right_shoulder_yaw_joint",
+   "acc_before": 76.10812783241272,
+   "acc_after": 76.10812783241272,
+   "acc_after_frame": 345,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 3.5922935232520103,
+   "vel_after": 3.5922935232520103
+  },
+  {
+   "joint": "right_elbow_joint",
+   "acc_before": 93.16414594650269,
+   "acc_after": 92.91005268945385,
+   "acc_after_frame": 70,
+   "ratio": 0.9972726282791801,
+   "over_frames": [],
+   "vel_before": 4.952538013458252,
+   "vel_after": 4.952538013458252
+  },
+  {
+   "joint": "right_wrist_yaw_joint",
+   "acc_before": 9.50939953327179,
+   "acc_after": 9.50939953327179,
+   "acc_after_frame": 367,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 0.5335558205842972,
+   "vel_after": 0.5335558205842972
+  },
+  {
+   "joint": "right_wrist_pitch_joint",
+   "acc_before": 8.222758769989014,
+   "acc_after": 8.222758769989014,
+   "acc_after_frame": 370,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 0.08222758769989014,
+   "vel_after": 0.08222758769989014
+  },
+  {
+   "joint": "right_wrist_roll_joint",
+   "acc_before": 0.00908970832824707,
+   "acc_after": 0.00908970832824707,
+   "acc_after_frame": 70,
+   "ratio": 1.0,
+   "over_frames": [],
+   "vel_before": 9.313225746154785e-05,
+   "vel_after": 9.313225746154785e-05
+  }
+ ]
+}

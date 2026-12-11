@@ -1,0 +1,253 @@
+{
+ "motion": "src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz",
+ "out": "validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz",
+ "frames": 400,
+ "fps": 50.0,
+ "argv": [
+  "src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz",
+  "validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz",
+  "--report",
+  "validation/results/x2_reference_rules/dance1/report.json"
+ ],
+ "feet": {
+  "left": {
+   "phases": [
+    {
+     "start": 24,
+     "end": 340,
+     "landing": false,
+     "moved_mm": 0.0,
+     "dx_mm": 0.0,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 2.699869328381916e-06,
+     "ankle_inside_min_deg": 4.121485476242611,
+     "src_tilt_max_deg": 25.155564091963388,
+     "src_low_min_mm": -22.3100130353689
+    },
+    {
+     "start": 347,
+     "end": 398,
+     "landing": false,
+     "moved_mm": 0.0,
+     "dx_mm": 0.0,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 2.561320938754782e-06,
+     "ankle_inside_min_deg": 9.985073619410855,
+     "src_tilt_max_deg": 9.162067182938456,
+     "src_low_min_mm": -25.497077935493156
+    }
+   ],
+   "touchdowns": [],
+   "floor_motion": [
+    {
+     "start": 0,
+     "end": 23,
+     "slide_path_mm": 170.52176447683993,
+     "yaw_range_deg": 21.60641461662664,
+     "tilt_max_deg": 20.605873136347192,
+     "tilt_mean_deg": 11.764122236242146,
+     "src_slide_path_mm": 157.92260744434537,
+     "src_yaw_range_deg": 7.42791957515792,
+     "src_tilt_max_deg": 20.86922781268026,
+     "low_min_mm": 2.686045830202488e-10,
+     "src_low_min_mm": -13.94015785185715
+    },
+    {
+     "start": 341,
+     "end": 346,
+     "slide_path_mm": 42.942451463761614,
+     "yaw_range_deg": 5.140008627267282,
+     "tilt_max_deg": 4.835342224965557,
+     "tilt_mean_deg": 2.2399239687364525,
+     "src_slide_path_mm": 17.46036891973182,
+     "src_yaw_range_deg": 10.825019194567876,
+     "src_tilt_max_deg": 6.688797803049623,
+     "low_min_mm": 0.0010000000031928913,
+     "src_low_min_mm": -18.96921675269969
+    }
+   ]
+  },
+  "right": {
+   "phases": [
+    {
+     "start": 0,
+     "end": 41,
+     "landing": false,
+     "moved_mm": 0.0,
+     "dx_mm": 0.0,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 1.7075472925031877e-06,
+     "ankle_inside_min_deg": 6.4180137904613765,
+     "src_tilt_max_deg": 5.353297045909733,
+     "src_low_min_mm": -15.437333907419553
+    },
+    {
+     "start": 59,
+     "end": 399,
+     "landing": false,
+     "moved_mm": 0.0,
+     "dx_mm": 0.0,
+     "dy_mm": 0.0,
+     "turned_deg": 0.0,
+     "reachable": true,
+     "tilt_max_deg": 2.4148365394514667e-06,
+     "ankle_inside_min_deg": 8.340019165470034,
+     "src_tilt_max_deg": 19.002763391278705,
+     "src_low_min_mm": -24.823337720356093
+    }
+   ],
+   "touchdowns": [],
+   "floor_motion": [
+    {
+     "start": 42,
+     "end": 58,
+     "slide_path_mm": 178.01560384952177,
+     "yaw_range_deg": 7.370948895764405,
+     "tilt_max_deg": 24.129955572886523,
+     "tilt_mean_deg": 11.717475493998712,
+     "src_slide_path_mm": 155.63971042748443,
+     "src_yaw_range_deg": 11.173044025382028,
+     "src_tilt_max_deg": 24.433448759581548,
+     "low_min_mm": 0.0010000000046361812,
+     "src_low_min_mm": -1.2363288981808025
+    }
+   ]
+  }
+ },
+ "checks": {
+  "stance soles on the floor (lowest point |z| <= 1 mm)": true,
+  "no sole below the floor (any frame, 0.05 mm numerical tolerance)": true,
+  "stance feet pinned (xy <= 1 mm, yaw <= 0.1 deg)": true,
+  "rule 3: sole flat (<= 3 deg) at every touchdown and over its flat approach": true,
+  "rule 3: descent <= 0.5 m/s in the last 5 cm of every touchdown": true,
+  "rule 3: ankle pitch / roll >= 2.0 deg inside their limits in every pinned frame": true,
+  "rule 3: horizontal speed at contact <= 0.05 m/s": true,
+  "arm geoms >= 2.5 cm above the floor": true,
+  "forearm >= 3 mm, leg-leg >= 10 mm (or >= the clip's), torso-thigh (training capsules) >= -1000 mm and >= min(-1000 mm, clip's)": true,
+  "knee >= 13 deg (clip min 14.1)": true,
+  "no new one-frame glitch (> 3 deg off its neighbours' mean) or reversal (> 4 deg / frame both sides) in any joint": true,
+  "every joint inside its limits (1e-6 rad)": true,
+  "joint speeds <= the URDF limits (or within 1 % of the clip's own peak)": true
+ },
+ "notes": {
+  "static waist-pitch load <= the clip's in every frame (1 mNm; largest increase 0.000 Nm)": true,
+  "joint speeds <= 0.9 x URDF (or <= the clip's)": true,
+  "joint accelerations <= the clip's own maximum for that joint, root acceleration <= the clip's": false
+ },
+ "joint_speed_share_max": {
+  "left_hip_roll_joint": [
+   0.06939857529011872,
+   0.08536719732314538
+  ],
+  "left_hip_yaw_joint": [
+   0.16564782958567623,
+   0.2133167955555519
+  ],
+  "left_knee_joint": [
+   0.3143088847159061,
+   0.4129559244168365
+  ],
+  "right_hip_pitch_joint": [
+   0.28209997985222385,
+   0.33403775481530634
+  ],
+  "right_hip_roll_joint": [
+   0.08170673344034612,
+   0.08216811369320624
+  ],
+  "right_hip_yaw_joint": [
+   0.14177569744973656,
+   0.15716031879125889
+  ],
+  "right_knee_joint": [
+   0.29631663143794595,
+   0.4110685064450527
+  ],
+  "right_ankle_roll_joint": [
+   0.14934589231552697,
+   0.2407035252870162
+  ],
+  "left_shoulder_pitch_joint": [
+   0.6184036545182208,
+   0.6365268802270332
+  ],
+  "left_shoulder_roll_joint": [
+   0.2385686381667634,
+   0.2387210429530212
+  ]
+ },
+ "joint_acc_over_clip_max": {
+  "left_hip_pitch_joint": [
+   51.58495157957077,
+   56.59334807822297
+  ],
+  "left_hip_roll_joint": [
+   29.051750898361206,
+   44.40512567344063
+  ],
+  "left_knee_joint": [
+   85.62907576560974,
+   91.31108066722987
+  ],
+  "right_hip_pitch_joint": [
+   52.76113748550415,
+   53.32198613833764
+  ],
+  "right_hip_roll_joint": [
+   25.420186575502157,
+   30.023064563908395
+  ],
+  "right_hip_yaw_joint": [
+   27.562836185097694,
+   50.85409260672135
+  ],
+  "right_knee_joint": [
+   69.89672780036926,
+   106.03307490124335
+  ],
+  "right_ankle_roll_joint": [
+   63.715334981679916,
+   63.74650523430582
+  ]
+ },
+ "root_acc_max_xyz": [
+  [
+   15.322118997573853,
+   14.100968837738037,
+   6.760358810424805
+  ],
+  [
+   3.8906858422665773,
+   7.8513519331058905,
+   5.215349539285374
+  ]
+ ],
+ "root_shift_max_mm": 26.24794156521253,
+ "root_drop_max_mm": 25.464590724872952,
+ "joint_change_max_deg": {
+  "left_hip_pitch_joint": 9.282060642921618,
+  "left_hip_roll_joint": 4.97024984877471,
+  "left_hip_yaw_joint": 14.455301802393876,
+  "left_knee_joint": 14.283569445680383,
+  "left_ankle_pitch_joint": 9.376373146041471,
+  "left_ankle_roll_joint": 22.923499937910332,
+  "right_hip_pitch_joint": 7.6918626895736955,
+  "right_hip_roll_joint": 2.83586292124235,
+  "right_hip_yaw_joint": 8.23754423570917,
+  "right_knee_joint": 16.1957841486121,
+  "right_ankle_pitch_joint": 11.788254516409358,
+  "right_ankle_roll_joint": 18.984444968427766,
+  "left_shoulder_pitch_joint": 0.1628214962673217,
+  "left_shoulder_roll_joint": 0.14331111125911192,
+  "left_elbow_joint": 0.025761769631619153,
+  "right_shoulder_pitch_joint": 0.11553816534247915,
+  "right_shoulder_roll_joint": 0.14826894823711223,
+  "right_elbow_joint": 0.01561845809525258
+ }
+}

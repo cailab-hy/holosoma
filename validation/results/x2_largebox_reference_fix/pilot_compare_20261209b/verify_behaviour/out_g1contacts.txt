@@ -1,0 +1,42 @@
+
+== G1 late holds, lean 30-60: 20000 rows; residual k: mean 2.64, k >= 1 86%, k distribution -5: 0%, -4: 0%, -3: 0%, -2: 0%, -1: 1%, 0: 12%, 1: 13%, 2: 15%, 3: 25%, 4: 24%, 5: 7%, 6: 1%, 7: 1%, 8: 1%, 9: 0%, 10: 0%, 11: 0%, 12: 0%
+   geometric self contacts < 5 mm: rows with any 100%; non-exempt bodies touched (geometric) mean 3.41; agreement with k: corr 0.11, exact 26%
+     R_thigh                      - pelvis_collision             100.0%
+     L_thigh                      - pelvis_collision             100.0%
+     R_hand_collision             - R_shin                        18.9%
+     L_hand_collision             - L_shin                        13.9%
+     L_elbow_yaw_collision        - L_thigh                        5.7%
+     R_elbow_yaw_collision        - R_thigh                        2.2%
+     R_hand_collision             - R_thigh                        0.7%
+     L_hand_collision             - R_shin                         0.3%
+     L_hand_collision             - R_hand_collision               0.2%
+     L_hand_collision             - L_thigh                        0.1%
+
+== G1 late holds, lean 75-130: 2454 rows; residual k: mean 0.38, k >= 1 19%, k distribution -5: 0%, -4: 0%, -3: 0%, -2: 1%, -1: 1%, 0: 79%, 1: 2%, 2: 12%, 3: 3%, 4: 1%, 5: 1%, 6: 0%, 7: 0%, 8: 0%
+   geometric self contacts < 5 mm: rows with any 100%; non-exempt bodies touched (geometric) mean 3.02; agreement with k: corr 0.25, exact 3%
+     R_thigh                      - pelvis_collision             100.0%
+     L_thigh                      - pelvis_collision             100.0%
+     L_hand_collision             - R_hand_collision               6.3%
+     R_elbow_yaw_collision        - R_thigh                        1.1%
+     R_hand_collision             - R_shin                         0.7%
+     L_hand_collision             - L_shin                         0.3%
+
+== G1 it 3000-5919 holds, lean 30-60: 765 rows; residual k: mean 1.06, k >= 1 48%, k distribution -5: 0%, -4: 0%, -3: 0%, -2: 1%, -1: 2%, 0: 49%, 1: 14%, 2: 14%, 3: 12%, 4: 5%, 5: 1%, 7: 0%, 8: 0%
+   geometric self contacts < 5 mm: rows with any 100%; non-exempt bodies touched (geometric) mean 3.21; agreement with k: corr 0.36, exact 11%
+     R_thigh                      - pelvis_collision             100.0%
+     L_thigh                      - pelvis_collision             100.0%
+     R_hand_collision             - R_shin                        10.2%
+     L_hand_collision             - L_shin                         6.4%
+     R_elbow_yaw_collision        - R_thigh                        3.5%
+     L_elbow_yaw_collision        - L_thigh                        0.9%
+
+== G1 it 3000-5919 holds, lean 75-130: 8275 rows; residual k: mean 0.64, k >= 1 28%, k distribution -5: 0%, -4: 0%, -3: 0%, -2: 0%, -1: 1%, 0: 70%, 1: 2%, 2: 17%, 3: 5%, 4: 2%, 5: 1%, 6: 0%, 7: 0%, 8: 0%, 9: 0%
+   geometric self contacts < 5 mm: rows with any 100%; non-exempt bodies touched (geometric) mean 3.02; agreement with k: corr 0.21, exact 5%
+     R_thigh                      - pelvis_collision             100.0%
+     L_thigh                      - pelvis_collision             100.0%
+     L_hand_collision             - R_hand_collision               3.8%
+     R_elbow_yaw_collision        - R_thigh                        0.8%
+     R_hand_collision             - R_shin                         0.7%
+     L_hand_collision             - L_shin                         0.3%
+     L_elbow_yaw_collision        - L_thigh                        0.1%
+     R_shoulder_yaw_collision     - torso_collision1               0.0%

@@ -1,0 +1,39 @@
+===== W48: 6570 sampled states (+1919 full-run rows)
+[fk check] torso orientation FK vs reconstruction: p99 0.000 deg; tracked-body positions in the torso frame FK (joints = obs + nominal default, waist bias-free) vs observation: p50 1.24 cm p99 2.02 cm; lean FK vs extract p99 |diff| 0.000 deg
+[floor] foot lowest point over all sampled states p1/50/99 -1.00/-0.32/ 0.39 cm (floor at z=0 if ~0)
+seg    n    | static load p10/50/90 Nm | ID (interval mean) p10/50/90 | cmd substep-mean p10/50/90 | cmd-static p10/50/90 | cmd-ID p10/50/90 | hand-floor p1/10/50 cm | forearm-floor p1/50 | arm-leg p1/10/50 cm | contact% hand-floor/fore-floor/arm-leg | head ctr p50 cm | roll load/ID p50 |load|
+desc1   900 |  -33.9/ -30.1/ -25.9 |  -43.6/ -32.1/ -17.1 |  -43.5/ -32.2/ -17.8 |  -11.7/  -2.2/   9.7 |   -7.0/  -0.1/   7.1 |   7.4/ 11.6/ 20.3 |   7.4/ 20.3 |   0.5/  2.4/  4.8 |  0.0/ 0.0/ 1.1 |  84.2 |  1.5/ 7.2
+hold1   900 |  -38.4/ -35.8/ -33.5 |  -47.4/ -38.4/ -27.2 |  -46.3/ -38.4/ -28.1 |   -9.8/  -2.3/   7.3 |   -6.3/   0.4/   6.9 |   3.6/  7.6/ 13.2 |   3.6/ 13.2 |   0.6/  1.6/  3.1 |  0.0/ 0.0/ 0.9 |  74.8 |  2.5/ 6.4
+rise1  1350 |  -38.4/ -34.7/ -21.3 |  -46.7/ -35.5/  -8.4 |  -46.4/ -36.4/  -9.3 |  -10.1/  -2.0/  14.4 |   -6.8/  -0.2/   6.8 |  13.3/ 21.3/ 30.0 |  13.3/ 30.0 |   0.3/  2.9/  8.2 |  0.0/ 0.0/ 1.6 |  93.8 |  1.7/ 8.3
+desc2  1350 |  -35.8/ -30.1/ -20.6 |  -43.5/ -31.3/ -14.7 |  -42.9/ -31.7/ -16.2 |  -11.7/  -2.1/  10.5 |   -7.3/  -0.1/   6.6 |  14.8/ 20.5/ 30.0 |  14.8/ 30.0 |   0.3/  2.6/  7.0 |  0.0/ 0.0/ 1.3 |  96.9 |  3.2/ 7.7
+hold2   900 |  -40.0/ -38.3/ -36.5 |  -49.4/ -41.0/ -31.8 |  -47.7/ -42.0/ -32.6 |   -9.2/  -3.7/   5.6 |   -7.0/  -0.0/   7.2 |   3.0/  6.8/ 13.3 |   3.0/ 13.3 |   0.2/  1.4/  3.2 |  0.2/ 0.2/ 2.1 |  73.2 |  3.2/ 6.4
+rise2  1170 |  -37.1/ -30.8/ -19.1 |  -46.3/ -35.5/ -12.2 |  -46.1/ -36.8/ -12.1 |  -13.7/  -4.5/  10.0 |   -8.0/  -0.1/   7.0 |   6.8/ 11.1/ 24.9 |   6.8/ 24.9 |   0.4/  2.3/  5.2 |  0.0/ 0.0/ 1.2 |  82.0 |  1.3/ 7.3
+[consistency holds+rises, waist < 17 deg] n 4203: corr(cmd, ID) 0.611; median cmd -38.2 ID -37.5 static -35.5 Nm; |cmd-ID| p50 3.6 p90 9.1
+[consistency holds+rises, waist >= 17 deg (at/near stop)] n 117: corr(cmd, ID) 0.383; median cmd -47.1 ID -44.1 static -37.2 Nm; |cmd-ID| p50 6.7 p90 16.3
+[>24 applied] holds+rises, waist off the stop: required (ID) torque < -24 Nm in 84.0% of rows, < -36 in 56.2%; ID p1 -54.8 Nm
+[gain fit] run 0: n 312, ID = 0.917 * P - 1.152 * D + -2.89 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 11.80 Nm, R2 0.605
+[gain fit] run 1: n 294, ID = 0.804 * P - 0.435 * D + -4.12 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 14.13 Nm, R2 0.521
+[gain fit] run 2: n 263, ID = 0.855 * P - 1.074 * D + +1.49 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 6.29 Nm, R2 0.788
+[gain fit] run 3: n 292, ID = 0.860 * P - 0.815 * D + -2.34 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 6.57 Nm, R2 0.861
+[gain fit] run 4: n 295, ID = 0.869 * P - 0.825 * D + -2.07 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 12.46 Nm, R2 0.634
+[gain fit] run 5: n 305, ID = 1.158 * P - 0.916 * D + +0.54 Nm (expect kp, kd scale in [0.9, 1.1]); residual std 14.42 Nm, R2 0.576
+[gain fit] all run rows: corr(cmd substep-mean, ID) 0.788, median cmd-ID -1.20 Nm
+===== CAP: 6570 sampled states (+0 full-run rows)
+[fk check] torso orientation FK vs reconstruction: p99 0.000 deg; tracked-body positions in the torso frame FK (joints = obs + nominal default, waist bias-free) vs observation: p50 1.26 cm p99 2.03 cm; lean FK vs extract p99 |diff| 0.000 deg
+[floor] foot lowest point over all sampled states p1/50/99 -0.79/-0.30/ 0.34 cm (floor at z=0 if ~0)
+seg    n    | static load p10/50/90 Nm | ID (interval mean) p10/50/90 | cmd substep-mean p10/50/90 | cmd-static p10/50/90 | cmd-ID p10/50/90 | hand-floor p1/10/50 cm | forearm-floor p1/50 | arm-leg p1/10/50 cm | contact% hand-floor/fore-floor/arm-leg | head ctr p50 cm | roll load/ID p50 |load|
+desc1   900 |  -16.9/ -14.5/ -11.5 |  -24.7/ -14.6/  -4.1 |  -22.0/ -14.8/  -5.3 |   -6.4/  -0.5/   7.8 |   -5.7/   0.3/   6.7 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -0.9/  0.9/  7.0 |  0.0/ 0.0/ 8.0 | 104.7 |  1.2/ 7.1
+hold1   900 |  -17.6/ -15.8/ -13.9 |  -24.5/ -16.5/  -6.3 |  -22.4/ -16.3/  -6.8 |   -5.8/  -0.5/   7.5 |   -5.0/   0.6/   7.0 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -1.3/  0.2/  4.9 |  0.0/ 0.0/13.4 | 101.1 |  1.9/ 7.4
+rise1  1350 |  -16.4/ -13.6/ -10.0 |  -22.0/ -12.0/   0.7 |  -20.9/ -12.2/   0.4 |   -6.2/   1.4/  12.0 |   -5.6/   0.3/   6.0 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -0.2/  4.7/  9.0 |  0.0/ 0.0/ 2.1 | 114.6 |  1.5/ 8.0
+desc2  1350 |  -14.8/ -12.0/  -8.4 |  -22.4/ -13.6/  -2.8 |  -21.6/ -14.2/  -3.3 |   -8.8/  -2.2/   7.9 |   -5.4/  -0.1/   5.9 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -0.1/  2.8/  7.0 |  0.0/ 0.0/ 2.8 | 112.2 |  1.3/ 8.0
+hold2   900 |  -16.7/ -14.7/ -12.6 |  -23.7/ -14.7/  -4.2 |  -22.0/ -15.2/  -5.4 |   -6.6/  -0.3/   8.6 |   -5.4/  -0.1/   6.2 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -0.7/  1.7/  7.6 |  0.0/ 0.0/ 5.3 | 106.4 |  1.3/ 6.8
+rise2  1170 |  -15.4/ -12.4/  -8.1 |  -21.9/ -12.7/   0.0 |  -21.1/ -12.7/  -1.2 |   -7.7/  -0.6/   9.6 |   -5.9/   0.1/   5.8 |  30.0/ 30.0/ 30.0 |  30.0/ 30.0 |  -0.3/  1.7/  5.8 |  0.0/ 0.0/ 3.3 | 111.1 |  1.4/ 7.9
+[consistency holds+rises, waist < 17 deg] n 4311: corr(cmd, ID) 0.597; median cmd -14.0 ID -13.9 static -14.2 Nm; |cmd-ID| p50 3.0 p90 8.0
+[consistency holds+rises, waist >= 17 deg (at/near stop)] n 9: corr(cmd, ID) 0.635; median cmd -22.1 ID -29.0 static -15.3 Nm; |cmd-ID| p50 11.1 p90 20.4
+[>24 applied] holds+rises, waist off the stop: required (ID) torque < -24 Nm in 7.9% of rows, < -36 in 0.7%; ID p1 -33.3 Nm
+[render] hold1: row 1905165 frame 43 lean 51.3 waist 5.4 deg cmd -35.6 static -37.3 ID -29.2 hand-floor 14.4 cm arm-leg 2.3 cm head 75.5 cm; ref FK torso err 0.00 mm
+[render] rise1 lag: row 2408675 frame 72 lean 59.5 waist 9.6 deg cmd -41.1 static -36.7 ID -39.0 hand-floor 28.3 cm arm-leg 5.6 cm head 84.7 cm; ref FK torso err 0.00 mm
+[render] hold2: row 2017895 frame 274 lean 64.6 waist 13.4 deg cmd -46.6 static -37.9 ID -47.4 hand-floor 4.7 cm arm-leg 3.0 cm head 67.2 cm; ref FK torso err 0.00 mm
+[render] rise2: row 2153474 frame 304 lean 64.5 waist 13.4 deg cmd -35.1 static -30.3 ID -31.5 hand-floor 23.8 cm arm-leg 5.3 cm head 81.0 cm; ref FK torso err 0.00 mm
+[render] hold2 p97 lean: row 2107308 frame 271 lean 76.1 waist 17.0 deg cmd -48.0 static -38.3 ID -41.4 hand-floor 5.5 cm arm-leg 3.8 cm head 64.5 cm; ref FK torso err 0.00 mm
+saved ./render_W48_stoops.png

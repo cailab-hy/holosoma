@@ -1,0 +1,43 @@
+===== HP rows 2515394
+non-finite: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.95 p99.9   2.23 max   2.64
+  observations              row max|x| p50   4.63 p99.9  13.77 max  42.00
+  next_observations         row max|x| p50   4.66 p99.9  14.03 max  42.00
+  critic_observations       row max|x| p50   4.57 p99.9  13.75 max  42.37
+  next_critic_observations  row max|x| p50   4.62 p99.9  14.00 max  42.37
+|dof_pos-default| max 2.28; |dof_vel| max 42.4 (p99.99 15.7); rows |dof_vel|>40: 1
+per-joint |action| max / FastSAC scaling: max 1.0000; joints >= 0.999 of bound: [4, 5, 10, 11, 13, 14]; any > 1+1e-4: False
+within-episode continuity: max|next_critic[i]-critic[i+1]| 0, max|next_obs[i]-obs[i+1]| 0, pairs 2474614
+torso_link 6D (body 7) in anchor frame vs I: max 3.69e-07
+waist-pitch action [-0.6400,+0.6319] (bound +-0.64); |a|>bound+1e-4: 0; rows at -bound (a <= -0.98 b): 8.31%
+bias-free waist pitch [-0.314,+0.314] (stop +-0.314); > stop+0.02: 0.000%
+per-episode bias fit (median q_true - obs): |b| p50 0.0126, max 0.0250 (cfg +-0.025); within-episode ptp p50 8.08e-07 p99 1.42e-06 max 1.69e-06
+waist-roll: action [-0.487,+0.488] (scaling 0.488); per-episode bias |b| max 0.0250, ptp p99 1.42e-06
+-- B rows [6000,9399], episode started >= 30 frames earlier: waist pitch (q true; tau = 40(a - obs) - 5 qd, first substep; ceiling = 40(0.64 + obs))
+   desc1  n  40348 | tgt at -bound  33.3% | q>0.9 stop   1.9% | q p50 +0.041 | tau p50 -26.9 p5 -41.4 | |tau|>=48  1.1% | ceil p50 27.2 | roll |tau| p95 27.4
+   hold1  n  41783 | tgt at -bound  37.7% | q>0.9 stop  13.5% | q p50 +0.166 | tau p50 -31.4 p5 -43.7 | |tau|>=48  2.2% | ceil p50 32.2 | roll |tau| p95 25.8
+   rise1  n  66166 | tgt at -bound  13.5% | q>0.9 stop  10.0% | q p50 +0.169 | tau p50 -25.6 p5 -41.4 | |tau|>=48  1.5% | ceil p50 32.3 | roll |tau| p95 24.4
+   carry  n 164568 | tgt at -bound   0.3% | q>0.9 stop   0.5% | q p50 +0.123 | tau p50 -10.2 p5 -31.1 | |tau|>=48  0.1% | ceil p50 30.5 | roll |tau| p95 24.5
+   desc2  n  67287 | tgt at -bound  22.3% | q>0.9 stop   1.4% | q p50 +0.047 | tau p50 -25.1 p5 -41.2 | |tau|>=48  1.1% | ceil p50 27.5 | roll |tau| p95 26.9
+   hold2  n  43708 | tgt at -bound  40.0% | q>0.9 stop  19.6% | q p50 +0.197 | tau p50 -32.5 p5 -45.4 | |tau|>=48  3.1% | ceil p50 33.4 | roll |tau| p95 27.1
+   rise2  n  61809 | tgt at -bound  14.0% | q>0.9 stop   5.4% | q p50 +0.155 | tau p50 -25.5 p5 -41.0 | |tau|>=48  1.1% | ceil p50 31.8 | roll |tau| p95 24.9
+-- late 40% rows (gs >= q60), started >= 30 frames earlier: waist pitch (q true; tau = 40(a - obs) - 5 qd, first substep; ceiling = 40(0.64 + obs))
+   desc1  n  45252 | tgt at -bound  32.7% | q>0.9 stop   1.9% | q p50 +0.044 | tau p50 -26.9 p5 -41.4 | |tau|>=48  1.2% | ceil p50 27.3 | roll |tau| p95 27.4
+   hold1  n  46934 | tgt at -bound  37.1% | q>0.9 stop  13.5% | q p50 +0.167 | tau p50 -31.3 p5 -43.7 | |tau|>=48  2.2% | ceil p50 32.2 | roll |tau| p95 26.0
+   rise1  n  75170 | tgt at -bound  13.3% | q>0.9 stop   9.9% | q p50 +0.168 | tau p50 -25.5 p5 -41.4 | |tau|>=48  1.5% | ceil p50 32.3 | roll |tau| p95 24.3
+   carry  n 187415 | tgt at -bound   0.2% | q>0.9 stop   0.5% | q p50 +0.123 | tau p50 -10.1 p5 -31.1 | |tau|>=48  0.1% | ceil p50 30.6 | roll |tau| p95 24.6
+   desc2  n  77519 | tgt at -bound  21.7% | q>0.9 stop   1.6% | q p50 +0.050 | tau p50 -25.2 p5 -41.2 | |tau|>=48  1.1% | ceil p50 27.6 | roll |tau| p95 27.1
+   hold2  n  51386 | tgt at -bound  39.3% | q>0.9 stop  19.4% | q p50 +0.196 | tau p50 -32.4 p5 -45.3 | |tau|>=48  3.1% | ceil p50 33.4 | roll |tau| p95 27.3
+   rise2  n  73493 | tgt at -bound  13.7% | q>0.9 stop   5.2% | q p50 +0.154 | tau p50 -25.4 p5 -41.0 | |tau|>=48  1.0% | ceil p50 31.7 | roll |tau| p95 24.9
+non-done rows: max | ||ref_pos_b(next)|| - next_err_root_pos | = 3.28e-07; done rows p50 0.082 -> post-reset on done rows. bad-tracking rows: ||ref_pos_b(next)||>0.5 4.3% vs next_err_root_pos>0.5 0.0%
+rewards [-0.868,0.117], rows < -0.3: 5631 (0.224%); B rows < -0.3: 0.020%
+   gs     0: reward<-0.3 rows 1.929%  (<-0.15 6.94%)
+   gs  1000: reward<-0.3 rows 0.046%  (<-0.15 0.33%)
+   gs  2000: reward<-0.3 rows 0.035%  (<-0.15 0.29%)
+   gs  3000: reward<-0.3 rows 0.040%  (<-0.15 0.26%)
+   gs  4000: reward<-0.3 rows 0.044%  (<-0.15 0.23%)
+   gs  5000: reward<-0.3 rows 0.029%  (<-0.15 0.20%)
+   gs  6000: reward<-0.3 rows 0.027%  (<-0.15 0.16%)
+   gs  7000: reward<-0.3 rows 0.016%  (<-0.15 0.12%)
+   gs  8000: reward<-0.3 rows 0.019%  (<-0.15 0.12%)
+   gs  9000: reward<-0.3 rows 0.018%  (<-0.15 0.10%)

@@ -1,0 +1,18 @@
+--- validation/results/x2_largebox_reference_fix/build_largebox_reference.py	2026-12-08 14:07:39.492730007 +0900
++++ validation/results/x2_reference_rules/largebox/tools/build_largebox_reference_w48.py	2026-12-10 10:47:29.223949678 +0900
+@@ -90,9 +90,13 @@
+ ARM_IK = ("shoulder_pitch", "shoulder_roll", "elbow")  # re-solved; shoulder yaw and the wrist keep their angles
+ Y_AXIS = np.array([0.0, 1.0, 0.0])
+ HINGE_W = 30.0  # weight of the clearance hinges in the arm IK (m of hand error per m of violation)
+-# waist-pitch PD envelope of the FastSAC teacher (soft gains): tau = kp (target - q) - kd qd, target in [-0.314, 0.314],
++# waist-pitch PD envelope of the FastSAC teacher (soft gains): tau = kp (target - q) - kd qd, target in [-0.64, 0.64],
+ # |tau| <= effort; the joint's friction loss (training MJCF) is taken off the envelope
+-WP_KP, WP_KD, WP_TARGET, WP_EFFORT, WP_FRICTION = 40.0, 5.0, 0.314, 24.0, 0.33
++# W48 COPY of validation/results/x2_largebox_reference_fix/build_largebox_reference.py (2026-12-10). The only change is
++# this line: PD target bound 0.314 -> 0.64 rad and effort 24 -> 48 Nm (kp 40, kd 5 unchanged), i.e. the dynamic passes
++# keep the SG21 waist-pitch demand inside min(48, 40 (q + 0.64) + 5 qd) - 0.33. The docstring above still describes
++# the 24 Nm original. waist_pitch is still held at the soft band 0.9 x 0.314 = 0.2826 rad in the edited frames.
++WP_KP, WP_KD, WP_TARGET, WP_EFFORT, WP_FRICTION = 40.0, 5.0, 0.64, 48.0, 0.33
+ SG_WIN, SG_ORDER = 21, 3
+ 
+ G = {}  # per-process state (models, clip, options, per-frame parameters); filled before each worker pool forks

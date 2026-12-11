@@ -22,19 +22,28 @@ all simulators share one set of link frames, inertials and colliders. Changes ve
   `key_bodies`, like the G1/T1/K1 models.
 * MuJoCo actuators are named after their joints (holosoma resolves actuators by joint name)
   and the free joint is unnamed, matching the G1/T1/K1 models.
-* Joint armature, Coulomb friction (`frictionloss`) and viscous friction (`damping`) are
-  written from the x2_lab system identification (`x2_sysid_params.yaml`, 2026-10-16). The same
-  values are in `RobotConfig` (`dof_armature_list`, `dof_joint_friction_list`,
-  `dof_joint_dynamic_friction_list`, `dof_joint_viscous_friction_list`) for IsaacSim and in
-  the URDF `<dynamics>` tags for IsaacGym.
+* Joint armature is the joint-side value of the AgiBot motor sheet (2026-08-23: rotor inertia x
+  gear ratio^2, as recorded in `meetsitaram/GR00T-WholeBodyControl-X2`,
+  `gear_sonic/config/robot_plant/x2_ultra.yaml`): 0.02908 for the 118 N m motors (hips, knees,
+  waist yaw), 0.00884 for the 36 N m motors (ankle pitch, shoulder pitch / roll), 0.003133 for
+  the 24 N m motors (ankle roll, shoulder yaw, elbow, wrist yaw, waist pitch / roll). Wrist
+  pitch / roll are on no sheet and keep the estimate 0.001. Coulomb friction (`frictionloss`)
+  and viscous friction (`damping`) are written from the x2_lab system identification
+  (`x2_sysid_params.yaml`, 2026-10-16). The same values are in `RobotConfig`
+  (`dof_armature_list`, `dof_joint_friction_list`, `dof_joint_dynamic_friction_list`,
+  `dof_joint_viscous_friction_list`) for IsaacSim and, for friction, in the URDF `<dynamics>`
+  tags for IsaacGym. Until 2026-12-07 the armature was the sysid's (0.026 / 0.003).
 * Waist pitch / roll differ from x2_lab, which did not measure them and assumes a 48 N m motor
   (armature 0.010, friction 0.40 / 0.20); 48 N m is also the limit in the official URDF
-  v1.3.0. The AgiBot motor datasheet (2026-08-23, as recorded
-  in `meetsitaram/GR00T-WholeBodyControl-X2`, `gear_sonic/config/robot_plant/x2_ultra.yaml`)
-  lists the same 24 N m motor as the ankle roll, and that project reports policies trained
-  with 36-48 N m saturating the real waist. Here both joints are limited to 24 N m and take
-  the measured dynamics of the 24 N m group (armature 0.003, friction 0.33 / 0.12). Their
-  action scale (`0.25 * effort / kp`) is therefore 0.03 rad instead of x2_lab's 0.06 rad.
+  v1.3.0. The AgiBot motor datasheet lists the same 24 N m motor as the ankle roll, and the
+  GR00T-WholeBodyControl-X2 project reports policies trained with 36-48 N m saturating the
+  real waist. Here both joints are limited to 24 N m and take the friction of the 24 N m group
+  (0.33 / 0.12).
+  The whole-body-tracking FastSAC teachers and the offline presets trained on their data (largebox,
+  kick2, dance1) override the two limits to 48 N m since 2026-12-10, after the real waist held
+  33-39 N m for about 2 s (`config_values/wbt/x2/teacher_robot.py`; largebox also widens the
+  waist-pitch PD-target range to +-0.64 rad). kp / kd, the URDF / MJCF and the locomotion presets
+  keep 24 N m.
 * Joint velocity limits are taken from the official `AgibotTech/agibot_x2_urdf`
   `X2_URDF-v1.3.0/x2_ultra.urdf` (11.936 / 13.088 / 15.077 rad/s, wrist pitch / roll
   4.188 rad/s); the x2_lab MJCF carries none. v1.3.0 is the robot whose nameplate reads
@@ -61,15 +70,20 @@ right_shoulder_pitch, right_shoulder_roll, right_shoulder_yaw, right_elbow,
 right_wrist_yaw, right_wrist_pitch, right_wrist_roll
 ```
 
-PD gains, default pose and the action scale (`0.25 * effort_limit / kp`) follow
-`x2_lab/src/x2_lab/assets/x2_ultra.py`. holosoma has no hardware bridge for the X2; trained
+PD gains follow the armature rule of the G1 and K1 configs, kp = armature * w_n^2 and
+kd = 2 * zeta * armature * w_n (w_n = 2*pi*10 rad/s, zeta = 2): kp 114.8 / 34.9 / 12.4 for the
+118 / 36 / 24 N m motors. Waist pitch / roll (kp 40, kd 5) and ankle roll (kp 30, kd 2) take the
+vendor motion controller's gains instead, wrist pitch / roll keep x2_lab's (kp 20, kd 2); the
+reasons are in `config_values/robot.py`. Until 2026-12-07 the gains were x2_lab's AimDK gains
+(kp 40-200). The default pose and the PPO action scale formula (`0.25 * effort_limit / kp`)
+follow `x2_lab/src/x2_lab/assets/x2_ultra.py`. holosoma has no hardware bridge for the X2; trained
 policies are deployed through x2_deploy (AimDK ROS 2).
 
 Action scale of the whole-body-tracking presets (`config_values/wbt/x2/`):
 
 | Presets | Action scale | Joint target |
 | --- | --- | --- |
-| PPO (`x2_ultra_29dof_wbt`, `..._lafan_kick2`, `..._lafan_dance1`) | per joint, `0.25 * effort_limit / kp` (0.028 - 0.30 rad) | `default + scale * a`, the x2_lab contract |
+| PPO (`x2_ultra_29dof_wbt`, `..._lafan_kick2`, `..._lafan_dance1`) | per joint, `0.25 * effort_limit / kp` (0.028 - 0.49 rad) | `default + scale * a`, the x2_lab formula (with other gains, so other scales) |
 | FastSAC, FastSAC data collection and all offline algorithms (CQL, PRe-CQL, IQL, BC, TD3+BC, ...) | 1.0 for every joint | `default + a`, `a` in radians, like the G1 presets |
 
 The FastSAC reward penalises the action rate in action units with weight -1.0, and the previous

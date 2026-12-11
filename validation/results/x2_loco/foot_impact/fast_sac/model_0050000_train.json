@@ -1,0 +1,48 @@
+{
+ "checkpoint": "/home/cai/holosoma/logs/hv-x2-manager/20261209_114145-x2_ultra_29dof_loco_fast_sac_seed1-locomotion/model_0050000.pt",
+ "algo": "holosoma.agents.fast_sac.fast_sac_agent.FastSACAgent",
+ "terrain": "train",
+ "num_envs": 224,
+ "steps": 1000,
+ "commands": {
+  "stand": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vx0.3": [
+   0.3,
+   0.0,
+   0.0
+  ],
+  "vx0.6": [
+   0.6,
+   0.0,
+   0.0
+  ],
+  "vx1.0": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "vx-0.5": [
+   -0.5,
+   0.0,
+   0.0
+  ],
+  "vy0.5": [
+   0.0,
+   0.5,
+   0.0
+  ],
+  "yaw1.0": [
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "gravity": 9.81,
+ "mass_mean": 44.028987884521484,
+ "mass_min": 40.91265869140625,
+ "mass_max": 47.22091293334961
+}

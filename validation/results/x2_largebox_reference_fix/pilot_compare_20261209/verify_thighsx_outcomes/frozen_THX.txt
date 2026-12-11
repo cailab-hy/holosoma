@@ -1,0 +1,7 @@
+THX: rows with identical joint pos+vel in next state: 0 | rows with all-zero joint vel: 6102 | max per-step joint jump 0.310 rad (p99.99 0.303)
+  next_err_object_pos    (non-done rows) p50 0.0000 p99 0.0000 max 0.000; by 1000-step decile p50: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  next_err_object_ori    (non-done rows) p50 0.0000 p99 0.0000 max 0.000; by 1000-step decile p50: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  next_err_root_pos      (non-done rows) p50 0.1207 p99 0.4558 max 0.500; by 1000-step decile p50: 0.068 0.099 0.111 0.118 0.136 0.139 0.141 0.139 0.147 0.153
+  next_err_body_pos_max  (non-done rows) p50 0.1131 p99 0.2494 max 0.424; by 1000-step decile p50: 0.146 0.138 0.125 0.127 0.118 0.110 0.103 0.098 0.095 0.094
+  bad-tracking per 100 rows by 100-step bin, 50..99: 0.16 0.20 0.19 0.19 0.21 0.15 0.14 0.12 0.14 0.14 0.16 0.18 0.11 0.14 0.14 0.12 0.14 0.11 0.13 0.11 0.14 0.14 0.11 0.11 0.10 0.10 0.14 0.11 0.09 0.14 0.09 0.08 0.08 0.10 0.07 0.08 0.12 0.09 0.11 0.09 0.07 0.07 0.12 0.11 0.10 0.07 0.07 0.13 0.12 0.55
+  max ratio of consecutive bins (50..99): 4.63 rows per 100-step bin min/max 5288 25600

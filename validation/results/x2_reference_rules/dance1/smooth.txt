@@ -1,0 +1,14 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/check_reference_smoothness.py src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/dance1_subject3_frames_172_412_mj.npz validation/results/x2_reference_rules/dance1/dance1_subject3_frames_172_412_mj.npz --json validation/results/x2_reference_rules/dance1/smooth.json
+glitch: before 0, after 0, new 0
+reversal: before 0, after 0, new 0
+joint                         acc max before -> after (frame)  ratio | frames over the clip's max | vel max before -> after
+  left_hip_pitch_joint            52 ->     57 (f363)  x1.10 |   1: [363] |  2.90 ->  2.76
+  left_hip_roll_joint             29 ->     44 (f165)  x1.53 |  13: [32, 58, 155, 157, 158, 160, 165, 167, 168, 170, 175, 190] ... |  0.83 ->  1.02
+  left_knee_joint                 86 ->     91 (f340)  x1.07 |   3: [165, 240, 340] |  3.75 ->  4.93
+  right_hip_pitch_joint           53 ->     53 (f 43)  x1.01 |   1: [43] |  3.37 ->  3.99
+  right_hip_roll_joint            25 ->     30 (f190)  x1.18 |   2: [155, 190] |  0.98 ->  0.98
+  right_hip_yaw_joint             28 ->     51 (f342)  x1.85 |   8: [32, 43, 85, 270, 341, 342, 347, 363] |  1.69 ->  1.88
+  right_knee_joint                70 ->    106 (f 44)  x1.52 |   5: [43, 44, 47, 48, 332] |  3.54 ->  4.91
+largest acc ratio: right_hip_yaw_joint x1.85;  largest acc after: 169 rad/s2 (before 250)
+OK: no new glitch, no new reversal
+[exit 0]

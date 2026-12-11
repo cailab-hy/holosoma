@@ -1,0 +1,6 @@
+== hold1 (GM rows with both hands planted, n 4000; ref frames 30-59)
+  L hand lowest point vs feet midpoint: forward cm GM 23.4/32.7/41.3 ref p50 26.1; outward cm GM 15.2/27.4/37.0 ref 20.2; elbow bend deg GM 30.7/41.3/50.9 ref 67.6; shoulder-wrist distance cm GM 36.8/38.1/39.3 ref 33.9
+  R hand lowest point vs feet midpoint: forward cm GM 26.2/34.1/41.3 ref p50 30.1; outward cm GM 2.3/11.8/22.7 ref -2.9; elbow bend deg GM 25.3/33.9/42.5 ref 59.0; shoulder-wrist distance cm GM 38.0/39.0/39.8 ref 35.5
+== hold2 (GM rows with both hands planted, n 4000; ref frames 255-284)
+  L hand lowest point vs feet midpoint: forward cm GM 23.4/34.2/44.0 ref p50 34.8; outward cm GM 10.6/24.5/36.1 ref 20.9; elbow bend deg GM 32.5/43.4/52.6 ref 61.2; shoulder-wrist distance cm GM 36.5/37.9/39.1 ref 35.1
+  R hand lowest point vs feet midpoint: forward cm GM 24.1/33.4/41.7 ref p50 31.7; outward cm GM 2.0/14.6/26.1 ref 5.5; elbow bend deg GM 26.5/36.5/45.9 ref 55.9; shoulder-wrist distance cm GM 37.5/38.7/39.7 ref 36.0

@@ -89,6 +89,21 @@ ensure_epq_sidecar() {  # <h5> [extra args for scripts/epq_precompute_is_weight.
   python scripts/epq_precompute_is_weight.py "${h5}" "$@"
 }
 
+ensure_env_spec() {  # <exp> [tyro overrides...]  environment spec of simulator-free offline training (training.sim_free),
+  # captured once per environment config with the simulator (scripts/capture_offline_env_spec.py)
+  local exp="$1"; shift
+  local -a args extra
+  # shellcheck disable=SC2206
+  extra=(${EXTRA_ARGS})
+  args=("exp:${exp}" "simulator:${SIMULATOR}" "$@" "${extra[@]}")
+  if [[ "${DRY_RUN}" == "1" ]]; then echo "python scripts/capture_offline_env_spec.py ${args[*]}"; return 0; fi
+  if python scripts/capture_offline_env_spec.py "${args[@]}" --check > /dev/null 2>&1; then return 0; fi
+  log "env spec missing, capturing with the simulator: ${exp}"
+  wait_gpu_headroom 4000
+  startup_lock
+  python scripts/capture_offline_env_spec.py "${args[@]}" || { log "[FAIL] env spec ${exp}"; return 1; }
+}
+
 ensure_acl_sidecar() {  # <h5>
   local h5="$1" out="$1.acl_quality.npz"
   if [[ -f "${out}" ]]; then return 0; fi

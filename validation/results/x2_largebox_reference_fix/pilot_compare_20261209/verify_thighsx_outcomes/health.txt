@@ -1,0 +1,72 @@
+===== THX rows 2514428
+  non-finite elements: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, next_err_object_pos 0, next_err_object_ori 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   1.16 p99.9   2.22 max    2.57 | rows >50 0 >100 0
+  observations              row max|x| p50   4.43 p99.9  15.21 max   32.21 | rows >50 0 >100 0
+  next_observations         row max|x| p50   4.45 p99.9  15.22 max   32.21 | rows >50 0 >100 0
+  critic_observations       row max|x| p50   4.27 p99.9  15.07 max   31.73 | rows >50 0 >100 0
+  next_critic_observations  row max|x| p50   4.29 p99.9  15.07 max   31.73 | rows >50 0 >100 0
+  q_absmax   p50   1.22 p99.99   2.26 max    2.34 | rows > 4: 0, > 20: 0
+  qn_absmax  p50   1.22 p99.99   2.26 max    2.34 | rows > 4: 0, > 20: 0
+  dv_absmax  p50   4.18 p99.99  15.48 max   31.73 | rows > 50: 0, > 100: 0
+  dvn_absmax p50   4.18 p99.99  15.48 max   31.73 | rows > 50: 0, > 100: 0
+  bp_absmax  p50   0.67 p99.99   0.77 max    0.79 | rows > 2: 0, > 5: 0
+  act_absmax p50   1.16 p99.99   2.34 max    2.57 | rows > 3: 0, > 5: 0
+  |action| max per joint: [2.4100000858306885, 2.2699999809265137, 2.059999942779541, 1.6399999856948853, 0.8199999928474426, 0.25999999046325684, 2.309999942779541, 2.299999952316284, 1.9700000286102295, 1.6399999856948853, 0.8199999928474426, 0.25999999046325684, 2.049999952316284, 0.3100000023841858, 0.49000000953674316, 2.569999933242798, 1.5299999713897705, 2.450000047683716, 2.049999952316284, 1.8200000524520874, 0.5600000023841858, 1.4900000095367432, 2.430000066757202, 1.75, 2.430000066757202, 2.0399999618530273, 1.8600000143051147, 0.5600000023841858, 1.5]
+  continuity next_*[i] == *[i+1] within episode (2483884 pairs): critic max 0, obs max 0
+  waist pitch q range [-0.339,0.339] (limit +-0.314); action range [-0.314,0.314] (FastSAC bound 0.314)
+  late [6000,9399] rows: waist pitch q > 0.9*limit: all 0.9% | hold1 2.3% rise1 0.9% hold2 1.7% rise2 1.0% | |q|>limit+0.02: 0.01%
+  rewards min -0.879 max 0.117; next_err_root_pos max 0.50, next_err_body_pos_max max 2.45
+===== CAP rows 2510761
+  non-finite elements: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, next_err_object_pos 0, next_err_object_ori 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.84 p99.9   1.91 max    2.57 | rows >50 0 >100 0
+  observations              row max|x| p50   4.40 p99.9  13.85 max   30.13 | rows >50 0 >100 0
+  next_observations         row max|x| p50   4.43 p99.9  14.10 max   30.13 | rows >50 0 >100 0
+  critic_observations       row max|x| p50   4.22 p99.9  13.85 max   30.43 | rows >50 0 >100 0
+  next_critic_observations  row max|x| p50   4.26 p99.9  14.09 max   30.43 | rows >50 0 >100 0
+  q_absmax   p50   1.17 p99.99   2.06 max    2.32 | rows > 4: 0, > 20: 0
+  qn_absmax  p50   1.17 p99.99   2.04 max    2.32 | rows > 4: 0, > 20: 0
+  dv_absmax  p50   4.18 p99.99  15.41 max   30.43 | rows > 50: 0, > 100: 0
+  dvn_absmax p50   4.19 p99.99  15.43 max   30.43 | rows > 50: 0, > 100: 0
+  bp_absmax  p50   0.68 p99.99   0.77 max    0.79 | rows > 2: 0, > 5: 0
+  act_absmax p50   0.84 p99.99   2.11 max    2.57 | rows > 3: 0, > 5: 0
+  |action| max per joint: [2.0299999713897705, 2.2300000190734863, 2.200000047683716, 1.690000057220459, 0.8199999928474426, 0.25999999046325684, 2.1500000953674316, 2.180000066757202, 2.390000104904175, 1.6200000047683716, 0.8199999928474426, 0.25999999046325684, 1.9500000476837158, 0.3100000023841858, 0.49000000953674316, 2.569999933242798, 1.6299999952316284, 1.7300000190734863, 1.9900000095367432, 1.940000057220459, 0.5600000023841858, 1.350000023841858, 2.299999952316284, 1.6799999475479126, 2.0199999809265137, 2.0299999713897705, 1.8200000524520874, 0.5600000023841858, 1.350000023841858]
+  continuity next_*[i] == *[i+1] within episode (2476002 pairs): critic max 0, obs max 0
+  waist pitch q range [-0.339,0.339] (limit +-0.314); action range [-0.314,0.314] (FastSAC bound 0.314)
+  late [6000,9399] rows: waist pitch q > 0.9*limit: all 0.6% | hold1 0.9% rise1 1.0% hold2 0.7% rise2 1.0% | |q|>limit+0.02: 0.01%
+  rewards min -0.947 max 0.117; next_err_root_pos max 0.50, next_err_body_pos_max max 2.39
+===== W48 rows 2512793
+  non-finite elements: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, next_err_object_pos 0, next_err_object_ori 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.97 p99.9   2.25 max    2.64 | rows >50 0 >100 0
+  observations              row max|x| p50   4.64 p99.9  13.84 max   38.58 | rows >50 0 >100 0
+  next_observations         row max|x| p50   4.67 p99.9  14.06 max   38.58 | rows >50 0 >100 0
+  critic_observations       row max|x| p50   4.58 p99.9  13.80 max   38.55 | rows >50 0 >100 0
+  next_critic_observations  row max|x| p50   4.63 p99.9  14.04 max   38.55 | rows >50 0 >100 0
+  q_absmax   p50   1.14 p99.99   2.56 max    2.60 | rows > 4: 0, > 20: 0
+  qn_absmax  p50   1.14 p99.99   2.51 max    2.60 | rows > 4: 0, > 20: 0
+  dv_absmax  p50   4.19 p99.99  15.49 max   38.55 | rows > 50: 0, > 100: 0
+  dvn_absmax p50   4.19 p99.99  15.54 max   38.55 | rows > 50: 0, > 100: 0
+  bp_absmax  p50   0.67 p99.99   0.77 max    0.79 | rows > 2: 0, > 5: 0
+  act_absmax p50   0.97 p99.99   2.43 max    2.64 | rows > 3: 0, > 5: 0
+  |action| max per joint: [2.640000104904175, 2.0899999141693115, 2.2799999713897705, 1.7000000476837158, 0.8199999928474426, 0.25999999046325684, 2.559999942779541, 2.0799999237060547, 2.2300000190734863, 1.6299999952316284, 0.8199999928474426, 0.25999999046325684, 2.140000104904175, 0.8899999856948853, 0.49000000953674316, 2.2699999809265137, 1.590000033378601, 1.75, 1.9500000476837158, 2.009999990463257, 0.5600000023841858, 1.3700000047683716, 2.369999885559082, 1.7599999904632568, 1.7200000286102295, 1.8600000143051147, 1.8600000143051147, 0.5600000023841858, 1.3200000524520874]
+  continuity next_*[i] == *[i+1] within episode (2472093 pairs): critic max 0, obs max 0
+  waist pitch q range [-0.339,0.339] (limit +-0.314); action range [-0.886,0.851] (FastSAC bound 0.886)
+  late [6000,9399] rows: waist pitch q > 0.9*limit: all 1.7% | hold1 5.0% rise1 4.7% hold2 6.5% rise2 4.3% | |q|>limit+0.02: 0.04%
+  rewards min -0.922 max 0.117; next_err_root_pos max 0.50, next_err_body_pos_max max 2.44
+===== G1 rows 2525605
+  non-finite elements: actions 0, observations 0, next_observations 0, critic_observations 0, next_critic_observations 0, rewards 0, next_err_root_pos 0, next_err_root_ori 0, next_err_body_pos_max 0, next_err_body_pos_mean 0, next_err_object_pos 0, next_err_object_ori 0, mc_return 0, episode_return 0
+  actions                   row max|x| p50   0.77 p99.9   2.42 max    2.98 | rows >50 0 >100 0
+  observations              row max|x| p50   5.00 p99.9  15.07 max   37.41 | rows >50 0 >100 0
+  next_observations         row max|x| p50   5.04 p99.9  15.28 max   37.41 | rows >50 0 >100 0
+  critic_observations       row max|x| p50   4.97 p99.9  15.02 max   36.94 | rows >50 0 >100 0
+  next_critic_observations  row max|x| p50   5.00 p99.9  15.25 max   36.94 | rows >50 0 >100 0
+  q_absmax   p50   1.02 p99.99   2.33 max    2.39 | rows > 4: 0, > 20: 0
+  qn_absmax  p50   1.02 p99.99   2.32 max    2.38 | rows > 4: 0, > 20: 0
+  dv_absmax  p50   4.70 p99.99  19.99 max   36.94 | rows > 50: 0, > 100: 0
+  dvn_absmax p50   4.72 p99.99  19.99 max   36.94 | rows > 50: 0, > 100: 0
+  bp_absmax  p50   0.69 p99.99   0.80 max    0.82 | rows > 2: 0, > 5: 0
+  act_absmax p50   0.77 p99.99   2.74 max    2.98 | rows > 3: 0, > 5: 0
+  |action| max per joint: [2.930000066757202, 1.850000023841858, 1.9600000381469727, 1.7799999713897705, 0.8899999856948853, 0.25999999046325684, 2.9800000190734863, 1.809999942779541, 1.9500000476837158, 1.7100000381469727, 0.8899999856948853, 0.25999999046325684, 1.7799999713897705, 0.5199999809265137, 0.5199999809265137, 2.190000057220459, 1.5299999713897705, 1.7100000381469727, 1.4800000190734863, 1.4299999475479126, 1.340000033378601, 1.3200000524520874, 2.359999895095825, 1.4600000381469727, 1.7799999713897705, 1.5299999713897705, 1.409999966621399, 1.2699999809265137, 1.1799999475479126]
+  continuity next_*[i] == *[i+1] within episode (2490691 pairs): critic max 0, obs max 0
+  waist pitch q range [-0.544,0.545] (limit +-0.52); action range [-0.520,0.518]
+  late [6000,9399] rows: waist pitch q > 0.9*limit: all 1.3% | hold1 5.4% rise1 1.4% hold2 6.7% rise2 2.7% | |q|>limit+0.02: 0.00%
+  rewards min -0.620 max 0.118; next_err_root_pos max 0.50, next_err_body_pos_max max 2.41

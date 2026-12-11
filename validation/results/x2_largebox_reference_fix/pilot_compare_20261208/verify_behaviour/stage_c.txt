@@ -1,0 +1,63 @@
+
+######## BASE (x2) FK on reconstructed states (training MJCF, contacts off); heights in cm
+group             n | lean p50 lean(rec) | hand<1cm hand p50 | foot low foot hi | head p50 head p10 trunk low | arm-leg p50  <2cm | load p50 load p90 | wp>0.9
+hold1_late      300 |       85        85 |     100%     -0.2 |     -0.4     0.1 |     46.4     44.1      40.0 |         3.1   19% |     43.7     44.8 |     1%
+hold1_early     115 |      103       103 |      56%      0.6 |     -0.3     0.2 |     40.9     31.9      41.6 |         2.7   37% |     37.3     40.3 |     2%
+rise1_late      300 |       91        91 |      98%     -0.2 |     -0.3     0.1 |     46.1     43.3      42.5 |         3.6   11% |     43.4     44.8 |     0%
+hold2_late      300 |       89        89 |     100%     -0.2 |     -0.3     0.2 |     45.6     42.9      41.4 |         3.6   15% |     42.9     44.6 |     0%
+hold2_early       2 |      111       111 |     100%     -0.4 |     -0.4     0.0 |     32.8     28.9      36.4 |         2.2   50% |     33.1     35.3 |     0%
+rise2_late      300 |       93        93 |      90%     -0.0 |     -0.3     0.1 |     45.3     38.9      42.5 |         3.1   24% |     40.6     43.2 |     0%
+hold1_last5     300 |       84        84 |     100%     -0.2 |     -0.3     0.1 |     46.2     43.6      39.5 |         2.7   28% |     43.5     44.8 |     0%
+hold2_last5     300 |       89        89 |     100%     -0.2 |     -0.4     0.1 |     45.9     43.0      41.6 |         3.5   18% |     42.7     44.5 |     0%
+[render] BASE hold1_late: row 2364472 frame 37 lean 85 hand -0.2 cm head 46.5 cm arm-leg 4.4 cm load 46.9
+[render] BASE rise1_late: row 1792147 frame 69 lean 91 hand -0.2 cm head 47.7 cm arm-leg 5.2 cm load 42.2
+[render] BASE hold2_late: row 1822809 frame 261 lean 89 hand -0.2 cm head 46.7 cm arm-leg 5.6 cm load 43.3
+[render] BASE rise2_late: row 1877282 frame 289 lean 93 hand -0.1 cm head 45.4 cm arm-leg 3.9 cm load 42.2
+
+######## CAP (x2) FK on reconstructed states (training MJCF, contacts off); heights in cm
+group             n | lean p50 lean(rec) | hand<1cm hand p50 | foot low foot hi | head p50 head p10 trunk low | arm-leg p50  <2cm | load p50 load p90 | wp>0.9
+hold1_late      300 |       15        15 |       0%     39.3 |     -0.4     0.0 |     93.5     91.2      40.3 |         4.5   30% |     15.7     17.7 |     0%
+hold1_early     120 |       15        15 |       0%     35.7 |     -0.4     0.1 |     95.4     91.5      42.4 |         3.7   30% |     15.6     19.6 |     4%
+rise1_late      300 |       13        13 |       0%     57.9 |     -0.4     0.2 |    107.4    100.0      53.6 |         8.7    5% |     13.2     16.0 |     0%
+rise1_early     120 |       12        12 |       0%     52.6 |     -0.4     0.1 |    107.9    100.1      53.9 |         8.0   13% |     12.1     16.8 |     4%
+hold2_late      300 |       13        13 |       0%     42.7 |     -0.4     0.1 |     98.6     96.8      44.9 |         7.6   15% |     14.8     16.5 |     1%
+hold2_early     120 |       14        14 |       0%     39.6 |     -0.4     0.1 |     99.8     96.9      46.8 |         7.5    8% |     13.8     18.7 |     3%
+rise2_late      300 |       17        17 |       0%     43.4 |     -0.4     0.2 |    104.1    100.2      51.5 |         5.6   10% |     12.0     15.4 |     1%
+rise2_early     120 |       16        16 |       0%     42.5 |     -0.4     0.1 |    104.1     99.4      51.3 |         7.3    6% |     10.4     14.8 |     3%
+hold1_last5     300 |       15        15 |       0%     40.5 |     -0.2     0.1 |     93.6     91.3      40.4 |         5.1   27% |     15.8     17.2 |     0%
+hold2_last5     300 |       13        13 |       0%     43.7 |     -0.5    -0.0 |     98.8     96.7      44.9 |         8.2   11% |     14.9     16.7 |     1%
+[render] CAP hold1_late: row 2365185 frame 34 lean 14 hand 39.5 cm head 94.3 cm arm-leg 2.4 cm load 15.8
+[render] CAP rise1_late: row 1969578 frame 100 lean 13 hand 57.9 cm head 110.1 cm arm-leg 7.1 cm load 10.7
+[render] CAP hold2_late: row 2145215 frame 284 lean 13 hand 42.8 cm head 98.7 cm arm-leg 8.1 cm load 14.7
+[render] CAP rise2_late: row 1839029 frame 296 lean 17 hand 43.3 cm head 101.2 cm arm-leg 10.4 cm load 15.8
+
+######## G1S (x2) FK on reconstructed states (training MJCF, contacts off); heights in cm
+group             n | lean p50 lean(rec) | hand<1cm hand p50 | foot low foot hi | head p50 head p10 trunk low | arm-leg p50  <2cm | load p50 load p90 | wp>0.9
+hold1_late      300 |       98        98 |       3%      7.3 |     -0.4     0.1 |     41.8     22.9      38.6 |         4.8    7% |     34.8     41.3 |     2%
+rise1_late      300 |       29        29 |       0%     49.0 |     -0.3     0.3 |    104.8     47.2      55.8 |         7.4    5% |     19.4     32.7 |    16%
+rise1_early       1 |       21        21 |       0%     28.6 |     -0.5     0.6 |    100.7    100.7      48.7 |         6.6    0% |      2.5      2.5 |     0%
+hold2_late      300 |      109       109 |       3%      6.8 |     -0.3     0.0 |     36.9     20.4      39.3 |         5.8    3% |     35.1     41.4 |     1%
+rise2_late      300 |      120       120 |       3%     12.0 |     -0.3     0.1 |     29.7     15.0      36.4 |         6.4    3% |     26.4     34.4 |     3%
+hold1_last5     300 |       69        69 |       1%     13.4 |     -0.3     0.2 |     62.7     28.8      39.3 |         4.3    8% |     33.2     41.0 |    10%
+hold2_last5     300 |      108       108 |       3%      7.2 |     -0.4     0.0 |     35.8     21.5      39.2 |         5.7    4% |     34.5     41.1 |     1%
+[render] G1S hold1_late: row 1694129 frame 34 lean 98 hand 8.0 cm head 43.3 cm arm-leg 4.7 cm load 38.8
+[render] G1S hold2_late: row 2457920 frame 257 lean 109 hand 6.7 cm head 35.9 cm arm-leg 5.9 cm load 35.7
+[render] G1S hold1_late:p90: row 1809744 frame 33 lean 129 hand 5.9 cm head 24.6 cm arm-leg 8.3 cm load 25.1
+[render] G1S hold1_last5:shallow: row 2497196 frame 43 lean 46 hand 22.7 cm head 78.5 cm arm-leg 1.3 cm load 33.1
+
+######## G1 (g1) FK on reconstructed states (training MJCF, contacts off); heights in cm
+group             n | lean p50 lean(rec) | hand<1cm hand p50 | foot low foot hi | head p50 head p10 trunk low | arm-leg p50  <2cm | load p50 load p90 | wp>0.9
+hold1_late      300 |       49        49 |       0%     23.3 |     -0.4     0.2 |     76.5     73.4      38.7 |         1.1   76% |     26.5     28.1 |     6%
+hold1_early     120 |       80        80 |       0%     19.6 |     -0.3     0.1 |     66.0     62.6      52.1 |         4.9   29% |     27.9     29.1 |    12%
+rise1_late      300 |       43        43 |       0%     47.0 |     -0.3     0.3 |     96.9     81.6      55.4 |         5.2   32% |     20.4     25.1 |     1%
+rise1_early     120 |       32        32 |       0%     51.8 |     -0.2     0.4 |    104.5     89.4      58.6 |         9.6   12% |     17.7     21.4 |     0%
+hold2_late      300 |       51        51 |       0%     22.8 |     -0.3     0.2 |     76.4     73.5      40.2 |         1.1   81% |     26.8     28.3 |     6%
+hold2_early      70 |       82        82 |       0%     19.1 |     -0.3     0.3 |     64.7     59.8      53.3 |         4.6   21% |     27.9     29.5 |    10%
+rise2_late      300 |       47        47 |       0%     38.9 |     -0.3     0.3 |     91.1     79.7      52.8 |         2.4   45% |     18.9     24.6 |     1%
+rise2_early     120 |       50        50 |       0%     44.9 |     -0.2     0.3 |     95.1     80.7      58.6 |         2.9   39% |     17.0     21.7 |     2%
+hold1_last5     300 |       45        45 |       0%     23.4 |     -0.4     0.2 |     77.5     75.9      37.5 |         0.9   82% |     25.2     26.2 |     3%
+hold2_last5     300 |       50        50 |       0%     23.4 |     -0.3     0.3 |     77.1     75.4      40.4 |         1.0   86% |     26.6     27.4 |     3%
+[render] G1 hold1_late: row 1826638 frame 51 lean 49 hand 23.4 cm head 76.5 cm arm-leg 2.0 cm load 26.5
+[render] G1 rise1_late: row 1938742 frame 84 lean 43 hand 46.7 cm head 96.9 cm arm-leg 2.3 cm load 18.4
+[render] G1 hold2_late: row 2150911 frame 268 lean 51 hand 22.8 cm head 76.0 cm arm-leg -1.0 cm load 25.9
+[render] G1 rise2_late: row 2522337 frame 304 lean 47 hand 38.5 cm head 90.8 cm arm-leg 2.6 cm load 19.4

@@ -1,0 +1,20 @@
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/measure_reference_feet.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --events --json validation/results/x2_reference_rules/kick2_vlim90_slide40_k085_posture_step/measure_before.json validation/results/x2_reference_rules/kick2_inputs/fight1_subject3_frames_5000_5241_mj.vlim90_slide40_k085_posture_step.npz
+reference                                    foot  stance | tilt med/max | wobble p/r max | shake deg/mm | low min/max mm | slide max mm | yaw max |  touchdowns: tilt max, edge landings, vz
+5241_mj.vlim90_slide40_k085_posture_step.npz left     194 |   7.0/ 26.8  |   12.1/ 26.6   |  0.76/ 1.55  |  -23.3/  0.3   |           37 |    33.1 | 2 td, tilt max 44.2, edge 1, vz last -0.48
+5241_mj.vlim90_slide40_k085_posture_step.npz right    119 |  10.0/ 27.9  |   15.9/ 12.7   |  0.62/ 1.76  |  -19.6/  0.0   |           25 |    26.3 | 2 td, tilt max 30.0, edge 2, vz last -0.64
+                                             root acc max 23.1 m/s2 (p99 23.9)
+      left  td frame  137: apex  41.7 cm, toe_up  -39.1, roll   17.4, tilt  44.2 deg (toe+right edge), spread 127.6 mm, vz last -0.42 (band -0.62) m/s, stops after -1 frames
+      left  td frame  196: apex   5.5 cm, toe_up    0.0, roll   -0.0, tilt   0.0 deg (flat), spread   0.0 mm, vz last -0.48 (band -0.40) m/s, stops after 2 frames
+      right td frame  169: apex   8.0 cm, toe_up  -15.9, roll  -23.4, tilt  28.8 deg (toe+left edge), spread  72.7 mm, vz last -0.26 (band -0.31) m/s, stops after 18 frames
+      right td frame  247: apex  68.7 cm, toe_up  -18.9, roll  -22.4, tilt  30.0 deg (toe+left edge), spread  79.2 mm, vz last -0.64 (band -0.81) m/s, stops after 6 frames
+[exit 0]
+$ /home/cai/.holosoma_deps/miniconda3/envs/hsretargeting/bin/python -B validation/results/x2_reference_rules/measure_reference_feet.py --mjcf src/holosoma_retargeting/holosoma_retargeting/models/x2/x2_29dof.xml --events --json validation/results/x2_reference_rules/kick2_vlim90_slide40_k085_posture_step/measure_after.json validation/results/x2_reference_rules/kick2_vlim90_slide40_k085_posture_step/fight1_subject3_frames_5000_5241_mj.vlim90_slide40_k085_posture_step.npz
+reference                                    foot  stance | tilt med/max | wobble p/r max | shake deg/mm | low min/max mm | slide max mm | yaw max |  touchdowns: tilt max, edge landings, vz
+5241_mj.vlim90_slide40_k085_posture_step.npz left     227 |   1.9/ 26.0  |    8.3/  4.8   |  0.17/ 0.43  |   -0.0/  8.5   |           22 |    27.1 | 2 td, tilt max  0.0, edge 0, vz last -0.40
+5241_mj.vlim90_slide40_k085_posture_step.npz right    179 |   0.7/ 12.9  |    4.6/  6.5   |  0.24/ 0.50  |   -0.0/  9.8   |           17 |    18.5 | 2 td, tilt max  0.0, edge 0, vz last -0.29
+                                             root acc max 15.2 m/s2 (p99 14.3)
+      left  td frame  136: apex  41.8 cm, toe_up    0.0, roll   -0.0, tilt   0.0 deg (flat), spread   0.0 mm, vz last -0.40 (band -0.44) m/s, stops after 2 frames
+      left  td frame  195: apex   5.3 cm, toe_up    0.0, roll    0.0, tilt   0.0 deg (flat), spread   0.0 mm, vz last -0.19 (band -0.35) m/s, stops after 1 frames
+      right td frame  169: apex   7.9 cm, toe_up    0.0, roll   -0.0, tilt   0.0 deg (flat), spread   0.0 mm, vz last -0.29 (band -0.42) m/s, stops after 1 frames
+      right td frame  252: apex  68.6 cm, toe_up   -0.0, roll   -0.0, tilt   0.0 deg (flat), spread   0.0 mm, vz last -0.22 (band -0.38) m/s, stops after 1 frames
+[exit 0]

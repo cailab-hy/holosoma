@@ -1,0 +1,29 @@
+
+[G1S] episodes through the descent that terminated (bad tracking) in hold1, late 40% (u>=0.6): 2654; aligned on the terminal row
+   k frame |  lean  p10  p90 | waistP  hipP  knee  ankP | wrist z head z | wrist err
+ -30     4 |   nan  nan  nan |    9.9   -67    72   -31 |     nan    nan |       nan
+ -20    14 |    46   41   61 |   11.0   -86    83   -33 |    45.5   92.0 |      0.22
+ -15    19 |    56   51   69 |   12.2   -98    87   -33 |    39.3   83.0 |      0.22
+ -10    24 |    71   65   81 |   12.7  -115    89   -33 |    30.5   69.7 |      0.19
+  -6    28 |    89   81   97 |   12.8  -127    82   -31 |    23.3   55.2 |      0.15
+  -3    31 |   108   98  116 |   12.5  -133    65   -27 |    20.5   42.6 |      0.22
+  -1    33 |   122  112  130 |   12.2  -133    46   -23 |    21.9   34.2 |      0.38
+   0    34 |   130  118  138 |   12.2  -133    37   -22 |    23.2   29.9 |      0.47
+
+[G1S] episodes through the descent that terminated (bad tracking) in hold1, last 5% (u>=0.95): 271; aligned on the terminal row
+   k frame |  lean  p10  p90 | waistP  hipP  knee  ankP | wrist z head z | wrist err
+ -30     8 |   nan  nan  nan |   10.1   -72    80   -33 |     nan    nan |       nan
+ -20    18 |    44   39   54 |   11.9   -88    90   -35 |    43.7   90.8 |      0.25
+ -15    23 |    54   48   63 |   12.6  -100    92   -34 |    38.0   82.5 |      0.24
+ -10    28 |    69   63   77 |   12.7  -115    91   -33 |    29.9   70.2 |      0.19
+  -6    32 |    88   78   95 |   12.8  -128    82   -30 |    23.2   55.9 |      0.15
+  -3    35 |   107   95  115 |   12.5  -133    64   -26 |    20.6   43.4 |      0.22
+  -1    37 |   122  110  130 |   12.2  -133    45   -22 |    21.8   34.8 |      0.38
+   0    38 |   130  116  137 |   12.0  -133    36   -21 |    22.7   30.4 |      0.46
+[G1S last 5% hold1 rows lean 30-55] n 857: waistP 14.7 hipP -92 knee 97 ankP -35 wrist z 39 head z 87 pelvis z 46 wrist err 0.30 (p90 0.36) ankle err 0.08 anchor err 0.15 ori diff 0.66
+[G1S last 5% hold1 rows lean 55-100] n 1652: waistP 13.5 hipP -122 knee 88 ankP -30 wrist z 26 head z 64 pelvis z 49 wrist err 0.18 (p90 0.25) ankle err 0.09 anchor err 0.13 ori diff 0.20
+[G1S last 5% hold1 rows lean > 100] n 1148: waistP 12.4 hipP -133 knee 51 ankP -23 wrist z 21 head z 38 pelvis z 61 wrist err 0.32 (p90 0.47) ankle err 0.16 anchor err 0.17 ori diff 0.51
+[G1S last 5%] episodes with >= 10 shallow hold1 frames: 34; last frame p10/50/90 [ 56.   87.5 243.9]; reached hold1 end 76%, rise1 end 44%, hold2 end 0%, motion end 0%
+     same episodes, frames 245-255: n 40 lean p50 71 wrist z 36
+     same episodes, frames 255-270: n 24 lean p50 109 wrist z 21
+[G1S last 5% hold2] n 1491: lean p50 106, %lean<55 5

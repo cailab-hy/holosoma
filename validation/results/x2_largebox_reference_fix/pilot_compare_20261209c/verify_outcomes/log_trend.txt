@@ -1,0 +1,45 @@
+-- HP: 100 log points, last iteration 10000; block means: done=motion_end % (episode-weighted) | mean ep len | env avg ep len | mean reward | raw undesired-contact per episode | weighted
+     100- 1000: me   4.2%  len   17.9  avg   17.3  rew   0.56  uc 0.037  ucw -0.0022
+    1100- 2000: me  11.6%  len   43.9  avg   41.8  rew   2.49  uc 0.035  ucw -0.0021
+    2100- 3000: me  13.5%  len   60.0  avg   57.4  rew   3.79  uc 0.052  ucw -0.0031
+    3100- 4000: me  14.3%  len   75.0  avg   74.0  rew   4.59  uc 0.088  ucw -0.0053
+    4100- 5000: me  19.5%  len  113.2  avg  103.9  rew   6.52  uc 0.141  ucw -0.0085
+    5100- 6000: me  31.5%  len  145.7  avg  146.7  rew   8.18  uc 0.138  ucw -0.0083
+    6100- 7000: me  41.4%  len  176.2  avg  175.5  rew  10.29  uc 0.140  ucw -0.0084
+    7100- 8000: me  50.7%  len  201.5  avg  203.1  rew  11.98  uc 0.123  ucw -0.0074
+    8100- 9000: me  60.0%  len  226.6  avg  228.5  rew  13.89  uc 0.128  ucw -0.0076
+    9100-10000: me  65.8%  len  239.8  avg  243.3  rew  15.01  uc 0.119  ucw -0.0072
+   it>=6000: done=motion_end slope +8.20 pp/1k (fit at 10000: 70.5%), n 41
+   it>=8000: done=motion_end slope +5.55 pp/1k (fit at 10000: 68.2%), n 21
+   it>=9000: done=motion_end slope +4.68 pp/1k (fit at 10000: 67.9%), n 11
+   last 6: 9500:66.6%/len 263, 9600:65.5%/len 240, 9700:65.7%/len 247, 9800:67.4%/len 249, 9900:66.4%/len 221, 10000:68.6%/len 255
+-- GM: 100 log points, last iteration 10000; block means: done=motion_end % (episode-weighted) | mean ep len | env avg ep len | mean reward | raw undesired-contact per episode | weighted
+     100- 1000: me   4.0%  len   17.9  avg   16.5  rew   0.57  uc 0.057  ucw -0.0006
+    1100- 2000: me  11.1%  len   43.8  avg   41.9  rew   2.45  uc 0.081  ucw -0.0008
+    2100- 3000: me  13.1%  len   62.5  avg   61.8  rew   3.84  uc 0.256  ucw -0.0026
+    3100- 4000: me  13.3%  len   79.4  avg   78.2  rew   5.12  uc 0.262  ucw -0.0026
+    4100- 5000: me  19.1%  len  126.7  avg  118.7  rew   7.80  uc 0.821  ucw -0.0082
+    5100- 6000: me  38.9%  len  184.1  avg  172.5  rew  11.32  uc 1.043  ucw -0.0104
+    6100- 7000: me  52.5%  len  220.4  avg  215.5  rew  13.98  uc 0.995  ucw -0.0099
+    7100- 8000: me  62.8%  len  234.2  avg  237.9  rew  15.32  uc 0.954  ucw -0.0095
+    8100- 9000: me  68.0%  len  246.3  avg  251.1  rew  16.50  uc 0.916  ucw -0.0092
+    9100-10000: me  72.6%  len  265.1  avg  263.9  rew  18.01  uc 0.909  ucw -0.0091
+   it>=6000: done=motion_end slope +6.71 pp/1k (fit at 10000: 77.0%), n 41
+   it>=8000: done=motion_end slope +4.83 pp/1k (fit at 10000: 74.9%), n 21
+   it>=9000: done=motion_end slope +5.09 pp/1k (fit at 10000: 74.9%), n 11
+   last 6: 9500:74.0%/len 241, 9600:71.3%/len 278, 9700:71.7%/len 267, 9800:76.5%/len 274, 9900:73.1%/len 248, 10000:75.3%/len 257
+-- W48: 100 log points, last iteration 10000; block means: done=motion_end % (episode-weighted) | mean ep len | env avg ep len | mean reward | raw undesired-contact per episode | weighted
+     100- 1000: me   4.2%  len   16.1  avg   16.2  rew   0.41  uc 0.036  ucw -0.0022
+    1100- 2000: me  11.3%  len   41.7  avg   39.6  rew   2.34  uc 0.025  ucw -0.0015
+    2100- 3000: me  12.7%  len   60.0  avg   60.2  rew   3.65  uc 0.080  ucw -0.0048
+    3100- 4000: me  16.6%  len   85.3  avg   83.7  rew   5.17  uc 0.101  ucw -0.0061
+    4100- 5000: me  21.5%  len  109.9  avg  109.2  rew   6.60  uc 0.101  ucw -0.0061
+    5100- 6000: me  31.1%  len  151.8  avg  146.7  rew   8.95  uc 0.137  ucw -0.0082
+    6100- 7000: me  43.8%  len  193.5  avg  185.7  rew  11.58  uc 0.140  ucw -0.0084
+    7100- 8000: me  54.1%  len  218.1  avg  214.7  rew  13.46  uc 0.148  ucw -0.0089
+    8100- 9000: me  61.1%  len  226.6  avg  230.2  rew  14.40  uc 0.139  ucw -0.0083
+    9100-10000: me  65.8%  len  249.2  avg  245.3  rew  16.14  uc 0.137  ucw -0.0082
+   it>=6000: done=motion_end slope +7.33 pp/1k (fit at 10000: 70.5%), n 41
+   it>=8000: done=motion_end slope +5.08 pp/1k (fit at 10000: 68.2%), n 21
+   it>=9000: done=motion_end slope +2.77 pp/1k (fit at 10000: 67.2%), n 11
+   last 6: 9500:62.9%/len 250, 9600:67.2%/len 264, 9700:65.1%/len 217, 9800:64.7%/len 247, 9900:68.4%/len 272, 10000:69.1%/len 255

@@ -1,0 +1,36 @@
+== GM: rows 2511857 eps 39598 unique-ids 39598 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 39569/39598, none 0, >1 29
+   mts range 0..523 | within-ep mts increments {0: 124030, 1: 2348229} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..9999 | L max 601 | timeout L [601] | max start gs 9968 | max last gs 9999 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 334, their max L 547
+   start mts==0 share 20.1% | P(stay at mts0) 0.950 | start mts hist [0,1,100,200,300,385,425,525]: [7955, 5990, 5903, 6133, 5210, 2467, 5940]
+   episode_return == sum(rewards): max abs diff 5.71e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.901
+== BASE: rows 2542626 eps 49230 unique-ids 49230 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 49201/49230, none 0, >1 29
+   mts range 0..523 | within-ep mts increments {0: 161314, 1: 2332082} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..10000 | L max 418 | timeout L [] | max start gs 9981 | max last gs 10000 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 1156, their max L 290
+   start mts==0 share 20.1% | P(stay at mts0) 0.949 | start mts hist [0,1,100,200,300,385,425,525]: [9919, 7457, 7474, 7551, 6406, 3004, 7419]
+   episode_return == sum(rewards): max abs diff 3.36e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.883
+== W48: rows 2512793 eps 40700 unique-ids 40700 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 40653/40700, none 0, >1 47
+   mts range 0..523 | within-ep mts increments {0: 134299, 1: 2337794} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..10000 | L max 601 | timeout L [601] | max start gs 9971 | max last gs 10000 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 351, their max L 542
+   start mts==0 share 20.3% | P(stay at mts0) 0.951 | start mts hist [0,1,100,200,300,385,425,525]: [8248, 6076, 6143, 6371, 5228, 2465, 6169]
+   episode_return == sum(rewards): max abs diff 7.09e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.899
+== G1: rows 2525605 eps 34914 unique-ids 34914 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 34890/34914, none 0, >1 24
+   mts range 0..523 | within-ep mts increments {0: 121591, 1: 2369100} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..10000 | L max 601 | timeout L [601] | max start gs 9938 | max last gs 10000 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 526, their max L 551
+   start mts==0 share 19.7% | P(stay at mts0) 0.949 | start mts hist [0,1,100,200,300,385,425,525]: [6893, 5179, 5459, 5339, 4600, 2122, 5322]
+   episode_return == sum(rewards): max abs diff 4.95e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.807
+== CAP: rows 2510761 eps 34759 unique-ids 34759 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 34716/34759, none 0, >1 43
+   mts range 0..523 | within-ep mts increments {0: 98663, 1: 2377339} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..9999 | L max 601 | timeout L [601] | max start gs 9983 | max last gs 9999 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 295, their max L 548
+   start mts==0 share 19.9% | P(stay at mts0) 0.950 | start mts hist [0,1,100,200,300,385,425,525]: [6913, 5364, 5302, 5163, 4617, 2126, 5274]
+   episode_return == sum(rewards): max abs diff 6.81e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.911
+== THX: rows 2514428 eps 30544 unique-ids 30544 | ep_length field ok True | complete all True
+   done/trunc/flags on non-last rows: dn 0 tr 0 bt 0 me 0 to 0 se 0 | last rows: no done|trunc 0, flags exactly one 30504/30544, none 0, >1 40
+   mts range 0..523 | within-ep mts increments {0: 90265, 1: 2393619} | motion-end last mts [522, 523] | gs increments [1]
+   gs 0..10000 | L max 601 | timeout L [601] | max start gs 9978 | max last gs 10000 | latest start whose episode ends after 9999: n/a (dropped) ; eps with start gs > 9400: 325, their max L 549
+   start mts==0 share 20.2% | P(stay at mts0) 0.949 | start mts hist [0,1,100,200,300,385,425,525]: [6158, 4643, 4674, 4669, 3971, 1810, 4619]
+   episode_return == sum(rewards): max abs diff 6.05e-06 | mc_return[first] vs return (gamma?) first-row ratio p50 0.879

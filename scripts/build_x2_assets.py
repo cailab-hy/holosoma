@@ -10,7 +10,8 @@ Source (default assumes an ``x2_lab`` checkout next to ``holosoma``):
   "x2t2.5": AgiBot X2 Ultra with the RoboJuDo-Plus collision primitives)
 * meshes ``x2_lab/src/x2_lab/assets/data/x2_ultra/meshes/*.STL``
 * joint dynamics ``x2_lab/src/x2_lab/assets/data/x2_ultra/x2_sysid_params.yaml``
-  (2026-10-16 system identification; copied into ``JOINT_DYNAMICS`` below)
+  (2026-10-16 system identification: joint friction, copied into ``JOINT_DYNAMICS`` below)
+* joint armature: AgiBot motor sheet (2026-08-23), ``JOINT_DYNAMICS`` below
 * joint velocity limits and pelvis inertial: official ``AgibotTech/agibot_x2_urdf``
   ``X2_URDF-v1.3.0/x2_ultra.urdf`` (nameplate "X2 Ultra"; v1.4.0 is the "X2 Ultra -N"
   hardware with other motors and link masses)
@@ -55,21 +56,25 @@ RETARGET_NAME = "x2_29dof"
 
 HEAD_BODIES = ("head_yaw_link", "head_pitch_link")
 
-# Joint dynamics from x2_sysid_params.yaml, keyed by the joint-name suffix (without "_joint"):
+# Joint dynamics keyed by the joint-name suffix (without "_joint"):
 # (armature [kg m^2], Coulomb friction [N m], viscous friction [N m s/rad]).
+# Armature is the joint-side value of the AgiBot motor sheet (rotor inertia x gear ratio^2, the
+# values of holosoma.config_values.robot.x2_ultra_29dof); friction is from x2_sysid_params.yaml.
+_ARMATURE_PF90 = 6.06e-5 * 21.90582**2  # 118 Nm motors
+_ARMATURE_PF70 = 2.21e-5 * 20.0**2  # 36 Nm motors
+_ARMATURE_PF52 = 8.3e-6 * 19.42856**2  # 24 Nm motors
 JOINT_DYNAMICS = (
-    # 118 Nm motors (measured)
-    (("hip_pitch", "hip_roll", "hip_yaw", "knee", "waist_yaw"), (0.026, 0.95, 0.35)),
-    # 36 / 24 Nm motors (measured)
-    (
-        ("ankle_pitch", "ankle_roll", "shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_yaw"),
-        (0.003, 0.33, 0.12),
-    ),
-    # Waist pitch / roll were not measured (x2_lab borrows 0.010 / 0.40 / 0.20 for a "48 Nm"
-    # motor). They are driven by the same 24 Nm motor as the ankle roll (see
-    # JOINT_EFFORT_LIMITS), so they take that group's measured values.
-    (("waist_pitch", "waist_roll"), (0.003, 0.33, 0.12)),
-    # 4.8 Nm motors (estimated)
+    # 118 Nm motors (friction measured)
+    (("hip_pitch", "hip_roll", "hip_yaw", "knee", "waist_yaw"), (_ARMATURE_PF90, 0.95, 0.35)),
+    # 36 Nm motors (friction measured)
+    (("ankle_pitch", "shoulder_pitch", "shoulder_roll"), (_ARMATURE_PF70, 0.33, 0.12)),
+    # 24 Nm motors (friction measured)
+    (("ankle_roll", "shoulder_yaw", "elbow", "wrist_yaw"), (_ARMATURE_PF52, 0.33, 0.12)),
+    # Waist pitch / roll friction was not measured (x2_lab borrows 0.010 / 0.40 / 0.20 for a
+    # "48 Nm" motor). They are driven by the same 24 Nm motor as the ankle roll (see
+    # JOINT_EFFORT_LIMITS), so they take that group's values.
+    (("waist_pitch", "waist_roll"), (_ARMATURE_PF52, 0.33, 0.12)),
+    # 4.8 Nm motors (estimated, on no motor sheet)
     (("wrist_pitch", "wrist_roll"), (0.001, 0.10, 0.02)),
 )
 

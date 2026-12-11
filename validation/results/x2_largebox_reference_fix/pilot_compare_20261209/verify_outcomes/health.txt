@@ -1,0 +1,68 @@
+===== W48 rows 2512793
+  non-finite element counts: {'actions': 0, 'observations': 0, 'next_observations': 0, 'critic_observations': 0, 'next_critic_observations': 0, 'rewards': 0, 'next_err_root_pos': 0, 'next_err_root_ori': 0, 'next_err_body_pos_max': 0, 'next_err_body_pos_mean': 0}
+  actions                    row max|x|: p50    0.97 p99.9     2.25 p99.999      2.54 max       2.64 | rows >100: 0, >1e3: 0
+  observations               row max|x|: p50    4.64 p99.9    13.84 p99.999     21.36 max      38.58 | rows >100: 0, >1e3: 0
+  next_observations          row max|x|: p50    4.67 p99.9    14.06 p99.999     21.82 max      38.58 | rows >100: 0, >1e3: 0
+  critic_observations        row max|x|: p50    4.58 p99.9    13.80 p99.999     21.16 max      38.55 | rows >100: 0, >1e3: 0
+  next_critic_observations   row max|x|: p50    4.63 p99.9    14.04 p99.999     21.90 max      38.55 | rows >100: 0, >1e3: 0
+  q_absmax   p50   1.14 p99.99    2.56 max     2.60 | rows |dof_pos|>20: 0, >4: 0
+  qn_absmax  p50   1.14 p99.99    2.51 max     2.60 | rows |dof_pos|>20: 0, >4: 0
+  dv_absmax  p50   4.19 p99.99   15.49 max    38.55 | rows |dof_vel|>50: 0, >100: 0
+  bp_absmax  p50   0.67 p99.99    0.77 max     0.79 | rows |body pos|>2 m: 0
+  critic columns with largest |max|: [(69, 38.5), (75, 28.4), (91, 21.9), (84, 17.4), (74, 17.2), (68, 16.8)]
+  |action| max per joint: [2.64, 2.09, 2.276, 1.696, 0.816, 0.262, 2.557, 2.085, 2.23, 1.629, 0.816, 0.262, 2.141, 0.886, 0.488, 2.271, 1.587, 1.745, 1.954, 2.012, 0.557, 1.367, 2.369, 1.765, 1.718, 1.855, 1.863, 0.557, 1.325]
+  waist pitch q range [-0.339, 0.339] (stop +-0.314); |q|>stop+0.02: 0.107% ; waist pitch action range [-0.886,0.851] (bound 0.886)
+  late rows: waist pitch q > 0.9*stop: 1.74%, action > stop: 4.92%, action > 0.8 rad: 0.00%
+  continuity next_critic[i] vs critic[i+1] (same episode, 2472093 pairs): max 0, rows >1e-5: 0 | obs: max 0, rows >1e-5: 0
+  rewards: min -0.922 max 0.117 p0.01 -0.592; next_err_* max: 
+===== CAP rows 2510761
+  non-finite element counts: {'actions': 0, 'observations': 0, 'next_observations': 0, 'critic_observations': 0, 'next_critic_observations': 0, 'rewards': 0, 'next_err_root_pos': 0, 'next_err_root_ori': 0, 'next_err_body_pos_max': 0, 'next_err_body_pos_mean': 0}
+  actions                    row max|x|: p50    0.84 p99.9     1.91 p99.999      2.31 max       2.57 | rows >100: 0, >1e3: 0
+  observations               row max|x|: p50    4.40 p99.9    13.85 p99.999     19.60 max      30.13 | rows >100: 0, >1e3: 0
+  next_observations          row max|x|: p50    4.43 p99.9    14.10 p99.999     19.75 max      30.13 | rows >100: 0, >1e3: 0
+  critic_observations        row max|x|: p50    4.22 p99.9    13.85 p99.999     19.56 max      30.43 | rows >100: 0, >1e3: 0
+  next_critic_observations   row max|x|: p50    4.26 p99.9    14.09 p99.999     19.60 max      30.43 | rows >100: 0, >1e3: 0
+  q_absmax   p50   1.17 p99.99    2.06 max     2.32 | rows |dof_pos|>20: 0, >4: 0
+  qn_absmax  p50   1.17 p99.99    2.04 max     2.32 | rows |dof_pos|>20: 0, >4: 0
+  dv_absmax  p50   4.18 p99.99   15.41 max    30.43 | rows |dof_vel|>50: 0, >100: 0
+  bp_absmax  p50   0.68 p99.99    0.77 max     0.79 | rows |body pos|>2 m: 0
+  critic columns with largest |max|: [(69, 30.4), (75, 27.3), (68, 17.1), (90, 15.1), (83, 15.1), (89, 15.1)]
+  |action| max per joint: [2.027, 2.229, 2.199, 1.689, 0.816, 0.262, 2.153, 2.176, 2.39, 1.624, 0.816, 0.262, 1.948, 0.314, 0.488, 2.568, 1.632, 1.73, 1.992, 1.939, 0.557, 1.348, 2.298, 1.68, 2.018, 2.029, 1.824, 0.556, 1.354]
+  waist pitch q range [-0.339, 0.339] (stop +-0.314); |q|>stop+0.02: 0.056% ; waist pitch action range [-0.314,0.314] (bound 0.886)
+  late rows: waist pitch q > 0.9*stop: 0.62%, action > stop: 0.00%, action > 0.8 rad: 0.00%
+  continuity next_critic[i] vs critic[i+1] (same episode, 2476002 pairs): max 0, rows >1e-5: 0 | obs: max 0, rows >1e-5: 0
+  rewards: min -0.947 max 0.117 p0.01 -0.562; next_err_* max: 
+===== G1 rows 2525605
+  non-finite element counts: {'actions': 0, 'observations': 0, 'next_observations': 0, 'critic_observations': 0, 'next_critic_observations': 0, 'rewards': 0, 'next_err_root_pos': 0, 'next_err_root_ori': 0, 'next_err_body_pos_max': 0, 'next_err_body_pos_mean': 0}
+  actions                    row max|x|: p50    0.77 p99.9     2.42 p99.999      2.88 max       2.98 | rows >100: 0, >1e3: 0
+  observations               row max|x|: p50    5.00 p99.9    15.07 p99.999     26.16 max      37.41 | rows >100: 0, >1e3: 0
+  next_observations          row max|x|: p50    5.04 p99.9    15.28 p99.999     26.33 max      37.41 | rows >100: 0, >1e3: 0
+  critic_observations        row max|x|: p50    4.97 p99.9    15.02 p99.999     26.02 max      36.94 | rows >100: 0, >1e3: 0
+  next_critic_observations   row max|x|: p50    5.00 p99.9    15.25 p99.999     26.34 max      36.94 | rows >100: 0, >1e3: 0
+  q_absmax   p50   1.02 p99.99    2.33 max     2.39 | rows |dof_pos|>20: 0, >4: 0
+  qn_absmax  p50   1.02 p99.99    2.32 max     2.38 | rows |dof_pos|>20: 0, >4: 0
+  dv_absmax  p50   4.70 p99.99   19.99 max    36.94 | rows |dof_vel|>50: 0, >100: 0
+  bp_absmax  p50   0.69 p99.99    0.80 max     0.82 | rows |body pos|>2 m: 0
+  critic columns with largest |max|: [(69, 36.9), (75, 36.1), (74, 31.0), (68, 28.2), (88, 26.5), (89, 25.4)]
+  |action| max per joint: [2.93, 1.847, 1.96, 1.776, 0.887, 0.262, 2.977, 1.813, 1.951, 1.715, 0.887, 0.262, 1.779, 0.519, 0.52, 2.188, 1.534, 1.714, 1.48, 1.429, 1.341, 1.316, 2.361, 1.457, 1.778, 1.531, 1.415, 1.266, 1.179]
+  waist pitch q range [-0.544, 0.545] (stop +-0.52); |q|>stop+0.02: 0.030% ; waist pitch action range [-0.520,0.518]
+  late rows: waist pitch q > 0.9*stop: 1.31%, action > stop: 0.00%, action > 0.8 rad: 0.00%
+  continuity next_critic[i] vs critic[i+1] (same episode, 2490691 pairs): max 0, rows >1e-5: 0 | obs: max 0, rows >1e-5: 0
+  rewards: min -0.620 max 0.118 p0.01 -0.337; next_err_* max: 
+===== BASE rows 2542626
+  non-finite element counts: {'actions': 0, 'observations': 0, 'next_observations': 0, 'critic_observations': 0, 'next_critic_observations': 0, 'rewards': 0, 'next_err_root_pos': 0, 'next_err_root_ori': 0, 'next_err_body_pos_max': 0, 'next_err_body_pos_mean': 0}
+  actions                    row max|x|: p50    0.89 p99.9     2.38 p99.999      2.54 max       2.61 | rows >100: 0, >1e3: 0
+  observations               row max|x|: p50    4.72 p99.9    14.51 p99.999     43.76 max      86.38 | rows >100: 0, >1e3: 0
+  next_observations          row max|x|: p50    4.78 p99.9    14.62 p99.999     43.76 max      86.38 | rows >100: 0, >1e3: 0
+  critic_observations        row max|x|: p50    4.69 p99.9    14.51 p99.999     43.99 max      86.03 | rows >100: 0, >1e3: 0
+  next_critic_observations   row max|x|: p50    4.74 p99.9    14.67 p99.999     43.99 max      86.03 | rows >100: 0, >1e3: 0
+  q_absmax   p50   1.06 p99.99    2.54 max     2.60 | rows |dof_pos|>20: 0, >4: 0
+  qn_absmax  p50   1.07 p99.99    2.51 max     2.62 | rows |dof_pos|>20: 0, >4: 0
+  dv_absmax  p50   4.18 p99.99   20.18 max    86.03 | rows |dof_vel|>50: 19, >100: 0
+  bp_absmax  p50   0.67 p99.99    0.77 max     0.79 | rows |body pos|>2 m: 0
+  critic columns with largest |max|: [(91, 86.0), (92, 82.3), (85, 67.9), (84, 66.6), (75, 47.3), (88, 34.0)]
+  |action| max per joint: [2.612, 1.974, 2.092, 1.599, 0.816, 0.262, 2.544, 2.208, 2.149, 1.516, 0.816, 0.262, 2.452, 0.314, 0.488, 2.465, 1.563, 1.631, 1.957, 1.827, 0.557, 1.424, 2.428, 1.576, 1.869, 1.938, 1.72, 0.557, 1.465]
+  waist pitch q range [-0.339, 0.339] (stop +-0.314); |q|>stop+0.02: 0.092% ; waist pitch action range [-0.314,0.314] (bound 0.886)
+  late rows: waist pitch q > 0.9*stop: 1.17%, action > stop: 0.00%, action > 0.8 rad: 0.00%
+  continuity next_critic[i] vs critic[i+1] (same episode, 2493396 pairs): max 0, rows >1e-5: 0 | obs: max 0, rows >1e-5: 0
+  rewards: min -0.861 max 0.118 p0.01 -0.565; next_err_* max: 

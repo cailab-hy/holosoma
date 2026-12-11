@@ -1,0 +1,8 @@
+W48 hold1: action within 1/2/5 deg of the backward bound 49/69/89%; static P ceiling 40*(bound+q) p50 38.8 Nm, cmd |tau| / ceiling p50 0.98; heel lifted >1.5cm 14%, toe lifted >1.5cm 10%, heel p90 2.0 toe p90 1.4 cm
+W48 rise1: action within 1/2/5 deg of the backward bound 26/38/55%; static P ceiling 40*(bound+q) p50 41.1 Nm, cmd |tau| / ceiling p50 0.87; heel lifted >1.5cm 36%, toe lifted >1.5cm 23%, heel p90 5.0 toe p90 3.4 cm
+W48 hold2: action within 1/2/5 deg of the backward bound 53/72/90%; static P ceiling 40*(bound+q) p50 41.5 Nm, cmd |tau| / ceiling p50 0.99; heel lifted >1.5cm 16%, toe lifted >1.5cm 10%, heel p90 2.3 toe p90 1.5 cm
+W48 rise2: action within 1/2/5 deg of the backward bound 22/33/50%; static P ceiling 40*(bound+q) p50 42.2 Nm, cmd |tau| / ceiling p50 0.86; heel lifted >1.5cm 31%, toe lifted >1.5cm 16%, heel p90 4.1 toe p90 2.4 cm
+CAP hold1: action within 1/2/5 deg of the backward bound 27/46/72%; static P ceiling 40*(bound+q) p50 18.9 Nm, cmd |tau| / ceiling p50 0.86; heel lifted >1.5cm 7%, toe lifted >1.5cm 12%, heel p90 1.0 toe p90 1.7 cm
+CAP rise1: action within 1/2/5 deg of the backward bound 11/21/43%; static P ceiling 40*(bound+q) p50 18.2 Nm, cmd |tau| / ceiling p50 0.66; heel lifted >1.5cm 37%, toe lifted >1.5cm 27%, heel p90 5.3 toe p90 3.7 cm
+CAP hold2: action within 1/2/5 deg of the backward bound 20/36/62%; static P ceiling 40*(bound+q) p50 18.3 Nm, cmd |tau| / ceiling p50 0.82; heel lifted >1.5cm 10%, toe lifted >1.5cm 12%, heel p90 1.5 toe p90 1.7 cm
+CAP rise2: action within 1/2/5 deg of the backward bound 12/24/47%; static P ceiling 40*(bound+q) p50 18.4 Nm, cmd |tau| / ceiling p50 0.71; heel lifted >1.5cm 36%, toe lifted >1.5cm 21%, heel p90 5.4 toe p90 2.9 cm
