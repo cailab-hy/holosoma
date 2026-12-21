@@ -2,6 +2,64 @@
 
 X2 오프라인 RL 격자 405런을 세 PC에 나눠 돌린다. 스크립트는 `validation/optional/x2_grid_pcs.sh`이고, 모든 명령은 repo 루트(`holosoma/`)에서 실행한다.
 
+## 2026-12-21: largebox 데이터 교체 (먼저 읽을 것)
+
+사용자 결정("lb_fwd_lw3로 확정")으로 X2 largebox의 기본 클립, 데이터셋, teacher가 lb_fwd_lw3(수집 seed 1)로 바뀌었다. 파일 이름은 그대로다.
+
+- 기본 클립: `src/holosoma/holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/sub3_largebox_003_mj.npz`. md5가 `d0a6bee8…`에서 `893cff69…`로 바뀌었다.
+- 데이터셋: `offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5` (md5 `1f07b6dc…`). 원래 이름은 `..._lb_fwd_lw3_s1_dataset.h5`이다.
+- teacher: `logs/teacher/largebox`.
+- 메인 PC에서 예전 데이터로 학습한 largebox run 70개(seed 1·2 그리드 44개와 파일럿 26개), 예전 teacher, 예전 데이터셋, 12/11 전송용 tar(`x2_grid1211_data_largebox.tar`)를 휴지통 `/home/cai/holosoma_trash/cleanup_20261221_largebox`로 옮겼다. 목록은 그 폴더의 `MANIFEST.txt`에 있다.
+- lb_fwd_lw3 s1 데이터로 이미 학습한 10개(CQL·PRe-CQL α 2·5 seed 1·2, α 3 seed 1)는 그리드 이름으로 바꿨다. 그리드는 이 10개를 건너뛴다.
+- kick2·dance1 데이터와 run은 그대로다.
+- `x2_grid_table.py`는 예전 데이터로 학습한 largebox run을 세지 않는다. 두 가지로 거른다.
+  - run 폴더 시각이 `20261218_212537`(UTC, 한국 시각 12/19 06:25)보다 이른 run은 뺀다.
+  - `train.log`에 찍힌 데이터 행 수가 2,521,139가 아닌 run도 뺀다. 예전 데이터는 2,513,701행이다.
+  - 뺀 run은 stderr에 나온다.
+- 남겨 둔 후보 데이터셋 중 p75, lb_push15/20, lb_ctrl, lb_delay01은 예전 클립(d0a6bee8)으로 모은 것이다. 이 데이터로 오프라인 학습을 하려면 `--command.setup-terms.motion-command.params.motion-config.motion-file validation/results/x2_reference_rules/largebox/sub3_largebox_003_mj.npz`(예전 클립 사본)를 줘야 한다. 이 데이터를 모은 teacher 5개의 설정과 체크포인트는 이 사본을 가리키도록 고쳤다.
+
+### 메인 PC
+
+```bash
+DATASETS=x2_largebox bash validation/optional/x2_grid_pcs.sh check
+DATASETS=x2_largebox bash validation/optional/x2_grid_pcs.sh start main
+```
+
+- 별도 큐를 쓴다: `validation/logs/x2_grid1211_main_x2_largebox`. 작업은 83개(seed 1·2·3, seed 5의 BC·IQL)이고, 이미 끝난 10개가 포함돼 있다.
+- `check`는 EPQ 보조 파일이 생기고 `x2_grid1211.md5`의 largebox 줄이 갱신된 뒤에 통과한다. 이 작업은 `x2_largebox_default_sidecars.sh`가 GPU가 빌 때 자동으로 한다(로그 `validation/logs/x2_largebox_default_sidecars.log`).
+- `start`/`restart`의 워커는 `offline_train_agent`, `train_agent`, `offline_eval_checkpoints` 중 무엇이든 3개 돌면 기다린다(`MAX_TRAINERS=3`).
+  - 다만 이 검사는 시작 직전에 한 번 하고, 그 뒤 최대 120초 잠금을 기다리는 사이에는 다시 보지 않는다. 그래서 워커 둘이 동시에 통과하면 잠깐 넘칠 수 있다.
+  - EPQ 보조 파일 계산 같은 스크립트는 세지 않는다.
+  - 그러니 kick2 파일럿이 도는 동안에는 파일럿이 끝난 뒤 시작하는 편이 안전하다.
+
+### r3090·r7780 (seed 4·5)
+
+이 PC들은 메인 PC에서 확인할 수 없다. 아래 순서대로 한다.
+
+1. **먼저 돌고 있는 작업을 멈춘다.**
+   - `pgrep -af offline_queue.sh`로 워커를 찾아 PID로 끝낸다.
+   - 워커만 끝내면 그 워커가 띄운 학습·평가 프로세스는 남는다. `pgrep -af 'offline_train_agent|offline_eval_checkpoints'`로 남은 largebox 프로세스를 찾아 PID로 끝낸다.
+   - 예전 데이터 학습이 남아서 끝까지 가면, 그 run이 그리드 이름으로 완성돼 새 큐가 건너뛰게 된다.
+   - 예전 데이터로 largebox 작업이 도는 중에 run 폴더를 옮기거나 h5를 덮어쓰면 안 된다.
+   - kick2·dance1 작업만 남아 있으면 끝날 때까지 기다려도 된다. 워커가 돌고 있으면 `start`가 거부한다.
+2. **예전 데이터로 학습한 largebox run을 휴지통 폴더로 옮긴다(지우지 않는다).** 대상은 이름에 `lafan`과 `fast_sac`이 없는 X2 run이다.
+   ```bash
+   mkdir -p ~/holosoma_trash/cleanup_20261221_largebox/logs/WholeBodyTracking
+   for d in logs/WholeBodyTracking/*-x2_ultra_29dof_wbt_*_seed[1-5]-locomotion; do case "$d" in *lafan*|*fast_sac*) ;; *) mv "$d" ~/holosoma_trash/cleanup_20261221_largebox/logs/WholeBodyTracking/ ;; esac; done
+   ```
+3. **코드 받기:** `git fetch origin && git checkout wonwoo && git pull`로 받는다. `x2_grid_pcs.sh`(DATASETS, MAX_TRAINERS), `x2_grid_table.py`, `x2_grid1211.md5`(EPQ까지 새 값), 기본 클립이 2026-12-21에 브랜치 `wonwoo`로 커밋·푸시됐다.
+   - git으로 관리되는 클립을 손으로 복사하면 나중에 `git pull`이 충돌한다. 그러니 git으로 받는다.
+4. **데이터 받기:** 메인 PC에서 새 데이터셋과 보조 파일 3개를 받는다(`.acl_quality.npz`, `.aw_weights.npz`, `.epq_is_weight.npz`). 그 PC의 예전 h5와 보조 파일은 먼저 휴지통 폴더로 옮긴다. 메인 PC에서 전송용 tar를 만드는 명령(EPQ가 끝난 뒤):
+   ```bash
+   tar -cf /home/cai/x2_grid1211_upload/x2_grid1211_data_largebox.tar offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5 offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5.acl_quality.npz offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5.aw_weights.npz offline_data/x2_ultra_29dof_wbt_fastsac_episode1m_env256_dataset.h5.epq_is_weight.npz
+   ```
+5. **확인하고 시작한다.** `check`는 클립 md5도 본다.
+   ```bash
+   DATASETS=x2_largebox bash validation/optional/x2_grid_pcs.sh check
+   DATASETS=x2_largebox bash validation/optional/x2_grid_pcs.sh start <pc>
+   ```
+   작업은 r3090 27개(seed 4), r7780 25개(seed 5)다.
+
 ## 무엇을 돌리나
 
 - **격자**: G1과 같다. α {0.3, 1, 2, 3, 5} × 시드 1~5.
@@ -13,7 +71,7 @@ X2 오프라인 RL 격자 405런을 세 PC에 나눠 돌린다. 스크립트는 
 
   | 모션 | 데이터셋 출처 | 설정 |
   |---|---|---|
-  | largebox | rules1210 | 허리 48 Nm, PD ±0.64, 손 페널티 −3.0 |
+  | largebox | lb_fwd_lw3 s1 (2026-12-21부터, 그 전은 rules1210) | 허리 48 Nm, PD ±0.64, 손 페널티 −3.0 |
   | kick2 | rules1211 k070s | 허리 48 Nm |
   | dance1 | rules1210 | 허리 48 Nm |
 
@@ -75,7 +133,7 @@ git fetch origin && git checkout wonwoo && git pull
 - 사이드카(`.npz`)는 PC마다 새로 만들지 말고 main의 파일을 복사한다. EPQ는 GPU로 최근접 이웃을 찾기 때문에 PC마다 값이 조금 달라질 수 있다.
 - `*.epq_knn50.*.npz`(1 GB씩)는 계산용 캐시라 복사하지 않아도 된다.
 
-**3. 확인**: 15줄이 모두 `OK`여야 한다. 하나라도 다르면 `start`가 시작하지 않는다.
+**3. 확인**: 16줄(2026-12-21에 largebox 클립 줄 추가)이 모두 `OK`여야 한다. 하나라도 다르면 `start`가 시작하지 않는다.
 ```bash
 bash validation/optional/x2_grid_pcs.sh check
 ```

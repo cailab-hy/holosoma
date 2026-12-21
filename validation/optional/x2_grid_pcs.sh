@@ -2,6 +2,11 @@
 # X2 alpha grid (2026-12-11) split over three PCs. Same grid as G1: alpha {0.3, 1, 2, 3, 5} x seeds 1-5 for CQL, PRe-CQL
 # (aw_cql), Hong-AW CQL, EPQ and ACL-QL v2, plus BC and IQL with seeds 1-5, on the three X2 datasets
 # (largebox rules1210 b0.64 handw3.0, kick2 rules1211 k070s, dance1 rules1210, under their default names since 2026-12-11).
+# 2026-12-21: the largebox default (clip, data set, teacher) is now lb_fwd_lw3 collection seed 1; the largebox runs on the
+# old data set were moved to /home/cai/holosoma_trash/cleanup_20261221_largebox. DATASETS="x2_largebox" limits every
+# command to the largebox blocks and uses its own queue (STATE=validation/logs/x2_grid1211_<pc>_x2_largebox):
+#   DATASETS=x2_largebox bash validation/optional/x2_grid_pcs.sh start main
+# start/restart: workers wait while 3 GPU trainers/evaluations of any kind run (MAX_TRAINERS=3 unless set).
 # Training runs without the simulator (SIM_FREE=1, training.sim_free); every run is then evaluated on its last 10
 # checkpoints (91k-100k) by offline_queue.sh as usual.
 #
@@ -31,6 +36,10 @@ ROOT="$(cd "${HERE}/../.." && pwd)"
 MANIFEST="${HERE}/x2_grid1211.md5"
 ALPHAS="0.3 1 2 3 5"
 CQL_FAMILY="cql aw_cql hong_advantage_cql epq acl_ql_v2"
+ALL_DATASETS="x2_largebox x2_kick2 x2_dance1"
+DATASETS="${DATASETS:-${ALL_DATASETS}}"
+for _d in ${DATASETS}; do [[ " ${ALL_DATASETS} " == *" ${_d} "* ]] || { echo "unknown dataset '${_d}' (${ALL_DATASETS})" >&2; exit 1; }; done
+in_datasets() { [[ " ${DATASETS} " == *" $1 "* ]]; }
 
 pc_blocks() {  # <pc> -> "<dataset>:<seed>" blocks of 25 CQL-family runs, in run order (seed 1 of every motion first)
   case "$1" in
@@ -49,6 +58,7 @@ pc_jobs() {  # <pc>
   local pc="$1" block dataset seed alpha algo
   for block in $(pc_blocks "${pc}"); do
     dataset="${block%%:*}"; seed="${block##*:}"
+    in_datasets "${dataset}" || continue
     if [[ "${pc}" != r7780 ]]; then
       echo "${seed} ${dataset} bc -"
       echo "${seed} ${dataset} iql -"
@@ -60,14 +70,17 @@ pc_jobs() {  # <pc>
     done
   done
   if [[ "${pc}" == main ]]; then  # BC / IQL of the r7780 seed, which runs one job at a time
-    for dataset in x2_largebox x2_kick2 x2_dance1; do
+    for dataset in ${DATASETS}; do
       echo "5 ${dataset} bc -"
       echo "5 ${dataset} iql -"
     done
   fi
 }
 
-state_of() { echo "${ROOT}/validation/logs/x2_grid1211_$1"; }
+state_of() {  # one queue per PC, a separate one when DATASETS limits the grid (e.g. x2_grid1211_main_x2_largebox)
+  if [[ "${DATASETS}" == "${ALL_DATASETS}" ]]; then echo "${ROOT}/validation/logs/x2_grid1211_$1"
+  else echo "${ROOT}/validation/logs/x2_grid1211_$1_${DATASETS// /_}"; fi
+}
 
 case "${1:-}" in
   check)
@@ -101,17 +114,19 @@ case "${1:-}" in
     echo "logger: ${logger}"
     for i in $(seq 1 "${n}"); do
       log="${ROOT}/validation/logs/x2_grid1211_${pc}_worker${i}.$(date +%Y%m%d_%H%M%S).log"
-      SIM_FREE=1 STATE="${state}" LOGGER="${logger}" nohup bash "${HERE}/offline_queue.sh" worker > "${log}" 2>&1 &
+      SIM_FREE=1 STATE="${state}" LOGGER="${logger}" MAX_TRAINERS="${MAX_TRAINERS:-3}" nohup bash "${HERE}/offline_queue.sh" worker > "${log}" 2>&1 &
       echo "worker ${i}: pid $! log ${log}"
       sleep 5
     done ;;
   status)
     pc="${2:?pc}"; state="$(state_of "${pc}")"
-    STATE="${state}" bash "${HERE}/offline_queue.sh" status
+    if [[ -d "${state}" ]]; then STATE="${state}" bash "${HERE}/offline_queue.sh" status; else echo "no queue yet (${state})"; fi
     trained=0; evaluated=0
     for d in "${ROOT}"/logs/WholeBodyTracking/*-x2_ultra_29dof_wbt*_seed[1-5]-locomotion; do
       [[ -f "${d}/model_0100000.pt" ]] || continue
       [[ "${d}" == *fast_sac* ]] && continue
+      case "${d}" in *_lafan_kick2_*) ds=x2_kick2 ;; *_lafan_dance1_*) ds=x2_dance1 ;; *_lafan_*) continue ;; *) ds=x2_largebox ;; esac
+      in_datasets "${ds}" || continue
       trained=$((trained + 1))
       grep -qs '"100000"' "${d}/posthoc_eval.json" && evaluated=$((evaluated + 1))
     done
@@ -151,5 +166,5 @@ case "${1:-}" in
       echo "${t}: $(tar -tf "${t}" | grep -c '/posthoc_eval.json$') runs unpacked into logs/WholeBodyTracking"
     done ;;
   *)
-    sed -n '2,27p' "$0"; exit 1 ;;
+    sed -n '2,/^set -euo pipefail/p' "$0" | sed '$d'; exit 1 ;;
 esac
