@@ -62,7 +62,19 @@ def sole_state(pos, quat):
 
 
 def resolve(path):
-    return path if os.path.isabs(path) else os.path.join(REPO, "src/holosoma", path)
+    if os.path.isabs(path):
+        return path
+    for base in (os.path.join(REPO, "src/holosoma"), REPO):  # preset paths are relative to src/holosoma, command-line overrides to the repo root
+        if os.path.exists(os.path.join(base, path)):
+            return os.path.join(base, path)
+    return os.path.join(REPO, "src/holosoma", path)
+
+
+def clip_of(d):
+    """clip of a rollout; the default kick2 path held k070s (602 motion steps) until 2026-12-26, the 1.15x clip (609) since"""
+    m = str(d["motion_file"])
+    old = m.endswith("motions/x2_ultra_29dof/whole_body_tracking/fight1_subject3_frames_5000_5241_mj.npz") and int(d["motion_steps"]) == 602
+    return os.path.join(REPO, "validation/results/x2_reference_rules/kick2/fight1_subject3_frames_5000_5241_mj.npz") if old else m
 
 
 def reference(motion_file):
@@ -111,7 +123,7 @@ def analyze(name, path):
     dn = [str(j) for j in d["dof_names"]]
     bn = [str(b) for b in d["body_names"]]
     msteps = int(d["motion_steps"])
-    ref = reference(str(d["motion_file"]))
+    ref = reference(clip_of(d))
     kin = d["kin"].reshape(N, E, len(kb), 13)
     step = d["step"]  # (T, E)
     dones = d["dones"]

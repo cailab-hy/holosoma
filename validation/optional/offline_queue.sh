@@ -19,6 +19,8 @@
 #   bash validation/optional/offline_queue.sh status
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+# GPU_GATE=<file>: replaces the GPU gate of common.sh (x2_grid_pcs.sh sets it on the main PC, where rollouts run too)
+if [[ -n "${GPU_GATE:-}" ]]; then source "${GPU_GATE}"; fi
 STATE="${STATE:-${VALIDATION_DIR}/logs/alpha_grid_queue2}"
 SIM_FREE="${SIM_FREE:-0}"            # 1: train without the simulator (training.sim_free; env spec captured once per config)
 # free GPU memory before a CQL-family / IQL training starts; measured peaks (X2 dance1, 2026-12-10): CQL 12.0 GiB with
@@ -27,6 +29,7 @@ TRAIN_MB="${TRAIN_MB:-$([[ "${SIM_FREE}" == "1" ]] && echo 11000 || echo 13000)}
 BC_TRAIN_MB="${BC_TRAIN_MB:-6000}"   # ... before a BC training starts (about 3.3 GB with one simulator env)
 EVAL_MB="${EVAL_MB:-11000}"
 EVAL_HONG_MB="${EVAL_HONG_MB:-${EVAL_MB}}"   # Hong-AW evaluation no longer puts the dataset on the GPU (offline_eval_checkpoints.py, 2026-12-01)
+MIN_FREE_GB="${MIN_FREE_GB:-20}"      # a worker takes no new job while less disk than this is free (one run writes 2.3 GB)
 mkdir -p "${STATE}"
 touch "${STATE}/jobs.txt"
 [[ -f "${STATE}/next" ]] || echo 0 > "${STATE}/next"
@@ -41,6 +44,17 @@ with_lock() {  # <cmd...>  run under the queue lock
   return "${rc}"
 }
 
+wait_disk() {  # block until MIN_FREE_GB of disk is free
+  local free said=0
+  while true; do
+    mkdir -p "${TRAIN_LOG_ROOT}"      # the run folders may lie on another disk than the repo
+    free="$(df -BG --output=avail "${TRAIN_LOG_ROOT}" | tail -n 1 | tr -dc 0-9)"
+    if [[ "${free}" -ge "${MIN_FREE_GB}" ]]; then [[ "${said}" == 1 ]] && log "disk: ${free} GB free, going on"; return 0; fi
+    [[ "${said}" == 1 ]] || log "disk: only ${free} GB free (MIN_FREE_GB=${MIN_FREE_GB}), waiting"
+    said=1; sleep 300
+  done
+}
+
 _append_jobs() {  # job lines as arguments, or on stdin when there are none
   if [[ $# -gt 0 ]]; then printf '%s\n' "$@" >> "${STATE}/jobs.txt"; else cat >> "${STATE}/jobs.txt"; fi
 }
@@ -48,6 +62,7 @@ _append_jobs() {  # job lines as arguments, or on stdin when there are none
 _pop_job() {
   local n
   n="$(cat "${STATE}/next")"
+  [[ "${n}" -lt "$(grep -c '' "${STATE}/jobs.txt")" ]] || return 0      # empty: do not count on, or jobs added later are skipped
   echo $((n + 1)) > "${STATE}/next"
   sed -n "$((n + 1))p" "${STATE}/jobs.txt"
 }
@@ -126,6 +141,7 @@ case "${1:-}" in
   worker)
     activate_env
     while true; do
+      wait_disk
       job="$(with_lock _pop_job)"
       [[ -n "${job}" ]] || break
       log "===== job: ${job}"

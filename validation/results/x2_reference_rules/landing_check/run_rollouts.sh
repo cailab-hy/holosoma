@@ -14,6 +14,7 @@ declare -A NAME=(
 )
 for name in ${ORDER:-kick2 largebox dance1}; do
   run="$(ls -d $W/*-"${NAME[$name]}_seed${SEED:-1}"-locomotion 2>/dev/null | tail -1)"
+  [[ "$name" == kick2 ]] && name=kick2_k1flat115r_s1      # since 2026-12-26 the default teacher; rollouts/kick2.npz stays the k070s teacher
   ck="$run/model_${ITER:-0010000}.pt"
   if [[ ! -f "$ck" ]]; then echo "[miss] $name: $ck"; continue; fi
   if [[ -f "$L/rollouts/$name.npz" && "${FORCE:-0}" != "1" ]]; then echo "[skip] $name"; continue; fi

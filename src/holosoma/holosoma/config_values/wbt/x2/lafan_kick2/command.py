@@ -1,8 +1,8 @@
 """Whole-body tracking command for LAFAN fight1_subject3 frames [5000, 5241] retargeted to the AgiBot X2 Ultra.
 
 Same window as the G1 ``lafan_kick2`` task: a left-leg front kick, then a right-leg high kick, between calm standing
-(405 frames @ 50 Hz). The clip carries X2-only edits: right-knee speed capped at 90% of its limit, the stance-foot
-slide after the first kick shortened and the second kick lowered (0.82 -> 0.62 m); see data/robots/x2/README.md.
+(409 frames @ 50 Hz). The clip carries X2-only edits (feet, second kick and its landing, and since 2026-12-26 the first
+kick at 1.15x speed); see validation/results/x2_reference_rules/README_ko.md.
 """
 
 from holosoma.config_types.command import (

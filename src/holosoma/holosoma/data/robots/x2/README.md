@@ -100,12 +100,13 @@ with 1.0 for all 29 joints, never with the x2_lab values.
 Motion data for whole-body tracking is retargeted with `holosoma_retargeting` (robot type
 `x2`, model `holosoma_retargeting/models/x2/`) and lives under
 `holosoma/data/motions/x2_ultra_29dof/whole_body_tracking/`. The three clips are the X2
-versions of the G1 clips with the same file names (same source frames and frame counts):
+versions of the G1 clips with the same file names (same source frames; the kick2 clip is 7 frames longer since
+2026-12-26, see validation/results/x2_reference_rules/README_ko.md):
 
 | File | Source | Frames (50 Hz) |
 | --- | --- | --- |
 | `sub3_largebox_003_mj.npz` | OMOMO `sub3_largebox_003` (robot only) | 325 |
-| `fight1_subject3_frames_5000_5241_mj.npz` | LAFAN `fight1_subject3`, frames 5000-5241 | 402 |
+| `fight1_subject3_frames_5000_5241_mj.npz` | LAFAN `fight1_subject3`, frames 5000-5241 | 409 |
 | `dance1_subject3_frames_172_412_mj.npz` | LAFAN `dance1_subject3`, frames 172-412 | 400 |
 
 They were generated with `scripts/retarget_x2_wbt_motion.py`, which runs

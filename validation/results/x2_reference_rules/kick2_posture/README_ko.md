@@ -1,5 +1,7 @@
 # kick2 킥2 자세 수정 (2026-12-11)
 
+> **2026-12-26:** 기본 이름은 이제 1.15배 버전이 쓴다. `k070s`는 꼬리표를 붙여 남겼다(실물용, `../kick2_default_20261226/README_ko.md`). 아래 문단은 12/26 전 상태다.
+>
 > **2026-12-11 정리 뒤 읽는 법.** 확정본은 `k070s`이고, 지금은 꼬리표 없이 기본 이름을 쓴다 (레퍼런스 = src 기본 클립, 데이터셋 = `…kick2_fastsac_1m_episode_env256_dataset.h5`, run = `…kick2_fast_sac_episode_data_seed1`, 빌드 폴더 = `../kick2/`). 아래 본문의 `kick2_candidates/`, `final_20261210/`, `rules1210`·`rules1211` 이름과 `k070`·`k070p`의 롤아웃·데이터셋은 휴지통(`/home/cai/holosoma_trash/cleanup_20261211/`)으로 옮겼다. 전체 안내는 `../README_ko.md`.
 
 착지 점검(`../landing_check/README_ko.md`)에서 teacher가 kick2의 두 번째 킥을 레퍼런스대로 하지 못하는 것이 확인돼, 킥2 구간(프레임 188~275)의 자세를 레퍼런스에서 고쳤다. 공통 규칙 앞에 들어가는 클립별 미세조정이다.

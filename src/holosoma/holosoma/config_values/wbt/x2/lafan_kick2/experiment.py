@@ -79,7 +79,7 @@ def _simulator():
         config=replace(
             simulator.isaacsim.config,
             scene=replace(simulator.isaacsim.config.scene, env_spacing=2.5),
-            # The clip (405 frames @ 50 Hz, two kicks) plus its 2 s prepend and 2 s append is 605 steps;
+            # The clip (409 frames @ 50 Hz, two kicks) plus its 2 s prepend and 2 s append is 609 steps;
             # freeze_at_timestep_zero_prob adds a geometric hold (mean 20 steps). 700 steps (14 s)
             # leaves headroom for the hold.
             sim=replace(simulator.isaacsim.config.sim, max_episode_length_s=14.0),
